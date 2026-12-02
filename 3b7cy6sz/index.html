@@ -50,6 +50,9 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 #status{min-height:1.6em}
 @media(max-width:680px){.triple,.columns,.grid{grid-template-columns:1fr}}
 @media print{.jumps,.actions,#status,#importLabel,.top nav{display:none}main{padding:0;gap:10px}body{background:white;font-size:10pt}.hero,.panel,fieldset{padding:10px 0}h2,h3{break-after:avoid}article,li,label{break-inside:avoid}}
+[data-panel][hidden]{display:none}
+.mode-nav button[aria-pressed="true"]{background:var(--cl-accent);color:var(--cl-surface)}
+@media print{[data-panel][hidden]{display:grid}}
 </style>
 </head>
 <body class="cl-root">
@@ -59,8 +62,13 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
   <p class="kicker">내부 운영용 · 후속상담 01 · 2026.12.02 · 손호연 교실장</p>
   <h1 class="cl-large-title">고태훈 학생 학부모 내방 후속상담</h1>
   <p class="lead">국어·수학 개별지도를 유지하며, 다음 등원부터 수업 전후 과제의 시작과 마무리를 확인한다. 첫 주 기록으로 안내를 받으면 할 수 있는 일과 학생이 먼저 챙긴 일을 파악한다.</p>
-  <nav class="jumps" aria-label="후속상담 목차"><a href="#baseline">VLT와 성장 과정</a><a href="#first">첫 등원 실행</a><a href="#choice">다음 면담 판단</a><a href="#entry">실행 기록</a></nav>
+  <nav class="jumps mode-nav" aria-label="후속상담 화면">
+  <button type="button" class="cl-btn cl-btn--tinted" data-mode="review" aria-pressed="true" aria-controls="review">내방면담 정리</button>
+  <button type="button" class="cl-btn cl-btn--tinted" data-mode="week" aria-pressed="false" aria-controls="week">첫 주 실행</button>
+  <button type="button" class="cl-btn cl-btn--tinted" data-mode="log" aria-pressed="false" aria-controls="log">기록 남기기</button>
+</nav>
 </header>
+<div id="review" class="content" data-panel>
 <section class="panel" id="baseline">
   <h2 class="cl-title-2">VLT V2 출발선과 수업에서 확인한 변화</h2>
   <p>7월 24일 해석상담에서 혼자 공부하는 방법과 집중 환경을 다뤘다. 이번에는 관리력의 행동 근거로 ‘제시간에 시작하기’, ‘분량을 말하고 끝내기’, ‘일정이 틀어졌을 때 새 시간 정하기’를 남긴다.</p>
@@ -71,14 +79,12 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
   <p class="note">최근 수업에는 참여하고 있었으나 과제 완료가 두 과목 모두 이어지지 않았다. 수업 중 이해와 며칠 뒤 혼자 다시 해내는 행동을 각각 확인한다.</p>
   <p><a href="../1lrgyjc7/">7월 VLT V2 초기상담 결과지</a> · <a href="../y1ubx1p3/">학부모 전달용 면담 안내</a></p>
 </section>
-<section class="panel" id="first">
-  <h2 class="cl-title-2">교실장·데스크·튜터가 다음 등원에 할 일</h2>
-  <div class="triple">
-    <article><span class="when">도착 · 교실장 또는 데스크</span><h3>예정·실제 시각 확인</h3><p>과제가 남았으면 출발을 미루지 않도록 가정에서 돕는다. 도착하면 교재와 남은 양을 보고 마칠 분량·예상 하원 시각을 학생과 정한다.</p></article>
-    <article><span class="when">수업 전후 · 교실장과 튜터</span><h3>과제 한 가지를 끝까지</h3><p>정한 범위의 산출물을 확인한다. 국어는 새 문장 속 품사와 역할, 수학은 원과 반원에서 조건 표시와 식 하나를 확인 예시로 쓴다. 처음에는 할 수 있는 양으로 시작한다.</p></article>
-    <article><span class="when">하원 전 · 확인 담당자</span><h3>완료 확인과 다음 한 가지</h3><p>마친 범위와 실제 하원 시각을 남긴다. 부재일에는 데스크와 튜터에게 분량과 예상 시각을 전달한다. 일정이나 컨디션이 달라지면 가정과 확인하고 남은 과제를 조정한다.</p></article>
+<section class="panel">
+  <h2 class="cl-title-2">이번에 정한 일과 다음에 결정할 일</h2>
+  <div class="columns">
+    <article><h3>현재 개별지도에서 시작</h3><p>가정은 제시간에 출발하도록 돕는다. 에듀플렉스는 도착 후 남은 과제를 확인하고, 학생과 정한 분량을 마친 뒤 하원을 확인한다. 담당자가 자리를 비우면 데스크와 튜터에게 확인할 범위와 예상 시각을 전한다.</p></article>
+    <article><h3>첫 주 결과를 보고 논의</h3><p>지각으로 줄어든 공부를 보완하는 방식은 정리 후 안내한다. 상담관리를 포함한 윈터스쿨과 영어 진단 시점·편성·비용은 추가 협의한다.</p></article>
   </div>
-  <p>손호연 교실장이 학생과 따로 이야기해 시작하기 어려운 이유, 연락 방법, 학생이 직접 정할 수 있는 첫 행동을 확인한다. 지각으로 줄어든 공부의 보완 방식은 구체화한 뒤 가정에 안내한다.</p>
 </section>
 <section class="panel" id="choice">
   <h2 class="cl-title-2">다음 면담에서 확인할 기준</h2>
@@ -88,6 +94,27 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
     <li><span class="when">과제나 자습이 계속 끊길 때</span><p>상담에서 정한 계획을 자습 시간에 실천하고 귀가 전에 돌아볼 수 있도록 윈터스쿨을 검토한다. 영어 진단 일정, 과목 편성, 비용은 별도 협의한다.</p></li>
   </ol>
 </section>
+</div>
+<div id="week" class="content" data-panel>
+<section class="panel" id="first">
+  <h2 class="cl-title-2">교실장·데스크·튜터가 다음 등원에 할 일</h2>
+  <div class="triple">
+    <article><span class="when">도착 · 교실장 또는 데스크</span><h3>예정·실제 시각 확인</h3><p>과제가 남았으면 출발을 미루지 않도록 가정에서 돕는다. 도착하면 교재와 남은 양을 보고 마칠 분량·예상 하원 시각을 학생과 정한다.</p></article>
+    <article><span class="when">수업 전후 · 교실장과 튜터</span><h3>과제 한 가지를 끝까지</h3><p>정한 범위의 산출물을 확인한다. 국어는 새 문장 속 품사와 역할, 수학은 원과 반원에서 조건 표시와 식 하나를 확인 예시로 쓴다. 처음에는 할 수 있는 양으로 시작한다.</p></article>
+    <article><span class="when">하원 전 · 확인 담당자</span><h3>완료 확인과 다음 한 가지</h3><p>마친 범위와 실제 하원 시각을 남긴다. 부재일에는 데스크와 튜터에게 분량과 예상 시각을 전달한다. 일정이나 컨디션이 달라지면 가정과 확인하고 남은 과제를 조정한다.</p></article>
+  </div>
+  <p>손호연 교실장이 학생과 따로 이야기해 시작하기 어려운 이유, 연락 방법, 학생이 직접 정할 수 있는 첫 행동을 확인한다. 지각으로 줄어든 공부의 보완 방식은 구체화한 뒤 가정에 안내한다.</p>
+</section>
+<section class="panel">
+  <h2 class="cl-title-2">등원일에 바로 쓸 질문</h2>
+  <div class="triple">
+    <article><h3>숙제가 남아 도착했을 때</h3><p>“잘 왔어요. 남은 것부터 같이 볼까요? 오늘은 어디까지 마치면 좋을까요?”</p></article>
+    <article><h3>예상보다 일찍 마쳤을 때</h3><p>“여기까지 끝냈네요. 다음에 혼자 풀 때 어떤 조건을 먼저 볼 건가요?”</p></article>
+    <article><h3>마치기 어렵거나 일정이 달라졌을 때</h3><p>“오늘 하기로 한 것 중에 어디까지 할 수 있어요? 남은 건 언제 이어 하면 될까요?”</p></article>
+  </div>
+</section>
+</div>
+<div id="log" class="content" data-panel>
 <form id="entry">
 <fieldset>
 <h2 class="cl-title-2">등원일과 면담 기록 쓰기</h2><p class="muted">예정과 실제를 먼저 적고, 누가 먼저 시작하거나 계획을 바꿨는지 남깁니다.</p>
@@ -120,8 +147,24 @@ pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}
 <p id="empty">아직 추가한 기록이 없습니다.</p>
 <div id="entries"></div>
 </section>
+</div>
 </main>
 <script>
+const modeButtons = [...document.querySelectorAll('[data-mode]')];
+const panels = [...document.querySelectorAll('[data-panel]')];
+function showMode(mode) {
+  for (const button of modeButtons) {
+    button.setAttribute('aria-pressed', String(button.dataset.mode === mode));
+  }
+  for (const panel of panels) {
+    panel.hidden = panel.id !== mode;
+  }
+}
+for (const button of modeButtons) {
+  button.addEventListener('click', () => showMode(button.dataset.mode));
+}
+showMode('review');
+
 const baseline = 'VLT5G-V2-2026-07-23-GTH';
 const records = new Map();
 const form = document.querySelector('#entry');
