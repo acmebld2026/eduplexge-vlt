@@ -27,6 +27,14 @@ body{margin:0;font-family:var(--font-sans)}
 .fg-estimate .cl-row__body{flex:1 1 180px;min-width:0}
 .fg-estimate .cl-row .cl-seg{flex:1 1 100%;min-width:0}
 .fg-estimate .cl-seg__item{white-space:nowrap}
+.fg-mode{max-width:400px}
+.fg-choices{display:grid;gap:var(--space-2);padding:var(--space-3)}
+.fg-choices select{width:100%;background:var(--cl-surface);color:var(--cl-label);border:1px solid var(--cl-separator);border-radius:var(--radius-lg);padding:var(--space-3);font:inherit}
+.fg-winter-sample{padding:var(--space-4);background:var(--cl-surface);border-radius:var(--radius-lg);display:grid;gap:var(--space-2)}
+.fg-winter-sample p{margin:0;color:var(--cl-label-2)}
+.fg-winter-subjects{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}
+.fg-winter-subjects li{border:1px solid var(--cl-separator);border-radius:var(--radius-capsule);padding:var(--space-1) var(--space-2)}
+.fg-winter-links{display:flex;flex-wrap:wrap;gap:var(--space-1)}
 [hidden]{display:none!important}
 main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--space-16);display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-11)}
 .fg-intro{display:grid;gap:var(--space-3)}
@@ -104,9 +112,22 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
   </section>
 
   <section class="fg-sec" id="estimate" aria-labelledby="estimate-title">
-    <div class="fg-sec__head"><span class="cl-section__eyebrow">ESTIMATE</span><h2 class="cl-title-2" id="estimate-title">단가 견적표 — 직접 조정해 보기</h2><p class="cl-subhead">횟수와 과정을 바꾸면 한 달 회비가 바로 계산됩니다. 처음 값은 지점 회비 기준표의 예시입니다. 실제 구성은 상담 뒤 학생에게 맞춰 정합니다.</p></div>
+    <div class="fg-sec__head"><span class="cl-section__eyebrow">ESTIMATE</span><h2 class="cl-title-2" id="estimate-title">단가 견적표 — 직접 조정해 보기</h2><p class="cl-subhead">일반 견적은 횟수와 과정을 직접 조정할 수 있습니다. 방학 견적은 길음점 홈페이지의 반별 주간 시간표 예시로 계산합니다.</p></div>
+    <div class="fg-mode"><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="견적 보기 방식" data-field="mode" style="--n:2;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="regular" aria-checked="true">일반 견적 보기</button><button type="button" class="cl-seg__item" role="radio" data-value="winter" aria-checked="false">방학 견적 보기</button></div></div>
     <div class="fg-estimate">
       <div>
+        <section class="cl-list-section" id="fg-winter-sample" aria-labelledby="fg-winter-heading" hidden>
+          <h3 class="cl-list-header" id="fg-winter-heading">2027 윈터스쿨 반별 샘플</h3>
+          <div class="fg-choices">
+            <label for="fg-winter-class">시간표 샘플 선택</label>
+            <select id="fg-winter-class"><option value="mind">마음길음반</option><option value="growth1">성장길음1반</option><option value="growth2">성장길음2반</option><option value="challenge">도전길음반</option><option value="cham">참길음반</option></select>
+            <div class="fg-winter-sample">
+              <p id="fg-winter-summary"></p>
+              <ul class="fg-winter-subjects" id="fg-winter-subjects" aria-label="과목별 주 콤마"></ul>
+              <div class="fg-winter-links"><a class="cl-btn cl-btn--gray cl-btn--sm" id="fg-winter-link" target="_blank" rel="noopener">주간 시간표 보기</a><a class="cl-btn cl-btn--plain cl-btn--sm" href="https://eduplexge.sangsangplex.com/season/2027-winter-guide/" target="_blank" rel="noopener">윈터스쿨 안내 보기</a></div>
+            </div>
+          </div>
+        </section>
         <section class="cl-list-section" style="margin:0"><h3 class="cl-list-header">이번 달</h3><ul class="cl-list">
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">이번 달 주 수</span><span class="cl-row__sub">5주인 달은 관리·개별지도가 늘어납니다</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="이번 달 주 수" data-field="weeks" style="--n:2;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="4" aria-checked="true">4주</button><button type="button" class="cl-seg__item" role="radio" data-value="5" aria-checked="false">5주</button></div></div></li>
         </ul></section>
@@ -114,6 +135,7 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">상담 등급</span><span class="cl-row__sub">회당 단가가 달라집니다</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="상담 등급" data-field="grade" style="--n:4;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="일반" aria-checked="true">일반</button><button type="button" class="cl-seg__item" role="radio" data-value="프라임1" aria-checked="false">프라임1</button><button type="button" class="cl-seg__item" role="radio" data-value="프라임2" aria-checked="false">프라임2</button><button type="button" class="cl-seg__item" role="radio" data-value="프라임3" aria-checked="false">프라임3</button></div></div></li>
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">한 달 상담 횟수</span><span class="cl-row__sub">주 2회 · 상담 8회(4주분)가 기본, 10회는 5주인 달 예외</span></span><div class="cl-stepper" role="group" aria-label="한 달 상담 횟수" data-field="sessions" data-min="0" data-max="10" data-step="2" data-value="8" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="한 달 상담 횟수 줄이기">−</button><span class="cl-stepper__value">8회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="한 달 상담 횟수 늘리기">+</button></div></div></li>
         </ul></section>
+        <div id="fg-regular-configuration">
         <section class="cl-list-section"><h3 class="cl-list-header">관리 Training</h3><ul class="cl-list">
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">주 등원 횟수</span><span class="cl-row__sub">관리 하루 15,000원 = 문진상담 7,500원 + 관리(종합) 7,500원</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="주 관리 등원 횟수" data-field="mgmt" style="--n:5;--i:4"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="0" aria-checked="false">없음</button><button type="button" class="cl-seg__item" role="radio" data-value="2" aria-checked="false">주 2회</button><button type="button" class="cl-seg__item" role="radio" data-value="3" aria-checked="false">주 3회</button><button type="button" class="cl-seg__item" role="radio" data-value="4" aria-checked="false">주 4회</button><button type="button" class="cl-seg__item" role="radio" data-value="5" aria-checked="true">주 5회</button></div></div></li>
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">이번 달 관리 횟수</span><span class="cl-row__sub"><span id="fg-mgmt-sub">기본 20회(주 5회 × 4주)</span> · 공휴일·휴원·중간 시작은 실제 등원일로 조정</span></span><div class="cl-stepper" role="group" aria-label="이번 달 관리 횟수" data-field="mgmtAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="이번 달 관리 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="이번 달 관리 횟수 늘리기">+</button></div></div></li>
@@ -123,11 +145,33 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">주 콤마 수</span><span class="cl-row__sub">한 달 콤마 = 주 콤마 × 주 수에서 출발</span></span><div class="cl-stepper" role="group" aria-label="주 콤마 수" data-field="comma" data-min="0" data-value="4" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="주 콤마 수 줄이기">−</button><span class="cl-stepper__value">4콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="주 콤마 수 늘리기">+</button></div></div></li>
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">이번 달 콤마</span><span class="cl-row__sub"><span id="fg-comma-sub">기본 16콤마(주 4콤마 × 4주)</span> · 시험 일정·진도에 맞춰 조정</span></span><div class="cl-stepper" role="group" aria-label="이번 달 콤마" data-field="commaAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="이번 달 콤마 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">16콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="이번 달 콤마 늘리기">+</button></div></div></li>
         </ul></section>
+        </div>
+        <section class="cl-list-section" id="fg-winter-configuration" hidden>
+          <h3 class="cl-list-header">방학 등록 기간 실제 횟수</h3>
+          <ul class="cl-list">
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">관리 횟수</span><span class="cl-row__sub"><span id="fg-winter-mgmt-sub"></span> · 휴원·중간 시작은 실제 등원일에 맞춰 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 관리 횟수" data-field="winterMgmtAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 관리 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 관리 횟수 늘리기">+</button></div></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">개별지도 콤마</span><span class="cl-row__sub"><span id="fg-winter-comma-sub"></span> · 실제 수업 횟수에 맞춰 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 개별지도 콤마" data-field="winterCommaAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 개별지도 콤마 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 개별지도 콤마 늘리기">+</button></div></div></li>
+          </ul>
+        </section>
         <section class="cl-list-section"><h3 class="cl-list-header">기타</h3><ul class="cl-list">
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">제휴프로그램 월비</span><span class="cl-row__sub">월 10,000원</span></span><button type="button" class="cl-toggle" role="switch" data-field="partner" aria-checked="true" aria-label="제휴프로그램 월비" data-on="포함" data-off="제외"><span class="cl-toggle__track"><span class="cl-toggle__thumb"></span></span><span class="cl-toggle__state">포함</span></button></div></li>
           <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">셀프리더(플래너)</span><span class="cl-row__sub">1권 7,500원 · 3개월 1권</span></span><div class="cl-stepper" role="group" aria-label="셀프리더 권수" data-field="selfLeader" data-min="0" data-max="2" data-value="1" data-unit="권"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="셀프리더 권수 줄이기">−</button><span class="cl-stepper__value">1권</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="셀프리더 권수 늘리기">+</button></div></div></li>
-          <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 횟수</span><span class="cl-row__sub">방학 중 관리 1회당 10,000원</span></span><div class="cl-stepper" role="group" aria-label="방학PG 횟수" data-field="seasonal" data-min="0" data-max="25" data-value="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 횟수 줄이기">−</button><span class="cl-stepper__value">0회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 횟수 늘리기">+</button></div></div></li>
+          <li id="fg-regular-pg"><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 횟수</span><span class="cl-row__sub">방학 중 관리 1회당 10,000원</span></span><div class="cl-stepper" role="group" aria-label="방학PG 횟수" data-field="seasonal" data-min="0" data-max="25" data-value="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 횟수 줄이기">−</button><span class="cl-stepper__value">0회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 횟수 늘리기">+</button></div></div></li>
         </ul></section>
+        <section class="cl-list-section" id="fg-winter-pg" aria-labelledby="fg-winter-pg-heading" hidden>
+          <h3 class="cl-list-header" id="fg-winter-pg-heading">방학PG 적용 기준</h3>
+          <ul class="cl-list">
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">면제 여부</span><span class="cl-row__sub">면제 확정 전에는 유료로 가정하여 계산합니다.</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="방학PG 면제 여부" data-field="winterPg" style="--n:2;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="charge" aria-checked="true">유료 기준</button><button type="button" class="cl-seg__item" role="radio" data-value="waive" aria-checked="false">면제 확정</button></div></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 부과 횟수</span><span class="cl-row__sub"><span id="fg-winter-pg-sub"></span> · 방학PG가 적용되는 실제 이용일만 포함</span></span><div class="cl-stepper" role="group" aria-label="방학PG 부과 횟수" data-field="winterPgAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 부과 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 부과 횟수 늘리기">+</button></div></div></li>
+          </ul>
+          <div class="cl-notice cl-notice--info fg-context"><span class="cl-notice__glyph" aria-hidden="true">i</span><div><span class="cl-notice__title">면제 적용 전 확인</span>
+            <ul>
+              <li>유료 기준은 방학PG 이용일당 10,000원입니다. 휴원일이나 방학PG를 이용하지 않는 날은 부과 횟수에서 빼 주세요.</li>
+              <li>매일 개별지도가 포함된 1월 방학 패키지처럼 상담에서 면제가 확정된 경우에는 ‘면제 확정’을 선택합니다. 면제 여부와 별도 패키지 금액은 개별 상담에서 확인합니다.</li>
+              <li>일부 날짜만 감액하기로 확정했다면 ‘유료 기준’에서 실제 부과 횟수를 맞춰 주세요.</li>
+            </ul>
+          </div></div>
+        </section>
         <div class="cl-notice cl-notice--info fg-context"><span class="cl-notice__glyph" aria-hidden="true">i</span><div><span class="cl-notice__title">회비 안내서의 횟수는 그달의 실제 횟수입니다</span>
           <ul>
             <li>관리와 개별지도는 ‘주 횟수 × 주 수’에서 출발해, 공휴일·휴원·시작일·시험 일정을 반영한 실제 횟수로 적힙니다. 위의 ‘이번 달’ 칸에서 ± 로 맞춰 보실 수 있습니다.</li>
@@ -136,7 +180,7 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
           </ul></div></div>
       </div>
       <aside class="fg-result" aria-live="polite">
-        <div class="cl-stat cl-stat--hero"><span class="cl-stat__label">한 달 예상 회비</span><span class="cl-stat__value" id="fg-total">1,195,500원</span><span class="cl-stat__delta" id="fg-time">개별지도 주 360분</span></div>
+        <div class="cl-stat cl-stat--hero"><span class="cl-stat__label" id="fg-total-label">한 달 예상 회비</span><span class="cl-stat__value" id="fg-total">1,195,500원</span><span class="cl-stat__delta" id="fg-time">개별지도 주 360분</span></div>
         <div class="cl-notice cl-notice--warning" id="fg-warn" hidden><span class="cl-notice__glyph" aria-hidden="true">!</span><div><span class="cl-notice__title">확인 필요</span> <span id="fg-warn-text"></span></div></div>
         <table class="fg-break"><tbody id="fg-rows"></tbody><caption>회비 안내서와 같은 두 카드로 나눠 계산한 예상 금액입니다(2026년 7월 단가). 실제 회비는 상담 뒤 확정합니다.</caption></table>
         <a class="cl-btn cl-btn--gray cl-btn--sm" href="#glossary">용어 풀이 보기</a>
@@ -159,6 +203,22 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
 <script>
 (function(){
   var FEE={"cName":"에듀플렉스 심리 상담소","aName":"에듀코치 학원","counselingPerSession":{"일반":43750,"프라임1":48750,"프라임2":53750,"프라임3":58750},"counselingDefaultSessions":8,"managementPerDay":15000,"managementSplit":{"counseling":7500,"academy":7500},"commaPrice":{"초등":27000,"중등":30000,"고등":33000},"commaMinutes":90,"partnerMonthly":10000,"selfLeaderPerBook":7500,"seasonalPerDay":10000,"example":{"weeks":4,"grade":"일반","sessions":8,"mgmtPerWeek":5,"course":"고등","commaPerWeek":4,"partner":true,"selfLeader":1,"seasonalDays":0,"total":1195500}};
+  var WINTER={"mind":{"name":"마음길음반","hours":"13:00~18:00","course":"고등","subjects":[["공통수학1",3],["영어독해",2]]},"growth1":{"name":"성장길음1반","hours":"08:00~18:00","course":"고등","subjects":[["대수",5],["영어문법",2]]},"growth2":{"name":"성장길음2반","hours":"13:00~22:00","course":"중등","subjects":[["중등수학",3],["국어문학",2],["역사",2]]},"challenge":{"name":"도전길음반","hours":"08:00~20:00","course":"고등","subjects":[["대수",6],["확률과통계",4]]},"cham":{"name":"참길음반","hours":"08:00~22:00","course":"고등","subjects":[["대수 → 미적분1",5],["확률과통계",3],["영어",2],["국어",3]]}};
+  var sampleSelect=document.getElementById('fg-winter-class');
+  var selectedSample;
+  function renderSample(){
+    if(selectedSample===sampleSelect.value)return;
+    selectedSample=sampleSelect.value;
+    var sample=WINTER[selectedSample];
+    document.getElementById('fg-winter-summary').textContent='평일 '+sample.hours+' · '+sample.course+' 과정 · 2027년 1월 4~10일 주간 샘플';
+    document.getElementById('fg-winter-subjects').innerHTML=sample.subjects.map(function(item){
+      return '<li>'+esc(item[0])+' <strong>'+item[1]+'콤마</strong></li>';
+    }).join('');
+    document.getElementById('fg-winter-link').href="https://eduplexge.sangsangplex.com/samples/counseling/2027-winter-"+selectedSample+'/#h-한-주는-이렇게-연결됩니다';
+    ['winterMgmtAdj','winterCommaAdj','winterPgAdj'].forEach(function(name){
+      document.querySelector('[data-field="'+name+'"]').setAttribute('data-adj',0);
+    });
+  }
   function won(n){return n.toLocaleString('ko-KR')+'원';}
   function segVal(name){var g=document.querySelector('[data-field="'+name+'"]');var it=g&&g.querySelector('[aria-checked="true"]');return it?it.getAttribute('data-value'):null;}
   function stepVal(name){var s=document.querySelector('[data-field="'+name+'"]');return s?+s.getAttribute('data-value'):0;}
@@ -182,10 +242,27 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
   }
   function render(){
     var weeks=+segVal('weeks'),grade=segVal('grade'),sessions=stepVal('sessions'),mgmt=+segVal('mgmt'),course=segVal('course'),comma=stepVal('comma'),partner=toggleVal('partner'),self=stepVal('selfLeader'),seasonal=stepVal('seasonal');
+    var winter=segVal('mode')==='winter';
+    var waived=winter&&segVal('winterPg')==='waive';
+    ['fg-winter-sample','fg-winter-configuration','fg-winter-pg'].forEach(function(id){document.getElementById(id).hidden=!winter;});
+    ['fg-regular-configuration','fg-regular-pg'].forEach(function(id){document.getElementById(id).hidden=winter;});
+    document.getElementById('fg-total-label').textContent=winter?'방학 등록 기간 샘플 견적':'한 달 예상 회비';
+    if(winter){
+      renderSample();
+      var sample=WINTER[selectedSample];
+      course=sample.course;
+      mgmt=5;
+      comma=sample.subjects.reduce(function(total,item){return total+item[1];},0);
+    }
     var cPer=FEE.counselingPerSession[grade],cPrice=FEE.commaPrice[course];
     var mBase=mgmt*weeks,kBase=comma*weeks;
-    var mDays=syncAdj('mgmtAdj',mBase,weeks*7,'회','fg-mgmt-sub','기본 '+mBase+'회(주 '+mgmt+'회 × '+weeks+'주)');
-    var commas=syncAdj('commaAdj',kBase,null,'콤마','fg-comma-sub','기본 '+kBase+'콤마(주 '+comma+'콤마 × '+weeks+'주)');
+    var mDays=syncAdj(winter?'winterMgmtAdj':'mgmtAdj',mBase,weeks*(winter?5:7),'회',winter?'fg-winter-mgmt-sub':'fg-mgmt-sub','기본 '+mBase+'회(주 '+mgmt+'회 × '+weeks+'주)');
+    var commas=syncAdj(winter?'winterCommaAdj':'commaAdj',kBase,null,'콤마',winter?'fg-winter-comma-sub':'fg-comma-sub','기본 '+kBase+'콤마(주 '+comma+'콤마 × '+weeks+'주)');
+    if(winter){
+      var pgSub=document.getElementById('fg-winter-pg-sub');
+      pgSub.closest('li').hidden=waived;
+      seasonal=waived?0:syncAdj('winterPgAdj',mDays,mDays,'회',pgSub.id,'기본 '+mDays+'회(이번 기간 관리 횟수)');
+    }
     var mAdj=mDays-mBase,kAdj=commas-kBase;
     var rows=[],total=0;
     function add(label,calc,amt,cls){rows.push('<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(label)+(calc?'<br><span style="color:var(--cl-label-3);font-size:12px">'+esc(calc)+'</span>':'')+'</td><td class="num">'+won(amt)+'</td></tr>');}
@@ -202,7 +279,8 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
     head(FEE.aName+' 원비',aTot);
     add('관리(종합) · 관리 '+mDays+'회',mCalc+' × '+won(FEE.managementSplit.academy),mg,'is-sub');
     add('개별지도(단과) · '+commas+'콤마 ('+course+'과금 적용)',(kAdj?'주 '+comma+'콤마 × '+weeks+'주 = '+kBase+'콤마, '+signed(kAdj)+'콤마 조정 → ':'주 '+comma+'콤마 × '+weeks+'주 = ')+commas+'콤마 × '+won(cPrice),t,'is-sub');
-    if(pt||p)add('방학PG+제휴(종합+단과)',[p?'방학PG '+seasonal+'회 × '+won(FEE.seasonalPerDay):'',pt?'제휴프로그램 '+won(pt):''].filter(Boolean).join(' + '),pt+p,'is-sub');
+    var pgDesc=waived?'방학PG 면제':p?'방학PG '+seasonal+'회 × '+won(FEE.seasonalPerDay):winter?'방학PG 부과 0회':'';
+    if(pt||pgDesc)add('방학PG+제휴(종합+단과)',[pgDesc,pt?'제휴프로그램 '+won(pt):''].filter(Boolean).join(' + '),pt+p,'is-sub');
     add('합계','',total,'is-total');
     document.getElementById('fg-rows').innerHTML=rows.join('');
     document.getElementById('fg-total').textContent=won(total);
@@ -224,6 +302,13 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
      번들이 상태를 읽기 전에 DOM을 먼저 맞춘다. */
   function applyPreset(){
     var q;try{q=new URLSearchParams(location.search);}catch(e){return;}
+    if(q.get('mode')==='winter'){
+      var mode=document.querySelector('[data-field="mode"]');
+      var modeOptions=mode.querySelectorAll('[role="radio"]');
+      modeOptions[0].setAttribute('aria-checked','false');
+      modeOptions[1].setAttribute('aria-checked','true');
+      mode.style.setProperty('--i',1);
+    }
     var any=false;
     [['w','weeks'],['g','grade'],['m','mgmt'],['c','course']].forEach(function(m){
       var v=q.get(m[0]);if(v===null)return;
@@ -260,6 +345,7 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
     }
   }
   applyPreset();
+  sampleSelect.addEventListener('change',render);
   document.addEventListener('cl-change',function(){setTimeout(render,0);});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
