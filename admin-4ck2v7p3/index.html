@@ -596,6 +596,12 @@
   <table id="result-table">
     <thead><tr><th>학생</th><th>상담일 · 타입</th><th>학부모 전달 링크</th><th>매니저용 기록지</th></tr></thead>
     <tbody>
+      <tr data-updated="2026.12.04" data-memo="해석상담 전 · 학부모용 사전보고서 작성 · 12/4 19:30 해석상담">
+        <td>강지윤13 <span class="tag">길음중1</span></td>
+        <td>2026.11.18 · TYPE10 + HIDDEN TYPE11</td>
+        <td><span class="session-empty">상담 후 작성</span></td>
+        <td><span class="session-empty">상담 후 작성</span></td>
+      </tr>
       <tr data-updated="2026.12.02" data-memo="해석상담 전 · 학부모용 사전보고서 작성">
         <td>이하늬11 <span class="tag">장위중3</span></td>
         <td>2026.11.29 · TYPE7 + HIDDEN TYPE5</td>
@@ -1094,6 +1100,7 @@
 <script>
   // 해석상담 전 학부모용 사전보고서는 최종 결과지와 분리된 전용 링크로 관리합니다.
   const preAnalysisReports = [
+    { student: "강지윤13", date: "2026.12.04", title: "VLT-5G 해석상담 사전 보고서", href: "../jnwhma6w/" },
     { student: "이하늬11", date: "2026.12.02", title: "VLT-5G 해석상담 사전 보고서", href: "../nj4q8m2x/" },
     { student: "임규미12", date: "2026.08.17", title: "학부모용 검토 초안", href: "../iyr70etd/" },
     { student: "조연호15", date: "2026.09.12", title: "VLT-5G 해석상담 사전 보고서", href: "../chdvaxy7/" },
@@ -1116,6 +1123,7 @@
   // 상담일 · TYPE 칸에 함께 보이는 학생·학부모 MBTI입니다. student 는 결과 표의 학생 이름과 똑같이 씁니다.
   // tool 이 MMTIC 이면 학생 결과는 어린이용 MMTIC입니다(학부모는 MBTI). 원천: EduCube 검사 MBTI·학생 MBTI, VLT4G 보고서.
   const studentMbtiTypes = [
+    { student: "강지윤13", mbti: "ISTJ", parent: "ESFP" },
     { student: "문주영09", mbti: "ESFP", parent: "ESTJ" },
     { student: "김주형11", mbti: "ENFP", parent: "ESFP" },
     { student: "김도윤12", mbti: "ESTP", parent: "ISTJ" },
