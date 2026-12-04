@@ -125,6 +125,12 @@
     window.adminTheme.apply(saved || "clarity");
   })();
 </script>
+<script>
+  /* 레일 접힘: 사용자가 고른 값만 이 브라우저에 기억합니다(없으면 화면 폭으로 정함). */
+  (function () {
+    try { var v = window.localStorage.getItem("eduplexge-admin-rail"); if (v === "collapsed" || v === "expanded") document.documentElement.setAttribute("data-rail", v); } catch (error) { /* 저장이 막힌 브라우저는 폭 기준 */ }
+  })();
+</script>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="../assets/clarity/tokens.css">
 <style>
@@ -502,6 +508,205 @@
     html[data-skin="clarity"] tbody td:first-child{font-size:1.0625rem;border-top:0}
   }
 </style>
+<style id="layout-rail">
+  /* 업무 화면 배치(2026-12-04 리뉴얼) — 홈페이지 업무 공간(/staff)의 셸을 기준으로 합니다.
+     상단 막대 56px + 왼쪽 레일(1280px 이상 200px 펼침, 1024~1279px 64px 접힘, 고른 값은 이 브라우저에 기억)
+     1023px 이하는 같은 항목을 상단 막대 아래 가로 칩 줄로. 제목은 실무 화면 크기(24px)로 줄이고 표 밀도를 높였습니다. */
+  :root{--top-h:56px;--rail-bar-h:0px}
+  html{scroll-padding-top:calc(var(--top-h) + 16px)}
+  html[data-skin] body{font-size:.9375rem}
+
+  /* 상단 막대 */
+  html[data-skin] .app-nav{height:var(--top-h)}
+  html[data-skin] .nav-inner{max-width:none;height:var(--top-h);min-height:0;margin:0;padding:0 64px 0 16px;display:flex;align-items:center;gap:12px}
+  html[data-skin] .brand-lockup{gap:9px;flex:none}
+  html[data-skin] .brand-lockup img{width:34px;height:34px}
+  html[data-skin] .brand-word{font-size:15px;letter-spacing:-.02em}
+  html[data-skin] .brand-meta{margin-top:3px;font-size:11px}
+  .crumbs{min-width:0;overflow:hidden;padding-left:12px;border-left:1px solid var(--line)}
+  .crumbs ol{display:flex;align-items:center;margin:0;padding:0;list-style:none;white-space:nowrap;font-size:14px;font-weight:600}
+  .crumbs li{min-width:0;overflow:hidden;text-overflow:ellipsis;color:var(--line)}
+  .crumbs li+li::before{content:"›";margin:0 7px;font-weight:400}
+  .crumbs li[aria-current]{color:var(--white);font-weight:700}
+  .nav-sp{flex:1;min-width:0}
+  html[data-skin] .nav-tools{flex:none;gap:8px}
+  html[data-skin] .theme-switch select{height:36px}
+  html[data-skin] .nav-action{min-height:36px;padding:0 14px;font-size:.875rem}
+
+  /* 몸통: 레일 + 본문 */
+  .admin-body{--rail-w:200px;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);align-items:start;transition:grid-template-columns var(--dur-snappy,.4s) var(--ease-snappy,ease)}
+  .side-rail{position:sticky;top:var(--top-h);z-index:40;display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:calc(100vh - var(--top-h));height:calc(100dvh - var(--top-h));padding:10px 8px;background:var(--paper);border-right:2px solid var(--ink)}
+  html[data-skin] .side-rail .top-nav{display:grid;gap:2px;align-content:start;justify-content:stretch;overflow:visible;border-top:0;padding-top:0}
+  html[data-skin] .side-rail .top-nav a,.rail-fold{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm,12px);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+  .rail-icon{flex:none;color:var(--blue-deep)}
+  .rail-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
+  .rail-count{margin-left:auto;padding-left:6px;color:var(--muted);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .rail-count:empty{display:none}
+  html[data-skin] .side-rail .top-nav a:hover,.rail-fold:hover{background:var(--parchment)}
+  html[data-skin] .side-rail .top-nav a[aria-current="location"]{background:var(--blue);color:var(--white);font-weight:700}
+  html[data-skin] .side-rail .top-nav a[aria-current="location"] .rail-icon,html[data-skin] .side-rail .top-nav a[aria-current="location"] .rail-count{color:inherit}
+  .rail-bottom{padding-top:8px;border-top:1px solid var(--line)}
+  .rail-fold{color:var(--muted);font-size:.875rem}
+  .rail-fold-icon{color:inherit;transition:transform var(--dur-snappy,.4s) var(--ease-snappy,ease)}
+
+  /* 접힌 레일(64px): 이름은 올리거나 초점을 주면 옆으로 나옵니다 */
+  html[data-rail="collapsed"] .admin-body{--rail-w:64px}
+  html[data-rail="collapsed"] .side-rail .rail-label,html[data-rail="collapsed"] .side-rail .rail-count{position:absolute;left:calc(100% + 10px);top:50%;z-index:60;padding:6px 12px;border-radius:var(--radius-capsule,999px);background:var(--ink);color:var(--white);font-size:.875rem;font-weight:600;line-height:1.3;opacity:0;pointer-events:none;transform:translate(-4px,-50%);transition:opacity var(--dur-fade,.2s) var(--ease-standard,ease),transform var(--dur-snappy,.4s) var(--ease-snappy,ease)}
+  html[data-rail="collapsed"] .side-rail .rail-count{display:none}
+  html[data-rail="collapsed"] .side-rail a:hover .rail-label,html[data-rail="collapsed"] .side-rail a:focus-visible .rail-label,html[data-rail="collapsed"] .rail-fold:hover .rail-label,html[data-rail="collapsed"] .rail-fold:focus-visible .rail-label{opacity:1;transform:translate(0,-50%)}
+  html[data-rail="collapsed"] .side-rail .top-nav a,html[data-rail="collapsed"] .rail-fold{justify-content:center;padding:0}
+  html[data-rail="collapsed"] .rail-fold-icon{transform:rotate(180deg)}
+  @media(max-width:1279px){
+    html:not([data-rail="expanded"]) .admin-body{--rail-w:64px}
+    html:not([data-rail="expanded"]) .side-rail .rail-label{position:absolute;left:calc(100% + 10px);top:50%;z-index:60;padding:6px 12px;border-radius:var(--radius-capsule,999px);background:var(--ink);color:var(--white);font-size:.875rem;font-weight:600;line-height:1.3;opacity:0;pointer-events:none;transform:translate(-4px,-50%);transition:opacity var(--dur-fade,.2s) var(--ease-standard,ease),transform var(--dur-snappy,.4s) var(--ease-snappy,ease)}
+    html:not([data-rail="expanded"]) .side-rail .rail-count{display:none}
+    html:not([data-rail="expanded"]) .side-rail a:hover .rail-label,html:not([data-rail="expanded"]) .side-rail a:focus-visible .rail-label,html:not([data-rail="expanded"]) .rail-fold:hover .rail-label,html:not([data-rail="expanded"]) .rail-fold:focus-visible .rail-label{opacity:1;transform:translate(0,-50%)}
+    html:not([data-rail="expanded"]) .side-rail .top-nav a,html:not([data-rail="expanded"]) .rail-fold{justify-content:center;padding:0}
+    html:not([data-rail="expanded"]) .rail-fold-icon{transform:rotate(180deg)}
+  }
+
+  /* 본문 */
+  html[data-skin] .wrap{max-width:1600px;margin:0;padding:20px clamp(16px,2vw,28px) 48px}
+  html[data-skin] .hero{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:16px 20px;box-shadow:none;border-width:1px}
+  html[data-skin] .hero::after{display:none}
+  .hero-head{min-width:0;flex:1 1 360px}
+  html[data-skin] .eyebrow{margin-bottom:4px;font-size:.8125rem}
+  html[data-skin] .eyebrow::before{width:8px;height:8px}
+  html[data-skin] h1,html[data-skin] .hero h1{max-width:none;font-size:clamp(1.375rem,1.1rem + .6vw,1.5rem);line-height:1.25;letter-spacing:-.02em}
+  html[data-skin] .hero-copy{max-width:none;margin-top:4px;font-size:.875rem;line-height:1.5}
+  html[data-skin] .hero-metrics{display:flex;flex-wrap:wrap;gap:8px;flex:0 1 auto}
+  html[data-skin] .metric{display:flex;align-items:baseline;gap:8px;min-height:0;padding:9px 14px;box-shadow:none;border-width:1px}
+  html[data-skin] .metric:nth-child(n){border-top-width:1px}
+  html[data-skin] .metric strong{font-size:1.375rem;line-height:1.1}
+  html[data-skin] .metric span{margin-top:0;font-size:.8125rem;white-space:nowrap}
+
+  html[data-skin] .trust-strip{margin:12px 0;gap:12px;padding:9px 14px;box-shadow:none;border-width:1px}
+  html[data-skin] .trust-icon{width:24px;height:24px;font-size:.8125rem}
+  html[data-skin] .trust-copy strong{display:inline;font-size:.875rem}
+  html[data-skin] .trust-copy span{display:inline;margin-left:8px;font-size:.8125rem}
+  html[data-skin] .trust-strip{grid-template-columns:auto 1fr;row-gap:2px}
+  html[data-skin] .trust-meta{grid-column:2;display:flex;gap:4px 12px;flex-wrap:wrap;justify-content:flex-start;text-align:left;font-size:.8125rem}
+
+  html[data-skin] .drawer{scroll-margin-top:calc(var(--top-h) + var(--rail-bar-h) + 12px);margin-top:12px;box-shadow:none;border-width:1px}
+  html[data-skin] .drawer>summary{min-height:56px;padding:10px 16px;gap:14px}
+  html[data-skin] .drawer-title{gap:11px}
+  html[data-skin] .drawer-index,html[data-skin] .drawer:nth-of-type(n) .drawer-index{flex-basis:28px;height:28px;font-size:.8125rem;box-shadow:none}
+  html[data-skin] .drawer-heading h2{font-size:1.0625rem;line-height:1.3}
+  html[data-skin] .drawer-heading p{margin-top:2px;font-size:.8125rem}
+  html[data-skin] .drawer-toggle{font-size:.8125rem}
+  html[data-skin] .drawer-toggle::after{width:28px;height:28px}
+  html[data-skin] .drawer-body{padding:14px 16px 16px}
+
+  html[data-skin] .control-deck{top:calc(var(--top-h) + var(--rail-bar-h));margin:-14px -16px 12px;padding:10px 16px 8px}
+  html[data-skin] .controls-primary{gap:8px}
+  html[data-skin] .field{gap:3px}
+  html[data-skin] .field-label{font-size:.8125rem}
+  html[data-skin] .index-panel{margin-top:8px;padding-top:8px}
+  html[data-skin] .index-label,html[data-skin] .filter-summary{font-size:.8125rem}
+  html[data-skin] .index-button{min-width:32px;height:32px}
+  html[data-skin] .contacts-panel{margin-bottom:10px;padding:8px 12px}
+
+  /* 표: 한 화면에 더 많은 행 */
+  html[data-skin] th,html[data-skin] td{padding:9px 10px}
+  html[data-skin] th{font-size:.8125rem;white-space:nowrap}
+  html[data-skin] td{font-size:.875rem;line-height:1.45}
+  html[data-skin] tbody td:first-child{font-size:.9375rem}
+  html[data-skin] tbody tr.memo-row td{padding:0 10px 9px}
+  html[data-skin] .memo-badge{padding:6px 8px;gap:8px}
+  html[data-skin] .memo-label{font-size:.8125rem;padding:1px 10px}
+  html[data-skin] .memo-chips{gap:4px 6px}
+  html[data-skin] .memo-chips li{padding:1px 9px;font-size:.8125rem}
+  html[data-skin] a.link,html[data-skin] a.manager,html[data-skin] .preanalysis-link,html[data-skin] .mbti-dynamics-link{min-height:32px;padding:4px 12px;font-size:.8125rem}
+  html[data-skin] .preanalysis-meta,html[data-skin] .mbti-dynamics-meta{margin-top:3px;font-size:.8125rem;line-height:1.35}
+  html[data-skin] .preanalysis-version{margin-top:6px}
+  html[data-skin] .mbti-dynamics-actions{gap:5px}
+  html[data-skin] .session-stack{gap:4px}
+  html[data-skin] .session-link{padding:5px 8px;gap:8px}
+  html[data-skin] .session-index{width:22px;height:22px;font-size:.75rem}
+  html[data-skin] .session-copy strong{font-size:.8125rem;line-height:1.3}
+  html[data-skin] .session-copy small{margin-top:1px;font-size:.8125rem}
+  html[data-skin] .consult-date,html[data-skin] .type-mbti,html[data-skin] .type-contact,html[data-skin] .session-empty,html[data-skin] .tag{font-size:.8125rem}
+  html[data-skin] .tag{padding:1px 8px}
+  html[data-skin] .pager-shell,html[data-skin] .resource-tools{margin-top:10px}
+  html[data-skin] .page-status{font-size:.8125rem}
+  html[data-skin] .page-button{min-width:32px;height:32px}
+
+  /* 카드 묶음 */
+  html[data-skin] .tool-grid{gap:10px}
+  html[data-skin] .tool-card{gap:12px;padding:12px 14px;box-shadow:none}
+  html[data-skin] .tool-mark{width:42px;height:42px}
+  html[data-skin] .tool-copy strong{font-size:.9375rem}
+  html[data-skin] .tool-copy span{margin-top:2px;font-size:.8125rem;line-height:1.45}
+  html[data-skin] .tool-link,html[data-skin] .growth-link{min-height:36px;padding:0 14px;font-size:.8125rem}
+  html[data-skin] .tool-badges{margin-top:6px}
+  html[data-skin] .tool-badge{min-height:30px;font-size:.8125rem}
+  html[data-skin] .apt-grid,html[data-skin] .growth-grid{grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+  html[data-skin] .apt-card,html[data-skin] .growth-card{padding:12px;box-shadow:none}
+  html[data-skin] .apt-name{margin-bottom:8px}
+  html[data-skin] .apt-link{font-size:.8125rem}
+  html[data-skin] .growth-meta,html[data-skin] .growth-summary,html[data-skin] .section-note{font-size:.8125rem}
+  html[data-skin] footer{margin-top:20px;font-size:.8125rem}
+
+  /* Clarity: 레일은 기능 층(유리), 선택은 옅은 강조 면 + 강조 글자 */
+  html[data-skin="clarity"] .crumbs{border-left-color:var(--cl-separator)}
+  html[data-skin="clarity"] .crumbs li{color:var(--cl-label-3)}
+  html[data-skin="clarity"] .crumbs li[aria-current]{color:var(--cl-label)}
+  html[data-skin="clarity"] .side-rail{background:var(--cl-glass);-webkit-backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));border-right:0;box-shadow:inset -1px 0 0 var(--cl-glass-rim)}
+  html[data-skin="clarity"] .side-rail .top-nav a,html[data-skin="clarity"] .rail-fold{color:var(--cl-label-2)}
+  html[data-skin="clarity"] .rail-icon{color:var(--cl-accent)}
+  html[data-skin="clarity"] .rail-fold .rail-icon{color:var(--cl-label-3)}
+  html[data-skin="clarity"] .rail-count{color:var(--cl-label-3)}
+  html[data-skin="clarity"] .side-rail .top-nav a:hover,html[data-skin="clarity"] .rail-fold:hover{background:var(--cl-fill);color:var(--cl-label)}
+  html[data-skin="clarity"] .side-rail .top-nav a[aria-current="location"]{background:var(--cl-accent-tint);color:var(--cl-accent)}
+  html[data-skin="clarity"] .side-rail .top-nav a:active,html[data-skin="clarity"] .rail-fold:active{transform:scale(.96)}
+  html[data-skin="clarity"] .rail-bottom{border-top-color:var(--cl-separator)}
+  html[data-skin="clarity"][data-rail="collapsed"] .side-rail .rail-label{background:var(--cl-glass-solid);color:var(--cl-label);box-shadow:var(--cl-shadow-float),inset 0 0 0 1px var(--cl-glass-rim)}
+  @media(max-width:1279px){html[data-skin="clarity"]:not([data-rail="expanded"]) .side-rail .rail-label{background:var(--cl-glass-solid);color:var(--cl-label);box-shadow:var(--cl-shadow-float),inset 0 0 0 1px var(--cl-glass-rim)}}
+  html[data-skin="clarity"] .hero{border:0;border-radius:var(--radius-lg)}
+  html[data-skin="clarity"] .metric{border:0;border-radius:var(--radius-sm)}
+  html[data-skin="clarity"] .trust-strip,html[data-skin="clarity"] .drawer{border:0}
+  html[data-skin="clarity"] .control-deck{border-radius:0}
+  html[data-skin="clarity"][data-theme$="-hc"] .side-rail{background:var(--cl-glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:1.5px 0 0 var(--cl-label)}
+  @media (prefers-reduced-transparency:reduce){html[data-skin="clarity"] .side-rail{background:var(--cl-glass-solid);-webkit-backdrop-filter:none;backdrop-filter:none}}
+
+  /* 1023px 이하: 레일 → 상단 막대 아래 가로 칩 줄 */
+  @media(max-width:1023px){
+    :root{--rail-bar-h:52px}
+    html{scroll-padding-top:calc(var(--top-h) + var(--rail-bar-h) + 12px)}
+    .admin-body{display:block}
+    .side-rail{top:var(--top-h);z-index:90;height:var(--rail-bar-h);flex-direction:row;align-items:center;padding:0 12px;border-right:0;border-bottom:1px solid var(--line)}
+    html[data-skin="clarity"] .side-rail{box-shadow:inset 0 -1px 0 var(--cl-glass-rim)}
+    html[data-skin] .side-rail .top-nav{display:flex;justify-content:flex-start;gap:4px;width:100%;overflow-x:auto;scrollbar-width:none}
+    .side-rail .top-nav::-webkit-scrollbar{display:none}
+    html[data-skin] .side-rail .top-nav a{flex:0 0 auto;width:auto;min-height:40px;padding:0 14px;gap:8px;border-radius:var(--radius-capsule,999px);font-size:.875rem;justify-content:flex-start}
+    html[data-skin] .side-rail .rail-label,html[data-skin] .side-rail .rail-count{position:static!important;display:inline;padding:0!important;background:none!important;color:inherit!important;box-shadow:none!important;opacity:1!important;transform:none!important;font-size:inherit!important}
+    html[data-skin] .side-rail .rail-count{padding-left:2px!important;opacity:.75!important}
+    .side-rail .rail-icon{width:18px;height:18px}
+    .rail-bottom{display:none}
+  }
+  @media(max-width:820px){
+    html[data-skin] .control-deck{margin:-14px -16px 12px}
+  }
+  @media(max-width:680px){
+    html[data-skin] .nav-inner{padding:0 56px 0 12px;gap:8px}
+    .crumbs{display:none}
+    html[data-skin] .brand-meta{display:none}
+    html[data-skin] .theme-switch select{max-width:112px}
+    html[data-skin] .wrap{padding:14px 12px 40px}
+    html[data-skin] .hero{padding:14px}
+    html[data-skin] .hero-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+    html[data-skin] .trust-strip{grid-template-columns:auto 1fr}
+    html[data-skin] .trust-copy span{display:block;margin:2px 0 0}
+    html[data-skin] .trust-meta{grid-column:1/-1;justify-content:flex-start}
+    html[data-skin] .drawer>summary{padding:10px 12px}
+    html[data-skin] .drawer-body{padding:12px}
+    html[data-skin] .control-deck{margin:-12px -12px 12px;padding:10px 12px}
+    html[data-skin] tbody td{padding:9px 12px}
+    html[data-skin] tbody td:first-child{font-size:1.0625rem}
+  }
+  @media print{.side-rail{display:none!important}.admin-body{display:block}}
+  @media(prefers-reduced-motion:reduce){.admin-body,.rail-fold-icon,.side-rail .rail-label{transition:none!important}}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -514,14 +719,8 @@
         <span class="brand-meta">길음점 · 성장 기록 관리</span>
       </span>
     </a>
-    <nav class="top-nav" aria-label="관리 영역 바로가기">
-      <a href="#results-drawer">결과지</a>
-      <a href="#consulting-kit-drawer">상담 키트</a>
-      <a href="#tools-drawer">운영 도구</a>
-      <a href="#apt-drawer">APT</a>
-      <a href="#mbti-drawer">MBTI</a>
-      <a href="#growth-drawer">성장기록</a>
-    </nav>
+    <nav class="crumbs" aria-label="현재 위치"><ol><li>성장 기록 관리</li><li aria-current="location" id="crumb-current">결과지</li></ol></nav>
+    <span class="nav-sp" aria-hidden="true"></span>
     <div class="nav-tools">
       <label class="theme-switch" for="theme-select">
         <span class="sr-only">화면 테마</span>
@@ -542,12 +741,26 @@
     </div>
   </div>
 </header>
+<div class="admin-body">
+  <aside class="side-rail" id="admin-rail" aria-label="관리 영역">
+    <nav class="top-nav" aria-label="관리 영역 바로가기">
+      <a href="#results-drawer" data-crumb="결과지"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span class="rail-label">결과지</span><span class="rail-count" id="rail-count-results" aria-hidden="true"></span></a>
+      <a href="#consulting-kit-drawer" data-crumb="상담 키트"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7"/></svg><span class="rail-label">상담 키트</span></a>
+      <a href="#tools-drawer" data-crumb="운영 도구"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rail-label">운영 도구</span></a>
+      <a href="#apt-drawer" data-crumb="APT"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1"/><path d="m9 13 2 2 4-4"/></svg><span class="rail-label">APT</span><span class="rail-count" id="rail-count-apt" aria-hidden="true"></span></a>
+      <a href="#mbti-drawer" data-crumb="MBTI"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14.2A5 5 0 0 1 21.5 19"/></svg><span class="rail-label">MBTI</span><span class="rail-count" id="rail-count-mbti" aria-hidden="true"></span></a>
+      <a href="#growth-drawer" data-crumb="성장기록"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></svg><span class="rail-label">성장기록</span><span class="rail-count" id="rail-count-growth" aria-hidden="true"></span></a>
+    </nav>
+    <div class="rail-bottom">
+      <button class="rail-fold" id="rail-fold" type="button" aria-controls="admin-rail" aria-expanded="true"><svg class="rail-icon rail-fold-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m15 6-6 6 6 6"/></svg><span class="rail-label">사이드바 접기</span></button>
+    </div>
+  </aside>
 <main class="wrap" id="main-content">
   <section class="hero" aria-labelledby="page-title">
-    <div>
+    <div class="hero-head">
       <div class="eyebrow">Sangsangplex × <span data-skin-name>Clarity</span></div>
-      <h1 id="page-title">성장 기록을 한눈에,<br>다음 행동까지.</h1>
-      <p class="hero-copy">상생으로 연결하고, 상상으로 도전하며, 성찰로 성장합니다. 학생의 현재 기록과 후속 실행을 빠르게 찾고 안전하게 전달하세요.</p>
+      <h1 id="page-title">성장 기록 관리</h1>
+      <p class="hero-copy">성장 기록을 한눈에, 다음 행동까지. 학생의 현재 기록과 후속 실행을 빠르게 찾고 안전하게 전달하세요.</p>
     </div>
     <div class="hero-metrics" aria-label="관리 현황 요약">
       <div class="metric"><strong id="metric-students">—</strong><span>전체 학생</span></div>
@@ -583,7 +796,7 @@
           <label class="field" for="status-filter"><span class="field-label">기록 상태</span><select id="status-filter"><option value="all">전체 상태</option><option value="complete">결과지 완성</option><option value="followup">후속상담 있음</option><option value="pending">매니저 기록 대기</option></select></label>
           <label class="field field--secondary" for="type-filter"><span class="field-label">VLT 타입</span><select id="type-filter"><option value="all">전체 TYPE</option></select></label>
           <label class="field field--secondary" for="sort-filter"><span class="field-label">정렬</span><select id="sort-filter"><option value="original">등록 순서</option><option value="newest" selected>상담 최신순</option><option value="name">이름순</option></select></label>
-          <label class="field field--secondary" for="page-size"><span class="field-label">한 페이지</span><select id="page-size"><option value="10">10건씩 보기</option><option value="20">20건씩 보기</option></select></label>
+          <label class="field field--secondary" for="page-size"><span class="field-label">한 페이지</span><select id="page-size"><option value="10">10건씩 보기</option><option value="20">20건씩 보기</option><option value="30">30건씩 보기</option><option value="50">50건씩 보기</option></select></label>
           <button class="reset-button" id="reset-filters" type="button">초기화</button>
         </div>
         <div class="index-panel">
@@ -1097,6 +1310,7 @@
   </details>
   <footer>새 학생 사전보고서·결과지·매니저 기록지·후속상담 세션이 배포되면 목록과 배포 기록을 함께 갱신합니다.</footer>
 </main>
+</div>
 <script>
   // 해석상담 전 학부모용 사전보고서는 최종 결과지와 분리된 전용 링크로 관리합니다.
   const preAnalysisReports = [
@@ -2035,6 +2249,73 @@
   wasEditing = editing();
   renderPanel();
   void refresh();
+})();
+</script>
+<script>
+/* 레일(2026-12-04): 접기·펼치기, 지금 보고 있는 영역 표시, 영역별 건수. 학생 자료·정렬·링크는 건드리지 않습니다. */
+(function () {
+  "use strict";
+  var html = document.documentElement, KEY = "eduplexge-admin-rail";
+  var fold = document.getElementById("rail-fold");
+  var links = Array.prototype.slice.call(document.querySelectorAll(".side-rail .top-nav a[href^='#']"));
+  var crumb = document.getElementById("crumb-current");
+  function collapsed() {
+    var v = html.getAttribute("data-rail");
+    return v ? v === "collapsed" : window.innerWidth < 1280;
+  }
+  function syncFold() {
+    if (!fold) return;
+    var c = collapsed();
+    fold.setAttribute("aria-expanded", String(!c));
+    var label = fold.querySelector(".rail-label");
+    if (label) label.textContent = c ? "사이드바 펼치기" : "사이드바 접기";
+  }
+  if (fold) fold.addEventListener("click", function () {
+    var next = collapsed() ? "expanded" : "collapsed";
+    html.setAttribute("data-rail", next);
+    try { window.localStorage.setItem(KEY, next); } catch (error) { /* 이번 화면에만 */ }
+    syncFold();
+  });
+  window.addEventListener("resize", syncFold);
+  syncFold();
+
+  function setCurrent(link) {
+    links.forEach(function (a) { if (a === link) a.setAttribute("aria-current", "location"); else a.removeAttribute("aria-current"); });
+    if (crumb && link) crumb.textContent = link.getAttribute("data-crumb") || link.textContent.trim();
+    if (link && window.innerWidth < 1024 && link.scrollIntoView) {
+      var bar = link.parentNode, left = link.offsetLeft - 12;
+      if (left < bar.scrollLeft || link.offsetLeft + link.offsetWidth > bar.scrollLeft + bar.clientWidth) bar.scrollTo({ left: left, behavior: "smooth" });
+    }
+  }
+  // 레일에서 고른 영역은 사용자가 직접 스크롤할 때까지 표시를 유지합니다(페이지 끝 영역은 맨 위까지 올라가지 않으므로).
+  var locked = false;
+  links.forEach(function (a) { a.addEventListener("click", function () { locked = true; setCurrent(a); }); });
+  ["wheel", "touchstart", "keydown"].forEach(function (type) { window.addEventListener(type, function () { locked = false; }, { passive: true }); });
+  var sections = links.map(function (a) { return document.querySelector(a.getAttribute("href")); });
+  function spy() {
+    if (locked) return;
+    var line = (window.innerWidth < 1024 ? 120 : 80), pick = 0;
+    sections.forEach(function (el, i) { if (el && el.getBoundingClientRect().top - line <= 0) pick = i; });
+    if ((window.innerHeight + window.scrollY) >= document.documentElement.scrollHeight - 2) {
+      for (var i = sections.length - 1; i >= 0; i--) { if (sections[i] && sections[i].getBoundingClientRect().top < window.innerHeight) { pick = i; break; } }
+    }
+    if (links[pick] && links[pick].getAttribute("aria-current") !== "location") setCurrent(links[pick]);
+  }
+  var ticking = false;
+  window.addEventListener("scroll", function () { if (!ticking) { ticking = true; window.requestAnimationFrame(function () { ticking = false; spy(); }); } }, { passive: true });
+  document.querySelectorAll("details.drawer").forEach(function (d) { d.addEventListener("toggle", spy); });
+  spy();
+
+  function count(id, from) {
+    var el = document.getElementById(id), src = document.getElementById(from);
+    if (!el || !src) return;
+    var m = (src.textContent || "").match(/\d+/);
+    el.textContent = m ? m[0] : "";
+  }
+  count("rail-count-results", "metric-students");
+  count("rail-count-apt", "metric-apt");
+  count("rail-count-mbti", "mbti-drawer-count");
+  count("rail-count-growth", "growth-drawer-count");
 })();
 </script>
 <script src="../assets/page-editor/page-editor.js" defer data-page-editor></script>
