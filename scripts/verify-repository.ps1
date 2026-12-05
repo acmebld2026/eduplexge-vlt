@@ -80,6 +80,35 @@ foreach ($m in [regex]::Matches($admin, '\b(date|updated):\s*"([^"]*)"')) {
     }
 }
 
+# The approved parent-facing card is required for manual and generated reports.
+$parentSlugs=[System.Collections.Generic.HashSet[string]]::new()
+foreach($row in [regex]::Matches($admin,'(?is)<tr\b[^>]*>.*?</tr>')){
+    $cells=[regex]::Matches($row.Value,'(?is)<td\b[^>]*>.*?</td>')
+    if($cells.Count -lt 4){continue}
+    foreach($m in [regex]::Matches($cells[2].Value,'(?i)href="(?:https://guide\.sangsangplex\.com/eduplexge/|\.\./)([a-z0-9]{8})/')){
+        $null=$parentSlugs.Add($m.Groups[1].Value)
+    }
+}
+foreach($relativePath in $htmlFiles){
+    if($relativePath -notmatch '^([a-z0-9]{8})/index\.html$'){continue}
+    $slug=$Matches[1]
+    $page=[IO.File]::ReadAllText((Join-Path $root $relativePath))
+    $head=([regex]::Split($page,'(?i)</head\s*>',2))[0]
+    if(!$parentSlugs.Contains($slug) -and $head -notmatch '(?is)<title>[^<]*VLT[-‑ ]?5G[^<]*(?:사전보고서|사전 분석|사전분석|학부모용.*초안)[^<]*</title>'){continue}
+    $image='https://guide.sangsangplex.com/eduplexge/assets/vlt5g-kakao-card-800x400-contact-v3.png'
+    $expected=[ordered]@{
+       'og:image'=$image; 'og:image:secure_url'=$image; 'og:image:type'='image/png'
+       'og:image:width'='800'; 'og:image:height'='400'; 'twitter:image'=$image; 'twitter:card'='summary_large_image'
+    }
+    foreach($key in $expected.Keys){
+        $keyTag='(?i)<meta\b[^>]*\b(?:name|property)=["'']'+[regex]::Escape($key)+'["''][^>]*>'
+        $tags=[regex]::Matches($head,$keyTag)
+        if($tags.Count -ne 1 -or $tags[0].Value -notmatch ('(?i)\bcontent=["'']'+[regex]::Escape($expected[$key])+'["'']')){
+            $errors.Add("학부모용 공통 썸네일 불일치: $relativePath ($key)")
+        }
+    }
+}
+
 if ($errors.Count -gt 0) {
     Write-Host '저장소 검증 실패:' -ForegroundColor Red
     $errors | ForEach-Object { Write-Host "- $_" -ForegroundColor Red }
