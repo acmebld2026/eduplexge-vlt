@@ -537,10 +537,10 @@
   .admin-body{--rail-w:200px;display:grid;grid-template-columns:var(--rail-w) minmax(0,1fr);align-items:start;transition:grid-template-columns var(--dur-snappy,.4s) var(--ease-snappy,ease)}
   .side-rail{position:sticky;top:var(--top-h);z-index:40;display:flex;flex-direction:column;justify-content:space-between;gap:8px;height:calc(100vh - var(--top-h));height:calc(100dvh - var(--top-h));padding:10px 8px;background:var(--paper);border-right:2px solid var(--ink)}
   html[data-skin] .side-rail .top-nav{display:grid;gap:2px;align-content:start;justify-content:stretch;overflow:visible;border-top:0;padding-top:0}
-  html[data-skin] .side-rail .top-nav a,.rail-fold{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm,12px);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
+  html[data-skin] .side-rail .top-nav a,.rail-fold{position:relative;box-sizing:border-box;display:flex;align-items:center;gap:12px;width:100%;min-width:0;min-height:44px;padding:0 12px;border:0;border-radius:var(--radius-sm,12px);background:transparent;color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600;text-align:left;text-decoration:none;white-space:nowrap;cursor:pointer}
   .rail-icon{flex:none;color:var(--blue-deep)}
   .rail-label{min-width:0;overflow:hidden;text-overflow:ellipsis}
-  .rail-count{margin-left:auto;padding-left:6px;color:var(--muted);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}
+  .rail-count{flex:none;margin-left:auto;padding-left:6px;color:var(--muted);font-size:.8125rem;font-weight:600;font-variant-numeric:tabular-nums}
   .rail-count:empty{display:none}
   html[data-skin] .side-rail .top-nav a:hover,.rail-fold:hover{background:var(--parchment)}
   html[data-skin] .side-rail .top-nav a[aria-current="location"]{background:var(--blue);color:var(--white);font-weight:700}
@@ -707,6 +707,28 @@
   @media print{.side-rail{display:none!important}.admin-body{display:block}}
   @media(prefers-reduced-motion:reduce){.admin-body,.rail-fold-icon,.side-rail .rail-label{transition:none!important}}
 </style>
+<style id="memo-hues">
+  /* 메모 칩 색 구분(2026-12-07). 값은 Kit 06 Clarity v6.6 조화 스펙트럼(components.css --cl-hue-*)을 그대로 옮겼습니다.
+     결과지 공용 tokens.css 사본에는 스펙트럼이 없어, 공용 파일을 바꾸지 않고 이 화면 안에서만 씁니다(업무 화면 = 완화된 색 기준).
+     학년·이력 파랑 · 일정 보라 · 원장 권고·제안 살구 · 합의·확정 초록 · 가족 결정·확인 대기 분홍 · 담당 청록 · 프로그램 구성 하늘 · 그 밖 흰 칩 */
+  html[data-skin="clarity"]{--cl-hue-blue-fill:#d1e5fe;--cl-hue-blue-tint:#ecf4ff;--cl-hue-blue-mark:#2c7ad6;--cl-hue-blue-ink:#1257a4; --cl-hue-sky-fill:#b9ecff;--cl-hue-sky-tint:#e3f7ff;--cl-hue-sky-mark:#0588a7;--cl-hue-sky-ink:#046279; --cl-hue-teal-fill:#a7f3f2;--cl-hue-teal-tint:#ddfafa;--cl-hue-teal-mark:#128c8c;--cl-hue-teal-ink:#0b6565; --cl-hue-green-fill:#ceefbd;--cl-hue-green-tint:#ebf8e4;--cl-hue-green-mark:#4c8e18;--cl-hue-green-ink:#336704; --cl-hue-orange-fill:#ffdbc1;--cl-hue-orange-tint:#fff0e6;--cl-hue-orange-mark:#b56205;--cl-hue-orange-ink:#834604; --cl-hue-pink-fill:#fed8dc;--cl-hue-pink-tint:#ffeff1;--cl-hue-pink-mark:#c54863;--cl-hue-pink-ink:#952c45; --cl-hue-purple-fill:#eadbfe;--cl-hue-purple-tint:#f6f0ff;--cl-hue-purple-mark:#915dc5;--cl-hue-purple-ink:#6b3e95;}
+  html[data-skin="clarity"][data-theme="dark"]{--cl-hue-blue-fill:#23436c;--cl-hue-blue-tint:#17273c;--cl-hue-blue-mark:#7bb4fd;--cl-hue-blue-ink:#b3d4ff; --cl-hue-sky-fill:#044a5c;--cl-hue-sky-tint:#062b36;--cl-hue-sky-mark:#1fc3ee;--cl-hue-sky-ink:#87dffe; --cl-hue-teal-fill:#084c4d;--cl-hue-teal-tint:#012d2d;--cl-hue-teal-mark:#0bcaca;--cl-hue-teal-ink:#7ae6e5; --cl-hue-green-fill:#2f4c1d;--cl-hue-green-tint:#1c2b14;--cl-hue-green-mark:#85c660;--cl-hue-green-ink:#b4e09e; --cl-hue-orange-fill:#61360f;--cl-hue-orange-tint:#37210f;--cl-hue-orange-mark:#f79643;--cl-hue-orange-ink:#ffc396; --cl-hue-pink-fill:#662e38;--cl-hue-pink-tint:#391d21;--cl-hue-pink-mark:#fd889b;--cl-hue-pink-ink:#fdbec5; --cl-hue-purple-fill:#4c3664;--cl-hue-purple-tint:#2c2138;--cl-hue-purple-mark:#c797fd;--cl-hue-purple-ink:#dec3ff;}
+  html[data-skin="clarity"][data-theme="light-hc"]{--cl-hue-blue-fill:#c9e0fe;--cl-hue-blue-tint:#ecf4ff;--cl-hue-blue-mark:#0b61bb;--cl-hue-blue-ink:#034182; --cl-hue-sky-fill:#ace9ff;--cl-hue-sky-tint:#e3f7ff;--cl-hue-sky-mark:#056e88;--cl-hue-sky-ink:#084a5c; --cl-hue-teal-fill:#9defee;--cl-hue-teal-tint:#ddfafa;--cl-hue-teal-mark:#0e7272;--cl-hue-teal-ink:#044d4d; --cl-hue-green-fill:#c7ebb6;--cl-hue-green-tint:#ebf8e4;--cl-hue-green-mark:#3a7405;--cl-hue-green-ink:#254e00; --cl-hue-orange-fill:#fed5b6;--cl-hue-orange-tint:#fff0e6;--cl-hue-orange-mark:#934f05;--cl-hue-orange-ink:#653400; --cl-hue-pink-fill:#ffd0d5;--cl-hue-pink-tint:#ffeff1;--cl-hue-pink-mark:#aa2e4d;--cl-hue-pink-ink:#771731; --cl-hue-purple-fill:#e7d5fe;--cl-hue-purple-tint:#f6f0ff;--cl-hue-purple-mark:#7945ab;--cl-hue-purple-ink:#532a78;}
+  html[data-skin="clarity"][data-theme="dark-hc"]{--cl-hue-blue-fill:#183860;--cl-hue-blue-tint:#102034;--cl-hue-blue-mark:#92c1fd;--cl-hue-blue-ink:#d4e6ff; --cl-hue-sky-fill:#023f4f;--cl-hue-sky-tint:#01242e;--cl-hue-sky-mark:#23d1ff;--cl-hue-sky-ink:#bfedfe; --cl-hue-teal-fill:#044141;--cl-hue-teal-tint:#002525;--cl-hue-teal-mark:#0dd8d9;--cl-hue-teal-ink:#a4f6f5; --cl-hue-green-fill:#244112;--cl-hue-green-tint:#15240d;--cl-hue-green-mark:#92d36d;--cl-hue-green-ink:#cef1bc; --cl-hue-orange-fill:#562b02;--cl-hue-orange-tint:#2f1907;--cl-hue-orange-mark:#fea660;--cl-hue-orange-ink:#feddc6; --cl-hue-pink-fill:#5a242e;--cl-hue-pink-tint:#31161a;--cl-hue-pink-mark:#fe9eac;--cl-hue-pink-ink:#ffdade; --cl-hue-purple-fill:#422c59;--cl-hue-purple-tint:#241930;--cl-hue-purple-mark:#d0a9fd;--cl-hue-purple-ink:#ecddff;}
+  html[data-skin="clarity"] [data-memo-kind="grade"]{--memo-fill:var(--cl-hue-blue-fill);--memo-tint:var(--cl-hue-blue-tint);--memo-mark:var(--cl-hue-blue-mark);--memo-ink:var(--cl-hue-blue-ink)}
+  html[data-skin="clarity"] [data-memo-kind="timeline"]{--memo-fill:var(--cl-hue-purple-fill);--memo-tint:var(--cl-hue-purple-tint);--memo-mark:var(--cl-hue-purple-mark);--memo-ink:var(--cl-hue-purple-ink)}
+  html[data-skin="clarity"] [data-memo-kind="rec"]{--memo-fill:var(--cl-hue-orange-fill);--memo-tint:var(--cl-hue-orange-tint);--memo-mark:var(--cl-hue-orange-mark);--memo-ink:var(--cl-hue-orange-ink)}
+  html[data-skin="clarity"] [data-memo-kind="agreed"]{--memo-fill:var(--cl-hue-green-fill);--memo-tint:var(--cl-hue-green-tint);--memo-mark:var(--cl-hue-green-mark);--memo-ink:var(--cl-hue-green-ink)}
+  html[data-skin="clarity"] [data-memo-kind="pending"]{--memo-fill:var(--cl-hue-pink-fill);--memo-tint:var(--cl-hue-pink-tint);--memo-mark:var(--cl-hue-pink-mark);--memo-ink:var(--cl-hue-pink-ink)}
+  html[data-skin="clarity"] [data-memo-kind="staff"]{--memo-fill:var(--cl-hue-teal-fill);--memo-tint:var(--cl-hue-teal-tint);--memo-mark:var(--cl-hue-teal-mark);--memo-ink:var(--cl-hue-teal-ink)}
+  html[data-skin="clarity"] [data-memo-kind="program"]{--memo-fill:var(--cl-hue-sky-fill);--memo-tint:var(--cl-hue-sky-tint);--memo-mark:var(--cl-hue-sky-mark);--memo-ink:var(--cl-hue-sky-ink)}
+  html[data-skin="clarity"] .memo-chips li[data-memo-kind]{background:var(--memo-tint);border-color:var(--memo-fill);color:var(--memo-ink);font-weight:600}
+  html[data-skin="clarity"][data-theme$="-hc"] .memo-chips li[data-memo-kind]{border-color:var(--memo-mark)}
+  .memo-legend{display:none}
+  html[data-skin="clarity"] .memo-legend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin:0 0 8px;padding:0;list-style:none;font-size:.75rem;color:var(--cl-label-3)}
+  html[data-skin="clarity"] .memo-legend li{display:inline-flex;align-items:center;gap:5px;padding:1px 9px;border:1px solid var(--memo-fill);border-radius:var(--radius-capsule,999px);background:var(--memo-tint);color:var(--memo-ink);font-weight:600}
+  html[data-skin="clarity"] .memo-legend li:first-child{padding:1px 2px 1px 0;border:0;background:none;color:var(--cl-label-3);font-weight:600}
+</style>
 </head>
 <body>
 <a class="skip-link" href="#main-content">본문으로 바로가기</a>
@@ -744,7 +766,7 @@
 <div class="admin-body">
   <aside class="side-rail" id="admin-rail" aria-label="관리 영역">
     <nav class="top-nav" aria-label="관리 영역 바로가기">
-      <a href="https://guide.sangsangplex.com/" data-crumb="GUIDE 메인"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1V10"/></svg><span class="rail-label">GUIDE 메인페이지로 가기</span></a>
+      <a href="https://guide.sangsangplex.com/" data-crumb="GUIDE 메인" title="GUIDE 메인페이지로 가기" aria-label="GUIDE 메인페이지로 가기"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m3 11 9-8 9 8"/><path d="M5 10v10a1 1 0 0 0 1 1h5v-6h4v6h5a1 1 0 0 0 1-1V10"/></svg><span class="rail-label">GUIDE 메인으로</span></a>
       <a href="#results-drawer" data-crumb="결과지"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M9 13h6"/><path d="M9 17h4"/></svg><span class="rail-label">결과지</span><span class="rail-count" id="rail-count-results" aria-hidden="true"></span></a>
       <a href="#consulting-kit-drawer" data-crumb="상담 키트"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8h7"/></svg><span class="rail-label">상담 키트</span></a>
       <a href="#tools-drawer" data-crumb="운영 도구"><svg class="rail-icon" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18v3h3l6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg><span class="rail-label">운영 도구</span></a>
@@ -1726,6 +1748,47 @@
     return value.charAt(0).toUpperCase();
   }
 
+  // 메모 칩 색 구분(2026-12-07): 문구로 종류를 정하고, 색은 #memo-hues 스타일이 맡는다. 맞는 종류가 없으면 흰 칩 그대로.
+  const MEMO_KIND_LABELS = {
+    grade: "학년·이력",
+    timeline: "일정",
+    rec: "원장 권고·제안",
+    agreed: "합의·확정",
+    pending: "가족 결정·확인 대기",
+    staff: "담당",
+    program: "프로그램 구성"
+  };
+  function memoKind(text) {
+    const t = text.trim();
+    if (/^(원장|결과지)\s*(권고|제안)/.test(t)) return "rec";
+    if (/^(최종 (합의|구성)|함께 정한|어머님 동의|등록 완료)/.test(t)) return "agreed";
+    if (/(매니저|부원장|교실장)/.test(t)) return "staff";
+    if (/^(예비)?[초중고]\d(\([^)]*\))?(\s*자퇴)?$/.test(t) || /(재등록|재방문|재진입)/.test(t)) return "grade";
+    if (/^(\d{1,2}\/\d{1,2}|\d{4}-\d{2}-\d{2})/.test(t)) return "timeline";
+    if (/(결정|미확정|미정|미확인|미진행|추후|대기|확인 필요|확인 후|다시 받기|예정|논의|검토|판단|의향|전송|여부)/.test(t)) return "pending";
+    if (/^(\d{1,2}월\s|OT\s)/.test(t)) return "timeline";
+    if (/(개별지도|상담\s?[&·]?\s?관리|상담 \d+회|관리 [주월화수목금]|주\s?\d|등원|특강|패키지|콤마|과외|학원|인강|체류|수업)/.test(t)) return "program";
+    if (/\d{1,2}\/\d{1,2}/.test(t)) return "timeline";
+    return "";
+  }
+  (function addMemoLegend() {
+    const scroll = resultTable.closest(".table-scroll");
+    if (!scroll || scroll.previousElementSibling?.classList.contains("memo-legend")) return;
+    const legend = document.createElement("ul");
+    legend.className = "memo-legend";
+    legend.setAttribute("aria-label", "메모 색 구분");
+    const head = document.createElement("li");
+    head.textContent = "메모 색";
+    legend.appendChild(head);
+    Object.keys(MEMO_KIND_LABELS).forEach((kind) => {
+      const item = document.createElement("li");
+      item.dataset.memoKind = kind;
+      item.textContent = MEMO_KIND_LABELS[kind];
+      legend.appendChild(item);
+    });
+    scroll.before(legend);
+  })();
+
   const headers = ["학생", "상담일 · TYPE", "학부모용", "매니저 기록", "성장기록부", "사전보고서", "MBTI 가족 역동", "후속상담"];
   Array.from(resultTable.tHead.rows[0].cells).forEach((cell, index) => { cell.textContent = headers[index]; });
 
@@ -1789,6 +1852,11 @@
       memoItems.forEach((item) => {
         const chip = document.createElement("li");
         chip.textContent = item;
+        const kind = memoKind(item);
+        if (kind) {
+          chip.dataset.memoKind = kind;
+          chip.title = MEMO_KIND_LABELS[kind];
+        }
         list.appendChild(chip);
       });
       badge.append(label, list);
