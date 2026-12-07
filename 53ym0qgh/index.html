@@ -339,8 +339,8 @@ ul,ol{margin:0}
   .evidence-index summary{list-style:none}
 }
 </style>
-<meta name="vlt5g-design-skin" content="clarity 2026-11-26.1; kind=manager; source=20260923_박서진08_TYPE7_매니저기록지.html; source-sha256=a52da51c337b301c29ef1c008129982dd12c6ac999348ecd0974b0ca5ce0a65f; orig-html=PGh0bWwgbGFuZz0ia28iPg==; orig-body=PGJvZHk+">
-<style data-clarity-tokens="kit06 74a0a39a2a08">
+<meta name="vlt5g-design-skin" content="clarity 2026-12-07.1; kind=manager; source=20260923_박서진08_TYPE7_매니저기록지.html; source-sha256=a52da51c337b301c29ef1c008129982dd12c6ac999348ecd0974b0ca5ce0a65f; orig-html=PGh0bWwgbGFuZz0ia28iPg==; orig-body=PGJvZHk+">
+<style data-clarity-tokens="kit06 4fc9ff1febbd">
 /* 상상플렉스 Clarity — generated from tokens.json */
 :root, [data-theme="light"] {
   --cl-canvas: #f2f3f5;
@@ -692,6 +692,8 @@ ul,ol{margin:0}
   --motion-stagger-max: 6;
   --motion-flex: 3px;
   --motion-deceleration: 0.998;
+  --tip-delay: 600ms;
+  --tip-skip: 300ms;
   --layout-max: 1080px;
   --layout-readable: 680px;
   --margin: 20px;
@@ -721,7 +723,7 @@ ul,ol{margin:0}
 .metric { font-family: var(--font-sans); font-size: 3rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
 
 </style>
-<style data-clarity-skin="2026-11-26.1">
+<style data-clarity-skin="2026-12-07.1">
 /* VLT-5G 매니저 기록지 — Clarity(Kit 06) 디자인 스킨 2026-11-26.1
    매니저 공통 렌더러(vlt5g_manager_common.js) 결과물에 덧입힌다. 마크업·문장·data-board-* 속성은 그대로 둔다.
    색·간격·모서리는 토큰만. 상태 색: 완료·합의·자산 = success, 위험·병목 = danger, 원장 권고·다음·확인 필요 = 노랑 highlight,
@@ -1058,7 +1060,7 @@ html:root{
 
 </style>
 </head>
-<body class="cl-root" data-clarity-skin="2026-11-26.1">
+<body class="cl-root" data-clarity-skin="2026-12-07.1">
 <nav class="m-nav" aria-label="섹션 이동"><div class="m-nav-in"><a class="nav-back" href="../admin-4ck2v7p3/">← 관리자 목록</a><a href="#m-actions">지금 할 일</a><a href="#m-decisions">결정 보드</a><a href="#m-timeline">상담 여정</a><a href="#m-snapshot">진단</a><a href="#m-profile">검사 지표</a><a href="#m-bottlenecks">병목 인과</a><a href="#m-subjects">과목 작전</a><a href="#m-program">프로그램·비용</a><a href="#m-playbook">플레이북</a><a href="#m-checkpoints">확인 지표</a><a href="#m-evidence">근거 색인</a><a class="nav-board" href="https://manager.sangsangplex.com/vlt5g/53ym0qgh">협업 보드</a></div></nav>
 <main class="wrap">
 <section id="m-hero" class="hero">
@@ -1191,7 +1193,7 @@ html:root{
 })();
 </script>
 <script src="../assets/page-editor/page-editor.js" defer data-page-editor></script>
-<script data-clarity-enhancer="2026-11-26.1">
+<script data-clarity-enhancer="2026-12-07.1">
 /* VLT-5G 매니저 기록지 Clarity 보강 2026-11-26.1
    1) 섹션 제목 픽토그램  2) 줄바꿈 덩어리(→, 띄운 ·)  3) 공용 체크
    공용 체크: data-board-item 항목마다 체크 칸을 붙이고, 성장관리 센터 공용 API(로그인 없음)에 저장한다.
@@ -1396,7 +1398,7 @@ html:root{
 })();
 
 </script>
-<script data-clarity-normalize="2026-11-26.1">
+<script data-clarity-normalize="2026-12-07.1">
 /* VLT-5G Clarity 공통 안전장치 2026-11-26.1 — 학부모용·매니저용 공통, 보강 스크립트 다음에 실행
    스킨이 모르는 옛 구성요소(예전 템플릿 전용 클래스)를 Clarity 규칙 안으로 들인다. 글자는 바꾸지 않는다.
    1) 색: 토큰 밖 글자·면·테두리 색을 같은 역할의 가장 가까운 토큰으로 맞춘다(색상 계열 유지 — 초록은 success, 붉은·주황은 danger,
