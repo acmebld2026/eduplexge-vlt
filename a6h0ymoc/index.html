@@ -1,0 +1,1201 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-cl-palette="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>김도윤12 어머님 통화 · 교실장 내방 상담 플로우</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 상상플렉스 Clarity — generated from tokens.json */
+:root, [data-theme="light"] {
+  --cl-canvas: #f2f3f5;
+  --cl-surface: #ffffff;
+  --cl-surface-2: #f7f8fa;
+  --cl-fill: #e7e9ed;
+  --cl-thumb: #ffffff;
+  --cl-label: #0f1216;
+  --cl-label-2: #454c57;
+  --cl-label-3: #5f6672;
+  --cl-separator: #e1e3e8;
+  --cl-control: #7d8590;
+  --cl-glass: rgba(248, 249, 251, .78);
+  --cl-glass-tinted: rgba(248, 249, 251, .93);
+  --cl-glass-clear: rgba(255, 255, 255, .16);
+  --cl-glass-solid: #f7f8fa;
+  --cl-glass-specular: rgba(255, 255, 255, .95);
+  --cl-glass-rim: rgba(15, 18, 22, .14);
+  --cl-glass-glow: rgba(255, 255, 255, .7);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(15, 18, 22, .28);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: var(--edu-blue-deep);
+  --cl-on-accent: #ffffff;
+  --cl-accent-tint: #e3edf8;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: var(--edu-blue-deep);
+  --cl-mark-bg: var(--edu-yellow);
+  --cl-mark-text: var(--cl-label);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #2f7736;
+  --cl-on-success: #ffffff;
+  --cl-success-tint: #e6f3dd;
+  --cl-info: #066a9e;
+  --cl-on-info: #ffffff;
+  --cl-info-tint: #e6f1f9;
+  --cl-danger: #a71943;
+  --cl-on-danger: #ffffff;
+  --cl-danger-tint: #fbe9ee;
+  --cl-preview-frame: #a71943;
+  --cl-preview-frame-fill: rgba(167, 25, 67, 0.08);
+  --cl-preview-break: #6b727d;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #2f7736;
+  --on-accent-green: #ffffff;
+  --accent-green-tint: #e6f3dd;
+  --accent-ink: #0f1216;
+  --on-accent-ink: #ffffff;
+  --accent-ink-tint: #e7e9ed;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: var(--cl-surface);
+  --mix-chart-context: 45%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-3);
+  --chart-1: #0054a7;
+  --chart-2: #3f9a2c;
+  --chart-3: #0a8fd0;
+  --chart-4: #c8285a;
+  --chart-5: #7d8590;
+  --chart-seq-1: #7fb0e6;
+  --chart-seq-2: #3f86d0;
+  --chart-seq-3: #0060b8;
+  --chart-seq-4: #003f80;
+  --chart-grid: var(--cl-separator);
+  --chart-track: var(--cl-fill);
+  --cl-shadow-float: 0 6px 24px rgba(15, 18, 22, .10), 0 1px 2px rgba(15, 18, 22, .06);
+  --cl-shadow-modal: 0 24px 64px rgba(15, 18, 22, .18), 0 2px 6px rgba(15, 18, 22, .08);
+  --cl-shadow-knob: 0 2px 6px rgba(15, 18, 22, .2), 0 0 0 .5px rgba(15, 18, 22, .08);
+}
+[data-theme="dark"] {
+  --cl-canvas: #000000;
+  --cl-surface: #16181c;
+  --cl-surface-2: #1f2226;
+  --cl-fill: #24272d;
+  --cl-thumb: #3a3e46;
+  --cl-label: #f5f6f8;
+  --cl-label-2: #c1c6ce;
+  --cl-label-3: #9aa1ac;
+  --cl-separator: #2c2f35;
+  --cl-control: #6c737e;
+  --cl-glass: rgba(30, 32, 37, .74);
+  --cl-glass-tinted: rgba(30, 32, 37, .92);
+  --cl-glass-clear: rgba(255, 255, 255, .08);
+  --cl-glass-solid: #1e2025;
+  --cl-glass-specular: rgba(255, 255, 255, .34);
+  --cl-glass-rim: rgba(0, 0, 0, .62);
+  --cl-glass-glow: rgba(255, 255, 255, .2);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .5);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: var(--edu-yellow);
+  --cl-on-accent: #0b0d10;
+  --cl-accent-tint: #2b2a0a;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: var(--edu-blue-deep);
+  --cl-mark-bg: rgba(0, 0, 0, 0);
+  --cl-mark-text: var(--edu-yellow);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #7fcc45;
+  --cl-on-success: #0b0d10;
+  --cl-success-tint: #1c2a14;
+  --cl-info: #5cb8ea;
+  --cl-on-info: #0b0d10;
+  --cl-info-tint: #0f2230;
+  --cl-danger: #ff7591;
+  --cl-on-danger: #0b0d10;
+  --cl-danger-tint: #2e1219;
+  --cl-preview-frame: #a71943;
+  --cl-preview-frame-fill: rgba(167, 25, 67, 0.08);
+  --cl-preview-break: #6b727d;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #7fcc45;
+  --on-accent-green: #0b0d10;
+  --accent-green-tint: #1c2a14;
+  --accent-ink: #f5f6f8;
+  --on-accent-ink: #0b0d10;
+  --accent-ink-tint: #2a2d33;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: #4f545c;
+  --mix-chart-context: 15%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-3);
+  --chart-1: #0081cc;
+  --chart-2: #579b26;
+  --chart-3: #1fa0dc;
+  --chart-4: #e43d68;
+  --chart-5: #8a919c;
+  --chart-seq-1: #1d4f85;
+  --chart-seq-2: #2a6cb0;
+  --chart-seq-3: #4f9be0;
+  --chart-seq-4: #9cc8f0;
+  --cl-shadow-float: 0 6px 24px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .35);
+  --cl-shadow-modal: 0 24px 64px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .4);
+  --cl-shadow-knob: 0 2px 6px rgba(0, 0, 0, .5), 0 0 0 .5px rgba(0, 0, 0, .3);
+}
+[data-theme="light-hc"] {
+  --cl-canvas: #ffffff;
+  --cl-surface: #ffffff;
+  --cl-surface-2: #f2f3f5;
+  --cl-fill: #e7e9ed;
+  --cl-thumb: #ffffff;
+  --cl-label: #000000;
+  --cl-label-2: #262a31;
+  --cl-label-3: #353a42;
+  --cl-separator: #6b727d;
+  --cl-control: #4a515c;
+  --cl-glass: rgba(255, 255, 255, .97);
+  --cl-glass-tinted: #ffffff;
+  --cl-glass-clear: rgba(255, 255, 255, .92);
+  --cl-glass-solid: #ffffff;
+  --cl-glass-specular: rgba(255, 255, 255, 0);
+  --cl-glass-rim: #000000;
+  --cl-glass-glow: rgba(0, 0, 0, .08);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .5);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: #003f80;
+  --cl-on-accent: #ffffff;
+  --cl-accent-tint: #e3edf8;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: #003f80;
+  --cl-mark-bg: var(--edu-yellow);
+  --cl-mark-text: var(--cl-label);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #1f5426;
+  --cl-on-success: #ffffff;
+  --cl-success-tint: #e6f3dd;
+  --cl-info: #04406a;
+  --cl-on-info: #ffffff;
+  --cl-info-tint: #e6f1f9;
+  --cl-danger: #7d0f30;
+  --cl-on-danger: #ffffff;
+  --cl-danger-tint: #fbe9ee;
+  --cl-preview-frame: #7d0f30;
+  --cl-preview-frame-fill: rgba(125, 15, 48, 0.1);
+  --cl-preview-break: #3d434c;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #1f5426;
+  --on-accent-green: #ffffff;
+  --accent-green-tint: #e6f3dd;
+  --accent-ink: #000000;
+  --on-accent-ink: #ffffff;
+  --accent-ink-tint: #e7e9ed;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: var(--cl-surface);
+  --mix-chart-context: 55%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-2);
+  --chart-1: #0054a7;
+  --chart-2: #3f9a2c;
+  --chart-3: #0a8fd0;
+  --chart-4: #c8285a;
+  --chart-5: #7d8590;
+  --chart-seq-1: #7fb0e6;
+  --chart-seq-2: #3f86d0;
+  --chart-seq-3: #0060b8;
+  --chart-seq-4: #003f80;
+  --cl-shadow-float: 0 2px 8px rgba(0, 0, 0, .25);
+  --cl-shadow-modal: 0 8px 24px rgba(0, 0, 0, .35);
+  --cl-shadow-knob: 0 0 0 1.5px #000000;
+}
+[data-theme="dark-hc"] {
+  --cl-canvas: #000000;
+  --cl-surface: #0d0e10;
+  --cl-surface-2: #16181c;
+  --cl-fill: #24272d;
+  --cl-thumb: #4a4f58;
+  --cl-label: #ffffff;
+  --cl-label-2: #e3e6ea;
+  --cl-label-3: #ccd1d7;
+  --cl-separator: #8a919c;
+  --cl-control: #9aa1ac;
+  --cl-glass: rgba(13, 14, 16, .97);
+  --cl-glass-tinted: #0d0e10;
+  --cl-glass-clear: rgba(13, 14, 16, .92);
+  --cl-glass-solid: #0d0e10;
+  --cl-glass-specular: rgba(255, 255, 255, .35);
+  --cl-glass-rim: #ffffff;
+  --cl-glass-glow: rgba(255, 255, 255, .14);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .72);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: #fff100;
+  --cl-on-accent: #000000;
+  --cl-accent-tint: #2b2a0a;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: #003f80;
+  --cl-mark-bg: rgba(0, 0, 0, 0);
+  --cl-mark-text: var(--edu-yellow);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #a3e07a;
+  --cl-on-success: #000000;
+  --cl-success-tint: #1c2a14;
+  --cl-info: #8fd0f5;
+  --cl-on-info: #000000;
+  --cl-info-tint: #0f2230;
+  --cl-danger: #ff9db2;
+  --cl-on-danger: #000000;
+  --cl-danger-tint: #2e1219;
+  --cl-preview-frame: #7d0f30;
+  --cl-preview-frame-fill: rgba(125, 15, 48, 0.1);
+  --cl-preview-break: #3d434c;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #a3e07a;
+  --on-accent-green: #000000;
+  --accent-green-tint: #1c2a14;
+  --accent-ink: #ffffff;
+  --on-accent-ink: #000000;
+  --accent-ink-tint: #2a2d33;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: #5a606a;
+  --mix-chart-context: 25%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-2);
+  --chart-1: #0081cc;
+  --chart-2: #579b26;
+  --chart-3: #1fa0dc;
+  --chart-4: #e43d68;
+  --chart-5: #8a919c;
+  --chart-seq-1: #1d4f85;
+  --chart-seq-2: #2a6cb0;
+  --chart-seq-3: #4f9be0;
+  --chart-seq-4: #9cc8f0;
+  --cl-shadow-float: 0 2px 8px rgba(0, 0, 0, .8);
+  --cl-shadow-modal: 0 8px 24px rgba(0, 0, 0, .9);
+  --cl-shadow-knob: 0 0 0 1.5px #ffffff;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-sheet: 38px;
+  --radius-capsule: 999px;
+  --material-thin: 10px;
+  --material-regular: 24px;
+  --material-thick: 44px;
+  --material-saturate: 180%;
+  --dur-instant: 100ms;
+  --dur-press: 350ms;
+  --dur-snappy: 520ms;
+  --dur-smooth: 680ms;
+  --dur-bouncy: 740ms;
+  --dur-fade: 200ms;
+  --ease-press: linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 0.997, 0.998, 1);
+  --ease-snappy: linear(0, 0.056, 0.181, 0.33, 0.477, 0.608, 0.718, 0.804, 0.87, 0.918, 0.952, 0.975, 0.99, 0.999, 1.003, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1.003, 1);
+  --ease-smooth: linear(0, 0.058, 0.183, 0.325, 0.46, 0.578, 0.676, 0.755, 0.816, 0.864, 0.9, 0.926, 0.946, 0.961, 0.972, 0.98, 0.986, 0.99, 0.993, 0.995, 0.996, 0.997, 1);
+  --ease-bouncy: linear(0, 0.073, 0.237, 0.428, 0.611, 0.763, 0.879, 0.959, 1.009, 1.035, 1.045, 1.045, 1.038, 1.03, 1.021, 1.014, 1.008, 1.003, 1, 0.999, 0.998, 0.998, 1);
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --spring-press: 0.25 0;
+  --spring-snappy: 0.4 0.15;
+  --spring-smooth: 0.5 0;
+  --spring-bouncy: 0.5 0.3;
+  --spring-fade: 0.2 0;
+  --motion-enter-distance: 12px;
+  --motion-pop-scale: 0.92;
+  --motion-menu-scale: 0.18;
+  --motion-stagger: 30ms;
+  --motion-stagger-max: 6;
+  --motion-flex: 3px;
+  --motion-deceleration: 0.998;
+  --tip-delay: 600ms;
+  --tip-skip: 300ms;
+  --layout-max: 1080px;
+  --layout-readable: 680px;
+  --margin: 20px;
+  --gutter: 16px;
+  --hit-min: 44px;
+  --bar-height: 56px;
+  --w-preview: 45%;
+  --z-content: 0;
+  --z-bar: 20;
+  --z-popover: 40;
+  --z-sheet: 50;
+  --z-toast: 60;
+  --picto-xs: 14px;
+  --picto-sm: 16px;
+  --picto-md: 18px;
+  --picto-lg: 20px;
+  --picto-xl: 22px;
+  --picto-tile: 32px;
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-rounded: Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "D2Coding", Consolas, monospace;
+}
+@font-face { font-family: "Pretendard"; src: url("fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; font-style: normal; font-display: swap; }
+.large-title { font-family: var(--font-sans); font-size: 2.125rem; line-height: 1.24; font-weight: 800; letter-spacing: -0.022em; }
+.title-1 { font-family: var(--font-sans); font-size: 1.75rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+.title-2 { font-family: var(--font-sans); font-size: 1.375rem; line-height: 1.36; font-weight: 700; letter-spacing: -0.016em; }
+.title-3 { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.012em; }
+.headline { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; font-weight: 600; letter-spacing: -0.008em; }
+.body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.62; font-weight: 400; letter-spacing: -0.008em; }
+.callout { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; font-weight: 400; }
+.subheadline { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; font-weight: 400; }
+.footnote { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.45; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.4; font-weight: 500; letter-spacing: 0.01em; }
+.metric { font-family: var(--font-sans); font-size: 3rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--cl-canvas);color:var(--cl-label);font-family:var(--font-sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--cl-accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--space-5) var(--space-16)}
+
+/* 기능 층: 이동 막대만 유리 */
+.bar{position:sticky;top:var(--space-3);z-index:var(--z-bar);margin:var(--space-3) auto 0;max-width:1040px;padding:0 var(--space-5)}
+.bar__in{display:flex;gap:var(--space-1);align-items:center;overflow-x:auto;padding:var(--space-2);border-radius:var(--radius-capsule);background:var(--cl-glass);backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));-webkit-backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));box-shadow:inset 0 0 0 1px var(--cl-glass-rim),var(--cl-shadow-float);scrollbar-width:none}
+.bar__in::-webkit-scrollbar{display:none}
+.bar a{flex:none;display:inline-flex;align-items:center;min-height:var(--hit-min);padding:0 var(--space-4);border-radius:var(--radius-capsule);color:var(--cl-label-2);text-decoration:none;font-size:.875rem;font-weight:600;transition:background var(--dur-fade) var(--ease-standard),color var(--dur-fade) var(--ease-standard)}
+.bar a:hover{background:var(--cl-fill)}
+.bar a.is-on{background:var(--cl-accent-tint);color:var(--cl-accent)}
+.bar__prog{flex:none;margin-left:auto;padding:0 var(--space-3);font-size:.8125rem;font-weight:700;color:var(--cl-label-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 머리 */
+.head{padding:var(--space-12) 0 var(--space-6)}
+.eyebrow{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)}
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:var(--radius-capsule);background:var(--cl-fill);color:var(--cl-label-2);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.badge--hl{background:var(--cl-highlight);color:var(--cl-on-highlight)}
+.badge--info{background:var(--cl-info-tint);color:var(--cl-info)}
+.badge--ok{background:var(--cl-success-tint);color:var(--cl-success)}
+.badge--risk{background:var(--cl-danger-tint);color:var(--cl-danger)}
+.badge--accent{background:var(--cl-accent-tint);color:var(--cl-accent)}
+h1{margin:0;font-size:clamp(1.75rem,4.2vw,2.5rem);line-height:1.25;letter-spacing:-.02em}
+.lead{margin:var(--space-4) 0 0;max-width:46em;color:var(--cl-label-2);font-size:1.0625rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3);margin:var(--space-6) 0 0}
+.meta div{background:var(--cl-surface);border-radius:var(--radius-lg);padding:var(--space-4)}
+.meta dt{font-size:.8125rem;color:var(--cl-label-3);font-weight:700}
+.meta dd{margin:4px 0 0;font-weight:700}
+
+/* 구획 */
+section{margin-top:var(--space-12)}
+.sec-h{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)}
+.sec-n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-capsule);background:var(--cl-accent);color:var(--cl-on-accent);font-size:.875rem;font-weight:800}
+h2{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.sec-sub{margin:-8px 0 var(--space-5) 44px;color:var(--cl-label-2)}
+h3{margin:0 0 var(--space-2);font-size:1.125rem}
+.card{background:var(--cl-surface);border-radius:var(--radius-xl);padding:var(--space-6)}
+.card + .card{margin-top:var(--space-4)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-4)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3)}
+.muted{color:var(--cl-label-2)}
+.small{font-size:.875rem}
+ul.clean{margin:0;padding:0;list-style:none}
+ul.clean li{position:relative;padding-left:18px;margin:6px 0}
+ul.clean li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:var(--radius-capsule);background:var(--cl-control)}
+.em{color:var(--cl-accent);font-weight:800}
+.mark{background:var(--cl-mark-bg);color:var(--cl-mark-text);padding:0 3px;border-radius:var(--radius-xs)}
+blockquote.q{margin:var(--space-2) 0 0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--cl-surface-2);font-size:.9375rem}
+blockquote.q cite{display:block;margin-top:4px;font-style:normal;font-size:.8125rem;color:var(--cl-label-3)}
+
+/* 표 */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius-lg);background:var(--cl-surface)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.9375rem}
+.tbl th,.tbl td{padding:12px 14px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--cl-separator)}
+.tbl th{font-size:.8125rem;color:var(--cl-label-3);background:var(--cl-surface-2)}
+.tbl td.start,.tbl th.start{text-align:left}
+.tbl tr:last-child td{border-bottom:0}
+
+/* 알림 */
+.notice{display:flex;gap:var(--space-3);align-items:flex-start;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);background:var(--cl-info-tint);color:var(--cl-label)}
+.notice b.sym{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-capsule);background:var(--cl-info);color:var(--cl-on-info);font-size:.8125rem}
+.notice--risk{background:var(--cl-danger-tint)}
+.notice--risk b.sym{background:var(--cl-danger);color:var(--cl-on-danger)}
+.notice--ok{background:var(--cl-success-tint)}
+.notice--ok b.sym{background:var(--cl-success);color:var(--cl-on-success)}
+.notice + .notice{margin-top:var(--space-3)}
+.notice p{margin:0}
+
+/* 일정 */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3)}
+.days div{background:var(--cl-surface);border-radius:var(--radius-lg);padding:var(--space-4)}
+.days .when{font-size:.8125rem;font-weight:800;color:var(--cl-accent);font-variant-numeric:tabular-nums}
+.days h4{margin:4px 0 6px;font-size:1rem}
+.days p{margin:0;font-size:.875rem;color:var(--cl-label-2)}
+.days .is-call{box-shadow:inset 0 0 0 2px var(--cl-accent)}
+
+/* 체크 */
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--cl-separator)}
+.check li:last-child{border-bottom:0}
+.check input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border-radius:var(--radius-capsule);background:var(--cl-surface);box-shadow:inset 0 0 0 2px var(--cl-control);cursor:pointer;display:grid;place-items:center;transition:background var(--dur-snappy) var(--ease-snappy),box-shadow var(--dur-snappy) var(--ease-snappy)}
+.check input:checked{background:var(--cl-success);box-shadow:none}
+.check input:checked::after{content:"✓";color:var(--cl-on-success);font-size:.875rem;font-weight:900;line-height:1}
+.check input:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.check label{cursor:pointer}
+.check .why{display:block;color:var(--cl-label-2);font-size:.875rem;margin-top:2px}
+.check li.done label>b{color:var(--cl-label-3);text-decoration:line-through}
+.who{display:inline-flex;margin-left:6px;vertical-align:1px}
+
+/* 관문 */
+.gate{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-top:var(--space-4);padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-danger-tint)}
+.gate.is-open{background:var(--cl-success-tint)}
+.gate__sym{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:var(--radius-capsule);background:var(--cl-danger);color:var(--cl-on-danger);font-weight:900}
+.gate.is-open .gate__sym{background:var(--cl-success);color:var(--cl-on-success)}
+.gate__txt{flex:1;min-width:220px;margin:0;font-weight:700}
+.gate__txt small{display:block;font-weight:500;color:var(--cl-label-2)}
+.meter{flex:none;width:160px;height:8px;border-radius:var(--radius-capsule);background:var(--cl-fill);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--cl-success);border-radius:var(--radius-capsule);transition:width var(--dur-smooth) var(--ease-smooth)}
+
+/* 흐름 */
+.flow{position:relative;margin:0;padding:0;list-style:none}
+.flow>li{position:relative;padding-left:56px;margin-bottom:var(--space-4)}
+.flow>li::before{content:"";position:absolute;left:19px;top:44px;bottom:calc(-1 * var(--space-4));width:2px;background:var(--cl-separator)}
+.flow>li:last-child::before{display:none}
+.step-n{position:absolute;left:0;top:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-capsule);background:var(--cl-surface);box-shadow:inset 0 0 0 2px var(--cl-accent);color:var(--cl-accent);font-weight:800;transition:background var(--dur-snappy) var(--ease-snappy),color var(--dur-snappy) var(--ease-snappy)}
+.flow>li.is-done .step-n{background:var(--cl-success);box-shadow:none;color:var(--cl-on-success)}
+.step{background:var(--cl-surface);border-radius:var(--radius-xl);padding:var(--space-5) var(--space-6)}
+.step__top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2)}
+.step__top h3{margin:0;margin-right:auto}
+.step__goal{margin:0 0 var(--space-3);color:var(--cl-label-2)}
+.say{margin:var(--space-3) 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-accent-tint)}
+.say__who{display:block;font-size:.8125rem;font-weight:800;color:var(--cl-accent);margin-bottom:4px}
+.say p{margin:0}
+.say p + p{margin-top:8px}
+.listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.listen div{background:var(--cl-surface-2);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);font-size:.9375rem}
+.listen .k{display:block;font-size:.8125rem;font-weight:800;color:var(--cl-label-3);margin-bottom:2px}
+.listen .k.no{color:var(--cl-danger)}
+.step__done{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--cl-separator)}
+.step__done label{font-weight:700;cursor:pointer}
+
+/* 바꿔 말하기 */
+.swap td.no{color:var(--cl-danger)}
+.swap td.yes{color:var(--cl-label)}
+.swap td .sym{font-weight:900;margin-right:4px}
+
+/* 분기 탭 */
+.seg{display:flex;flex-wrap:wrap;gap:var(--space-1);padding:4px;border-radius:var(--radius-capsule);background:var(--cl-fill);width:fit-content;max-width:100%}
+.seg button{appearance:none;border:0;background:transparent;font:inherit;font-size:.875rem;font-weight:700;color:var(--cl-label-2);min-height:var(--hit-min);padding:0 var(--space-4);border-radius:var(--radius-capsule);cursor:pointer;transition:background var(--dur-snappy) var(--ease-snappy),color var(--dur-snappy) var(--ease-snappy)}
+.seg button[aria-selected="true"]{background:var(--cl-surface);color:var(--cl-label);box-shadow:inset 0 0 0 1px var(--cl-glass-rim)}
+.seg button:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.panel{margin-top:var(--space-4)}
+.panel[hidden]{display:none}
+.panel__q{font-size:1.25rem;font-weight:800;margin:0 0 var(--space-3)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:10px var(--space-4);margin:0}
+.kv dt{font-size:.8125rem;font-weight:800;color:var(--cl-label-3);padding-top:3px}
+.kv dd{margin:0}
+
+/* 입력 */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-4)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8125rem;font-weight:800;color:var(--cl-label-2)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--cl-label);background:var(--cl-surface-2);border:0;border-radius:var(--radius-sm);min-height:var(--hit-min);padding:10px 12px;box-shadow:inset 0 0 0 1px var(--cl-separator)}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cl-info)}
+.field--wide{grid-column:1/-1}
+.field .hint{font-size:.8125rem;color:var(--cl-label-3)}
+.field [aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--cl-danger)}
+.rule-out{margin-top:var(--space-4)}
+.report{margin:var(--space-4) 0 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-surface-2);font-family:var(--font-sans);font-size:.9375rem;line-height:1.7;white-space:pre-wrap}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.btn{appearance:none;border:0;font:inherit;font-size:.9375rem;font-weight:700;min-height:var(--hit-min);padding:0 var(--space-5);border-radius:var(--radius-capsule);cursor:pointer;transition:transform var(--dur-press) var(--ease-press),background var(--dur-fade) var(--ease-standard)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.btn--fill{background:var(--cl-accent);color:var(--cl-on-accent)}
+.btn--gray{background:var(--cl-fill);color:var(--cl-label)}
+.btn--plain{background:transparent;color:var(--cl-danger)}
+
+/* 알림 토스트: 기능 층 유리 */
+.toast{position:fixed;left:50%;bottom:var(--space-6);z-index:var(--z-toast);transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:var(--space-3) var(--space-5);border-radius:var(--radius-capsule);background:var(--cl-glass);backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));-webkit-backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));box-shadow:inset 0 0 0 1px var(--cl-glass-rim),var(--cl-shadow-float);font-weight:700;font-size:.9375rem;transition:opacity var(--dur-fade) var(--ease-standard),transform var(--dur-smooth) var(--ease-smooth)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 근거 */
+.refs{font-size:.875rem;color:var(--cl-label-2)}
+.refs li{margin:4px 0}
+footer{margin-top:var(--space-12);font-size:.8125rem;color:var(--cl-label-3)}
+
+@media (max-width:640px){
+  .wrap,.bar{padding-left:var(--space-3);padding-right:var(--space-3)}
+  .card,.step{padding:var(--space-4)}
+  .flow>li{padding-left:0}
+  .flow>li::before{display:none}
+  .step-n{position:static;margin-bottom:var(--space-2);width:36px;height:36px}
+  .kv{grid-template-columns:1fr}
+  .sec-sub{margin-left:0}
+  .head{padding-top:var(--space-8)}
+  .meter{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}html{scroll-behavior:auto}}
+@media print{
+  body{background:var(--cl-surface);font-size:11.5pt}
+  .bar,.no-print,.toast{display:none!important}
+  .panel[hidden]{display:block!important}
+  .panel{break-inside:avoid;margin-top:var(--space-5)}
+  .step,.card,.days div,.notice,.gate{break-inside:avoid}
+  section{margin-top:var(--space-8)}
+  .card,.step{box-shadow:inset 0 0 0 1px var(--cl-separator)}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+<body class="cl-root">
+<nav class="bar no-print" aria-label="구획 이동">
+  <div class="bar__in">
+    <a href="../admin-4ck2v7p3/" aria-label="관리자 목록으로 돌아가기">← 목록</a>
+    <a href="#goal">목적과 선</a>
+    <a href="#stance">포지션</a>
+    <a href="#stages">단계</a>
+    <a href="#prep">통화 전</a>
+    <a href="#call">오늘 통화</a>
+    <a href="#tree">이슈 트리</a>
+    <a href="#words">바꿔 말하기</a>
+    <a href="#visit">내방 상담</a>
+    <a href="#decide">기록</a>
+    <a href="#after">통화 뒤</a>
+    <span class="bar__prog" id="prog" aria-live="polite">0 / 0</span>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="head">
+  <div class="eyebrow">
+    <span class="badge badge--risk">내부용 · 검색 제외</span>
+    <span class="badge badge--accent">상담 플로우 v3 · 12/21 원장 피드백 반영</span>
+    <span class="badge">메인 TYPE 16 · 온리T</span>
+  </div>
+  <h1>김도윤12 어머님 통화와 교실장 내방 상담<br>사과하지 않고, 마음을 받고, 내방으로 잇는다</h1>
+  <p class="lead">오늘 통화는 약속드린 대로 도윤이와 나눈 이야기를 전하고, 어머님이 연말 전에 내방을 신청하시도록 여는 자리입니다. 중요한 설명은 통화에서 하지 않습니다. 통화는 내방으로 가는 다리입니다. 내방 상담은 손호연 교실장이 진행하고, 방학부터 도윤이를 맡을 담당 매니저와 잇습니다. 원장 상담으로 끝내지 않습니다. 왜 이렇게 하는지는 <a href="../eya3hwh8/">배경 기록</a>에 있습니다.</p>
+  <dl class="meta">
+    <div><dt>오늘 통화</dt><dd>손호연 교실장 · 12/21(월) 21시 전후(약속한 시간) · 10분 안팎</dd></div>
+    <div><dt>내방 상담 진행</dt><dd>손호연 교실장 · 담당 매니저 내정자 동석</dd></div>
+    <div><dt>담당 매니저 내정</dt><dd>김범수 매니저</dd></div>
+    <div><dt>통화 대상</dt><dd>어머님 · 내방은 도윤이 동반 권함</dd></div>
+  </dl>
+</header>
+
+<section id="goal">
+  <div class="sec-h"><span class="sec-n">1</span><h2>오늘 통화의 목적과 선</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>오늘 통화에서 할 것</h3>
+      <ul class="clean">
+        <li>약속한 내용 전하기: 오늘 도윤이와 시험지를 보고 나눈 이야기</li>
+        <li>어머님 마음 받기: 사과가 아니라 "그렇게 느끼셨을 것 같아 마음이 쓰였다"</li>
+        <li>내방 신청 받기: 연말 전, 어머님 편하신 때로 조율</li>
+        <li>재검사 한 문장 안내: 지금 상태를 다시 보고 그 결과로 안내</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>오늘 통화에서 하지 않을 것</h3>
+      <ul class="clean">
+        <li>"죄송합니다", "놓쳤습니다", "제 불찰입니다", "미숙했습니다"</li>
+        <li>원장 이야기 꺼내기, 원장 상담으로 넘기기</li>
+        <li>"어머님 말씀이 맞습니다" 같은 동조, 개별지도 깎기</li>
+        <li>시험 점수 원인, 튜터 순환 방식, 프로그램·원비·과목 횟수 설명</li>
+        <li>교실장이 알아야 할 것을 어머님께 묻기</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice notice--risk" style="margin-top:16px"><b class="sym">!</b><p><b>사과는 교실장이 하지 않습니다.</b> 교실장은 지점을 대표해 통화합니다. 교실장이 사과를 거듭하면 어머님은 "그동안 방치했다"는 인정으로 받으십니다. 12/21 원장: "그런 사과는 제가 합니다. 교실장님 하시면 안 돼요."</p></div>
+  <div class="notice" ><b class="sym">i</b><p><b>문장을 외우지 말고 흐름을 봅니다.</b> 오늘 왜 전화했는지 밝히고 → 어머님 말씀을 먼저 듣고 → 약속한 도윤이 이야기를 전하고 → 내방으로 잇습니다. 아래 말은 예시입니다.</p></div>
+</section>
+
+<section id="stance">
+  <div class="sec-h"><span class="sec-n">2</span><h2>교실장의 포지션</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>설계하는 사람의 자리</h3>
+      <p class="muted" style="margin:0 0 8px">교실장은 도윤이의 공부를 설계하고 이끄는 사람입니다. 보고하듯 해명하면 자리를 잃고, 그 뒤로는 어머님이 계속 지시하는 관계가 됩니다.</p>
+      <blockquote class="q">교실장 매니저가 학부모보다 위에 있어야 돼요. 그게 무너지면은 …<cite>12/21 원장 · 손호연 교실장 피드백</cite></blockquote>
+      <p class="small muted" style="margin:8px 0 0">위에 선다는 것은 고압적이라는 뜻이 아닙니다. 다음 순서를 알고 있고, 그 순서로 어머님을 안내한다는 뜻입니다.</p>
+    </div>
+    <div class="card">
+      <h3>시간을 버는 말</h3>
+      <div class="say"><span class="say__who">마음 받기</span><p>그렇게 생각이 드셨을 것 같아서 저도 마음이 많이 쓰였습니다. 더 정확하게 설명드릴 수 있는 기회를 주시면 좋겠습니다.</p></div>
+      <div class="say"><span class="say__who">말이 꼬일 때</span><p>지금은 제가 준비한 내용과 어머님이 기대하신 내용의 초점을 맞추는 시간이 필요할 것 같습니다. 어머님 궁금하신 내용 위주로 정리해서 한번 모시겠습니다.</p></div>
+      <div class="say"><span class="say__who">모르는 것을 물으실 때</span><p>정확하게 정리해서 내방 때 자료로 보여 드리겠습니다.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="stages">
+  <div class="sec-h"><span class="sec-n">3</span><h2>단계와 날짜</h2></div>
+  <p class="sec-sub">윈터스쿨은 12/28에 시작합니다. 내방은 연말 전, 어머님이 고르신 때로 잡습니다.</p>
+  <div class="days">
+    <div><span class="when">12/21 월 · 수업</span><h4>시험 분석 콤마(엑스콤마)</h4><p>시험지 분석. 수업 시간은 수업으로만 씁니다. 도윤이 이야기는 기록지로 받습니다</p></div>
+    <div><span class="when">12/21 월 · 수업 뒤</span><h4>도윤이 기록지</h4><p>시험 소감, 방학에 더 필요한 것. 도윤이가 직접 쓴 말을 그대로 봅니다</p></div>
+    <div class="is-call"><span class="when">12/21 월 · 21시 전후</span><h4>어머님 통화</h4><p>약속한 시간에. 도윤이 이야기 전달과 내방 신청</p></div>
+    <div><span class="when">통화 뒤 ~ 내방 전</span><h4>자료 만들기 · 재검사</h4><p>시험 분석 상세, 한 달 기록, 11월 계획, 겨울 구성안. 재검사 일정</p></div>
+    <div class="is-call"><span class="when">연말 전 · 어머님 선택</span><h4>교실장 내방 상담</h4><p>교실장 진행, 담당 매니저 내정자 동석. 8절</p></div>
+    <div><span class="when">내방 뒤</span><h4>프리미엄 전환 · 인계</h4><p>결정 입력, 김범수 매니저 인계, 윈터 시작</p></div>
+  </div>
+</section>
+
+<section id="prep">
+  <div class="sec-h"><span class="sec-n">4</span><h2>통화 전 준비</h2></div>
+  <p class="sec-sub">준비 없이 들어가면 설명이 길어지고 말이 꼬입니다. 다 체크한 뒤 전화합니다.</p>
+  <div class="card">
+    <ul class="check" data-group="prep">
+      <li><input type="checkbox" id="p1"><label for="p1"><b>오늘 시험 분석 콤마 내용 정리</b><span class="who badge">교실장</span><span class="why">틀린 문항이 어디에 몰렸는지 교실장이 알고 들어갑니다. 통화에서 풀어놓기 위해서가 아니라, 어머님이 물으셔도 흔들리지 않기 위해서입니다.</span></label></li>
+      <li><input type="checkbox" id="p2"><label for="p2"><b>도윤이 기록지에서 전할 말 한두 개 고르기</b><span class="who badge">교실장</span><span class="why">오늘 통화의 약속은 "도윤이와 이야기 나눈 것"입니다. 도윤이가 직접 쓴 말을 그대로 옮깁니다. 해석을 덧붙이지 않습니다.</span></label></li>
+      <li><input type="checkbox" id="p3"><label for="p3"><b>이슈 트리 읽기</b><span class="who badge">교실장</span><span class="why">6절. 어머님이 하실 수 있는 말과 받는 말을 미리 봅니다.</span></label></li>
+      <li><input type="checkbox" id="p4"><label for="p4"><b>마음 받는 문장 소리 내어 한 번</b><span class="who badge">교실장</span><span class="why">2절의 세 문장. "죄송합니다"가 나오려 할 때 대신 쓸 말입니다.</span></label></li>
+      <li><input type="checkbox" id="p5"><label for="p5"><b>내방 가능 시간 두세 개</b><span class="who badge">교실장</span><span class="why">연말 전, 교실장과 김범수 매니저가 함께 되는 시간. 어머님이 고르시게 합니다.</span></label></li>
+      <li><input type="checkbox" id="p6"><label for="p6"><b>재검사 안내 한 문장</b><span class="who badge">교실장</span><span class="why">"지금 도윤이 상태를 다시 보려고 검사를 한 번 더 하고, 그 결과로 방학 계획을 안내드리겠습니다."</span></label></li>
+      <li><input type="checkbox" id="p7"><label for="p7"><b>약속한 시간 지키기</b><span class="who badge">교실장</span><span class="why">21시 전후로 말씀드렸습니다. 늦어지면 미리 문자로 알립니다. 녹음은 켭니다.</span></label></li>
+    </ul>
+    <div class="gate" id="gate" data-gate="prep" data-open="통화 전 준비를 마쳤습니다. 전화할 수 있습니다" data-closed="통화 전 준비가 끝나지 않았습니다" data-opensub="5절 흐름대로 진행합니다. 문장은 외우지 말고 흐름을 봅니다.">
+      <span class="gate__sym">!</span>
+      <p class="gate__txt">통화 전 준비가 끝나지 않았습니다<small></small></p>
+      <span class="meter"><i></i></span>
+    </div>
+  </div>
+</section>
+
+<section id="call">
+  <div class="sec-h"><span class="sec-n">5</span><h2>오늘 통화 · 10분 안팎</h2></div>
+  <p class="sec-sub">어머님은 말씀을 길게 하시는 분이 아닙니다. 그래도 오늘 도윤이가 등원했다는 것은 "일단 들어 보자"는 뜻일 수 있습니다. 짧게, 약속한 것만.</p>
+  <ol class="flow">
+    <li>
+      <span class="step-n">1</span>
+      <div class="step">
+        <div class="step__top"><h3>여는 말 · 오늘 왜 전화했는지</h3><span class="badge">1분</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>어머님, 손호연 교실장입니다. 주말 잘 보내셨어요?</p>
+          <p>말씀드린 대로 오늘 도윤이랑 이야기 나눈 것 전해 드리려고 연락드렸습니다. 10분 정도 괜찮으실까요?</p>
+        </div>
+        <div class="listen">
+          <div><span class="k">들을 것</span>목소리 온도. 지금 통화가 어려우시면 바로 다른 시간을 여쭙고 끊습니다.</div>
+          <div><span class="k no">하지 않을 것</span>지난 통화 사과로 시작하기, 윈터 이야기로 시작하기</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c1"><label for="c1">이 단계 마침</label></div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n">2</span>
+      <div class="step">
+        <div class="step__top"><h3>어머님 말씀 먼저</h3><span class="badge badge--hl">2~3분</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>그 사이 도윤이는 집에서 좀 어땠어요?</p>
+          <p>지난번 통화 뒤에 생각하신 것 있으시면 먼저 편하게 말씀해 주세요.</p>
+        </div>
+        <div class="listen">
+          <div><span class="k">들을 것</span>도윤이 상태, 어머님이 가장 걸리시는 것 하나. 한 문장으로 되돌려 드립니다: "○○가 가장 마음에 걸리셨군요."</div>
+          <div><span class="k">말씀이 짧으면</span>더 캐묻지 않고 3단계로 갑니다.</div>
+          <div><span class="k no">하지 않을 것</span>끼어들어 설명하기, 그 자리에서 해결하기. 어머님이 하신 말에 "맞습니다"로 동조하기.</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c2"><label for="c2">이 단계 마침</label></div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n">3</span>
+      <div class="step">
+        <div class="step__top"><h3>마음 받기 · 사과 아님</h3><span class="badge">30초</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>그렇게 생각이 드셨을 것 같아서 저도 마음이 많이 쓰였습니다. 더 정확하게 설명드릴 수 있는 기회를 주시면 좋겠습니다.</p>
+        </div>
+        <div class="listen">
+          <div><span class="k no">하지 않을 것</span>"죄송합니다", "놓쳤습니다", "제가 미숙해서", "체크를 못 했습니다". 한 번도 쓰지 않습니다.</div>
+          <div><span class="k">왜</span>사과는 "방치했다"는 인정으로 들립니다. 그러면 어머님은 "그런데 왜 여기 보내야 하나"로 갑니다.</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c3"><label for="c3">이 단계 마침</label></div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n">4</span>
+      <div class="step">
+        <div class="step__top"><h3>약속한 것 · 도윤이 이야기</h3><span class="badge">2분</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>오늘 도윤이랑 시험지를 같이 봤고, 도윤이가 시험을 어떻게 느꼈는지 직접 적어 보게 했습니다. 도윤이는 "○○○"라고 적었습니다.</p>
+          <p>어디에서 점수를 놓쳤는지는 시험지를 상세하게 정리해서 보여 드리려고 합니다.</p>
+        </div>
+        <div class="listen">
+          <div><span class="k">원칙</span>도윤이가 쓴 말은 그대로 옮기고, 교실장 해석은 붙이지 않습니다. 열심히 준비한 것이 보이면 그것을 먼저 말합니다.</div>
+          <div><span class="k no">하지 않을 것</span>점수 원인, 공부 시간 계산, "떨어졌다"는 말. 시험 분석 결론을 전화로 다 풀기.</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c4"><label for="c4">이 단계 마침</label></div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n">5</span>
+      <div class="step">
+        <div class="step__top"><h3>원래 순서로 잇고 · 내방 신청 받기</h3><span class="badge">2~3분</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>11월에 말씀드린 대로 기말까지는 과학 한 과목으로 도윤이가 에듀플렉스에 익숙해지는 기간이었고, 방학부터는 상담과 관리로 이어 가기로 한 순서입니다.</p>
+          <p>그래서 시험 분석을 상세하게 정리해서, 어머님이 말씀 주신 부분과 방학에 맞춰 보여 드리려던 내용을 함께 설명드리는 시간을 갖고 싶습니다. 방학부터 도윤이를 맡을 담당 매니저님도 내정되어 있어서 같이 말씀드리겠습니다.</p>
+          <p>도윤이 지금 상태를 다시 보려고 검사도 한 번 더 하고, 그 결과로 안내드리려고 합니다.</p>
+          <p>연말 전에 편하신 날 말씀 주시면 맞춰서 모시겠습니다. 편안하게 생각해 주세요. ○일이나 ○일 중에는 어떠세요?</p>
+        </div>
+        <div class="listen">
+          <div><span class="k">어머님이 고르시게</span>바로 정하시지 않으면 "생각해 보시고 편하실 때 말씀 주세요"로 둡니다. 재촉하지 않습니다.</div>
+          <div><span class="k no">하지 않을 것</span>원장 언급, 과목·횟수·원비 이야기, 튜터 방식 설명</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c5"><label for="c5">이 단계 마침</label></div>
+      </div>
+    </li>
+    <li>
+      <span class="step-n">6</span>
+      <div class="step">
+        <div class="step__top"><h3>복창 · 마무리</h3><span class="badge">30초</span></div>
+        <div class="say"><span class="say__who">교실장</span>
+          <p>정리하면, ○일 ○시에 어머님(과 도윤이)께서 오시고, 시험 분석과 방학 계획을 자료로 말씀드리겠습니다. 시간 내 주셔서 감사합니다.</p>
+        </div>
+        <div class="listen">
+          <div><span class="k">날짜를 못 정했으면</span>"○일까지 다시 연락드리겠습니다"로 다음 접촉을 정하고 끊습니다.</div>
+        </div>
+        <div class="step__done"><input type="checkbox" id="c6"><label for="c6">이 단계 마침</label></div>
+      </div>
+    </li>
+  </ol>
+</section>
+
+<section id="tree">
+  <div class="sec-h"><span class="sec-n">6</span><h2>이슈 트리 · 어머님이 이렇게 말씀하시면</h2></div>
+  <p class="sec-sub">어머님이 하실 수 있는 말마다 받는 말과 하지 않을 말을 정해 둡니다. 원칙은 같습니다. 지금 해결하지 않고, 내방에서 자료로 설명합니다.</p>
+  <div class="seg no-print" role="tablist" aria-label="이슈 트리">
+    <button role="tab" id="t1" aria-controls="b1" aria-selected="true">시험 결과</button>
+    <button role="tab" id="t2" aria-controls="b2" aria-selected="false" tabindex="-1">한 달 피드백</button>
+    <button role="tab" id="t3" aria-controls="b3" aria-selected="false" tabindex="-1">튜터 · 아이 파악</button>
+    <button role="tab" id="t4" aria-controls="b4" aria-selected="false" tabindex="-1">설명 못 들음</button>
+    <button role="tab" id="t5" aria-controls="b5" aria-selected="false" tabindex="-1">과목 · 방학</button>
+    <button role="tab" id="t6" aria-controls="b6" aria-selected="false" tabindex="-1">전화로 해 달라</button>
+    <button role="tab" id="t7" aria-controls="b7" aria-selected="false" tabindex="-1">원장 찾으심</button>
+    <button role="tab" id="t8" aria-controls="b8" aria-selected="false" tabindex="-1">그만두기</button>
+  </div>
+  <div class="card panel" role="tabpanel" id="b1" aria-labelledby="t1">
+    <p class="panel__q">"열심히 했는데 57점이에요", "오히려 떨어졌잖아요"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"도윤이가 다른 과목보다 과학을 열심히 준비한 것 저도 봤습니다. 어디에서 점수를 놓쳤는지는 시험지를 정리해서 정확하게 보여 드리겠습니다."</dd>
+      <dt>교실장이 알고 있을 것</dt><dd>도윤이는 과학이 그동안 낮은 점수대였고, 지난 60점대는 운이 따른 면이 있었습니다(12/21 원장). 57점을 "떨어졌다"로 받지 않습니다. 11월 목표(61점)에 조금 못 미친 것이고, 이 결과로 방학 설계를 합니다.</dd>
+      <dt>하지 않을 말</dt><dd>공부 시간 계산, 1학기 변수, 체감 난이도 질문, 교재 해명, "제가 체크를 못 해서"</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b2" aria-labelledby="t2" hidden>
+    <p class="panel__q">"한 달 동안 도윤이에 대해 들은 게 없어요"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"그렇게 느끼셨을 수 있겠습니다. 수업마다 드린 기록과 별개로, 도윤이를 종합해서 보여 드리는 자리가 이번 내방입니다. 그때 한 달 기록을 모아서 보여 드리겠습니다."</dd>
+      <dt>교실장이 알고 있을 것</dt><dd>온리T 기간은 과학 한 과목으로 공간에 적응하는 기간이었습니다. 습관과 마음을 매일 챙기는 일은 상담 관리에서 하고, 그래서 방학부터 상담 관리로 잇기로 했습니다.</dd>
+      <dt>하지 않을 말</dt><dd>"수업 태도 점수를 매번 공유드렸는데요", 사과, "교실장이라 시스템이 달라서"</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b3" aria-labelledby="t3" hidden>
+    <p class="panel__q">"튜터가 매번 바뀌면 아이를 파악하나요?"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"그 부분은 어떻게 이어지고 있는지 기록을 보여 드리면서 내방 때 충분히 설명드리겠습니다."</dd>
+      <dt>교실장이 알고 있을 것</dt><dd>튜터 순환은 11월에 설명된 방식입니다. 지난 수업의 어려움과 보완이 기록으로 이어지고, 진도와 약한 부분은 교실장이 총괄합니다. 한 사람이 매일 도윤이를 보는 역할은 방학부터 담당 매니저가 합니다.</dd>
+      <dt>하지 않을 말</dt><dd>전화로 순환 방식 설명하기, 고정 배정 약속, 순환에 대한 사과</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b4" aria-labelledby="t4" hidden>
+    <p class="panel__q">"그런 설명은 못 들었어요", "OT 자료도 못 받았어요"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"사람이 하는 일이라 전달 과정에 빈 곳이 있었을 수 있겠습니다. 다시 설명드리는 시간을 갖겠습니다. 내방 오시면 충분히 설명드리겠습니다."</dd>
+      <dt>OT 자료를 물으시면</dt><dd>사진으로 보내 드리고, "서명란이 있어서 도윤이가 지시 사항을 잘 이해하는지 확인하려고 합니다. 따로 가져오라고 하지 마시고, 도윤이가 언제 가져오는지 보셨다가 말씀 주세요." 먼저 꺼내지는 않습니다.</dd>
+      <dt>하지 않을 말</dt><dd>"도윤이한테는 전달했는데요", "설명드렸을 텐데요"(방어로 들림)</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b5" aria-labelledby="t5" hidden>
+    <p class="panel__q">"수학·영어로 해 주세요", "방학은 어떻게 하나요?"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"말씀 주신 수학과 영어는 그대로 적어 두고, 방학 구성안에 넣어서 내방 때 보여 드리겠습니다. 도윤이 생각도 같이 여쭤 보겠습니다."</dd>
+      <dt>교실장이 알고 있을 것</dt><dd>개별지도 최소: 수학 중등 주 3회, 영어 주 2회, 주 1회 편성은 없음. 12/18에 보낸 시간표는 어머님이 이해하시기 쉽게 짠 샘플이고 도윤이와 맞춰 조정합니다.</dd>
+      <dt>하지 않을 말</dt><dd>전화로 횟수·요일·원비 확정, "줄여 드릴 수 있습니다"</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b6" aria-labelledby="t6" hidden>
+    <p class="panel__q">"그냥 전화로 말해 주세요", "가기 어려워요"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"자료를 같이 보면서 말씀드려야 정확해서 모시려는 것입니다. 시간은 어머님 편하신 때로 맞추겠습니다. 평일 저녁이나 주말도 됩니다."</dd>
+      <dt>그래도 어려우시면</dt><dd>자료를 먼저 보내 드리고, 어머님이 자료를 보실 수 있는 시간을 정해 교실장이 같이 보며 통화합니다. 파일만 보내고 끝내지 않습니다.</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b7" aria-labelledby="t7" hidden>
+    <p class="panel__q">어머님이 먼저 "원장님과 이야기하고 싶다"고 하실 때만</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"네, 말씀 전하겠습니다. 내방 때 자료는 제가 준비해서 말씀드리고, 원장님도 같이 뵐 수 있게 맞추겠습니다."</dd>
+      <dt>원칙</dt><dd>교실장이 먼저 원장을 꺼내지 않습니다. 원장이 들어와도 진행은 교실장이 합니다. 원장 상담으로 넘기면 교실장의 자리가 없어지고, 프리미엄 이후 관계도 서지 않습니다.</dd>
+    </dl>
+  </div>
+  <div class="card panel" role="tabpanel" id="b8" aria-labelledby="t8" hidden>
+    <p class="panel__q">"다른 데 알아볼게요", "이번 달까지만 할게요"</p>
+    <dl class="kv">
+      <dt>받는 말</dt><dd>"그렇게 생각하시게 된 이유를 들어도 될까요?" 끝까지 듣고 한 문장으로 되돌려 드립니다. 그래도 마음이 정해지셨으면 "도윤이에게 맞는 곳을 찾으시길 바랍니다"로 정중하게 마무리합니다.</dd>
+      <dt>원칙</dt><dd>붙잡으려고 조건을 바꾸거나 사과하지 않습니다. 통화 뒤 바로 원장에게 보고합니다.</dd>
+    </dl>
+  </div>
+</section>
+
+<section id="words">
+  <div class="sec-h"><span class="sec-n">7</span><h2>바꿔 말하기</h2></div>
+  <p class="sec-sub">왼쪽은 12/18 통화 원문입니다. 오른쪽은 사과·해명 없이, 새 사실을 지어내지 않고 말하는 방법입니다.</p>
+  <div class="tbl-wrap">
+    <table class="tbl swap">
+      <thead><tr><th class="start">12/18에 한 말</th><th class="start">이렇게 바꿉니다</th></tr></thead>
+      <tbody>
+        <tr><td class="start no"><span class="sym">✕</span>도윤이 시험 … 챙기는 게 미숙했던 것 같습니다. 어머님, 죄송합니다.</td><td class="start yes">그렇게 생각이 드셨을 것 같아서 마음이 많이 쓰였습니다. 더 정확하게 설명드릴 기회를 주시면 좋겠습니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>그 부분을 제가 제대로 체크를 못한 것 같습니다.</td><td class="start yes">도윤이가 과학을 열심히 준비한 것 봤습니다. 어디에서 점수를 놓쳤는지는 시험지를 정리해서 보여 드리겠습니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>9시간이라고 하는 것이 … 객관적으로 부족하기 때문에</td><td class="start yes">말하지 않습니다. 원인은 시험 분석 자료로 내방에서 말씀드립니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>이전 시험하고 체감 난이도 차이는 혹시 어땠을까요?</td><td class="start yes">묻지 않습니다. 교실장이 알아야 할 것은 시험지와 도윤이에게서 확인합니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>제가 교실장이고 다른 코칭 매니저님들하고 업무를 하는 시스템 방식이 달라서</td><td class="start yes">기말까지는 과학 한 과목으로 에듀플렉스에 익숙해지는 기간이었고, 방학부터 상담과 관리로 이어 가기로 한 순서입니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>개별 지도 온리만 하는 학생들은 … 체계적인 동기부여가 되기는 조금 힘든 환경</td><td class="start yes">공부 습관과 마음을 매일 챙기는 것은 상담과 관리에서 하는 일이라, 방학부터 함께 하기로 했습니다. (개별지도를 깎지 않습니다.)</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>도윤이한테는 전달을 했고</td><td class="start yes">사람이 하는 일이라 전달 과정에 빈 곳이 있었을 수 있겠습니다. 다시 설명드리는 시간을 갖겠습니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>맞아요. 매 시간마다 바뀌어요.</td><td class="start yes">그 부분이 어떻게 이어지는지 기록을 보여 드리면서 내방 때 충분히 설명드리겠습니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>수학을 본인이 좀 얘기를 하기도 했고, 도윤이가요.</td><td class="start yes">어머님 생각과 도윤이 생각을 같이 놓고 구성안으로 보여 드리겠습니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>(12/18 파일 세 개를 보내고 순서부터 설명)</td><td class="start yes">자료는 마주 앉아서 한 장씩 설명합니다. 보낸 시간표는 "어머님이 이해하시기 쉽게 짠 샘플"입니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="visit">
+  <div class="sec-h"><span class="sec-n">8</span><h2>교실장 내방 상담 · 자료로 설명하기</h2></div>
+  <p class="sec-sub">손호연 교실장이 진행하고, 방학부터 도윤이를 맡을 담당 매니저(김범수 매니저 내정)가 함께합니다. 원장 배석 없이 하는 것이 기본입니다.</p>
+  <div class="card">
+    <h3>내방 전 자료</h3>
+    <ul class="check" data-group="xprep">
+      <li><input type="checkbox" id="x1"><label for="x1"><b>자료 1 · 시험 분석 한 장</b><span class="who badge">교실장</span><span class="why">오답을 개념 누락·용어 혼동·적용·실수로 나누고 문항 수를 셉니다. 도윤이가 해낸 것 하나도 함께 적습니다.</span></label></li>
+      <li><input type="checkbox" id="x2"><label for="x2"><b>자료 2 · 한 달 기록과 도윤이 기록지</b><span class="who badge">교실장</span><span class="why">수업마다 보낸 진행 요약을 모아 반복된 어려움 세 가지와 실제 장면을 문장으로. 도윤이가 쓴 말을 그대로 붙입니다.</span></label></li>
+      <li><input type="checkbox" id="x3"><label for="x3"><b>자료 3 · 11월 계획 한 장</b><span class="who badge">교실장</span><span class="why">과학 한 과목으로 공간 적응 → 시험 분석 → 방학 상담 관리. 11/16 결과지와 같은 말로.</span></label></li>
+      <li><input type="checkbox" id="x4"><label for="x4"><b>자료 4 · 겨울방학 구성안</b><span class="who badge">교실장</span><span class="why">프리미엄 구성(상담 8회(4주분) · 관리 · 개별지도), 수학 주 3 + 영어 주 2(어머님 희망), 13~18시 체류 기준, 1·2학년 흔들리는 단원부터 반복하는 방법, 견적표.</span></label></li>
+      <li><input type="checkbox" id="x5"><label for="x5"><b>재검사 일정</b><span class="who badge">교실장</span><span class="why">VLT5G 재검사를 내방 전에 할지 윈터 첫 주에 할지 정하고, 결과를 어떻게 안내할지 한 줄로.</span></label></li>
+      <li><input type="checkbox" id="x6"><label for="x6"><b>김범수 매니저와 사전 공유</b><span class="who badge">교실장</span><span class="why">도윤이 상황, 어머님 반응, 내방 순서. 김범수 매니저가 7단계에서 무엇을 말할지 맞춥니다.</span></label></li>
+    </ul>
+    <div class="gate" id="gate2" data-gate="xprep" data-open="내방 자료가 준비됐습니다" data-closed="내방 자료가 준비되지 않았습니다" data-opensub="아래 순서대로 진행합니다.">
+      <span class="gate__sym">!</span>
+      <p class="gate__txt">내방 자료가 준비되지 않았습니다<small></small></p>
+      <span class="meter"><i></i></span>
+    </div>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>자료를 전하는 방식</h3>
+    <ul class="clean">
+      <li>한 장에 한 메시지. 제목이 곧 결론입니다.</li>
+      <li>결론 한 줄 → 근거 → 어머님 질문 → 다음 행동 순서로 말합니다.</li>
+      <li>장이 끝날 때마다 "여기까지 어떠세요?"로 확인하고 넘어갑니다.</li>
+      <li>콤마·DC·SC·PG·CT·온리T 같은 내부 용어는 풀어서 말합니다.</li>
+      <li>상담이 끝나면 같은 자료를 보내 드리고 받으셨는지 확인합니다.</li>
+    </ul>
+  </div>
+  <ol class="flow" style="margin-top:16px">
+    <li><span class="step-n">1</span><div class="step"><div class="step__top"><h3>오늘의 순서 선언</h3><span class="badge">교실장</span></div>
+      <div class="say"><span class="say__who">교실장</span><p>오늘은 네 가지를 순서대로 말씀드리겠습니다. 시험 분석, 한 달 동안 본 도윤이, 11월에 정한 계획, 방학 구성입니다. 중간에 언제든 물어봐 주세요.</p></div>
+      <div class="step__done"><input type="checkbox" id="v1"><label for="v1">마침</label></div></div></li>
+    <li><span class="step-n">2</span><div class="step"><div class="step__top"><h3>어머님이 오늘 꼭 듣고 싶으신 것</h3><span class="badge">교실장</span></div>
+      <p class="step__goal">먼저 여쭙고 적어 둡니다. 3~6단계에서 그 질문에 답했는지 마지막에 확인합니다.</p>
+      <div class="step__done"><input type="checkbox" id="v2"><label for="v2">마침</label></div></div></li>
+    <li><span class="step-n">3</span><div class="step"><div class="step__top"><h3>시험 분석</h3><span class="badge">교실장 · 자료 1</span></div>
+      <p class="step__goal">도윤이가 준비하며 해낸 것을 먼저 말하고, 오답이 몰린 곳과 방학에 바꿀 것을 짝으로 보여 드립니다.</p>
+      <div class="step__done"><input type="checkbox" id="v3"><label for="v3">마침</label></div></div></li>
+    <li><span class="step-n">4</span><div class="step"><div class="step__top"><h3>한 달 동안 본 도윤이</h3><span class="badge">교실장 · 자료 2</span></div>
+      <p class="step__goal">12/18에 어머님이 물으신 "이 아이의 특징"에 장면과 도윤이 말로 답합니다.</p>
+      <div class="step__done"><input type="checkbox" id="v4"><label for="v4">마침</label></div></div></li>
+    <li><span class="step-n">5</span><div class="step"><div class="step__top"><h3>11월 계획 잇기</h3><span class="badge">교실장 · 자료 3</span></div>
+      <p class="step__goal">과학 한 과목으로 공간에 익숙해진 것이 첫 단계였고, 이제 상담과 관리로 습관과 마음을 매일 챙기는 단계로 간다는 흐름입니다. 개별지도는 한 과목의 자기주도학습을 옆에서 돕는 시간이고, 습관과 동기는 상담 관리에서 챙깁니다. 메인 TYPE 16 학생은 매일 등원해 자기주도학습을 따라 하며 훈련하는 것이 성장의 핵심입니다.</p>
+      <div class="step__done"><input type="checkbox" id="v5"><label for="v5">마침</label></div></div></li>
+    <li><span class="step-n">6</span><div class="step"><div class="step__top"><h3>겨울방학 구성 · 재검사</h3><span class="badge">교실장 · 자료 4</span></div>
+      <p class="step__goal">프리미엄 구성을 보여 드리고 수학·영어를 편성 원칙 안에 넣습니다. 원비는 견적표로 함께 봅니다. 재검사는 지금 상태를 다시 재서 방학 처방의 근거로 쓰고 방학 뒤 변화와 비교한다고 안내합니다.</p>
+      <div class="listen"><div><span class="k no">하지 않을 것</span>최소 횟수 아래로 맞추기, "버거우면 줄여 드린다"는 약속. 줄이는 것은 도윤이가 성장해서 줄입니다.</div></div>
+      <div class="step__done"><input type="checkbox" id="v6"><label for="v6">마침</label></div></div></li>
+    <li><span class="step-n">7</span><div class="step"><div class="step__top"><h3>담당 매니저 소개</h3><span class="badge">김범수 매니저</span></div>
+      <p class="step__goal">방학부터 도윤이를 매일 보는 담당 매니저가 직접 인사하고, 첫 주에 무엇을 하는지 말씀드립니다. 교실장은 인계 방법을 덧붙입니다.</p>
+      <div class="step__done"><input type="checkbox" id="v7"><label for="v7">마침</label></div></div></li>
+    <li><span class="step-n">8</span><div class="step"><div class="step__top"><h3>확정 · 복창</h3><span class="badge">교실장</span></div>
+      <div class="say"><span class="say__who">교실장</span><p>오늘 정한 것을 어머님 말씀으로 한 번 확인해 주시겠어요?</p></div>
+      <p class="step__goal">2단계에서 적은 질문에 다 답했는지 확인하고, 자료와 시간표를 언제 보내 드리는지 말씀드리고 마칩니다.</p>
+      <div class="step__done"><input type="checkbox" id="v8"><label for="v8">마침</label></div></div></li>
+  </ol>
+  <div class="notice" style="margin-top:16px"><b class="sym">i</b><p><b>원장 배석은 가장 마지막입니다.</b> 교실장이 충분히 설명할 수 있으면 교실장이 합니다. 혼자 어렵다고 판단되면 원장이 배석하되 진행은 교실장이 합니다.</p></div>
+</section>
+
+<section id="decide">
+  <div class="sec-h"><span class="sec-n">9</span><h2>기록</h2></div>
+  <p class="sec-sub">통화와 내방 상담 중에 바로 채웁니다. 이 기기 브라우저에만 저장되고, 아래 보고 문안이 자동으로 만들어집니다.</p>
+  <div id="form">
+    <div class="card">
+      <h3>오늘 통화</h3>
+      <div class="form" style="margin-top:12px">
+        <div class="field"><label for="d-date">통화 일시</label><input id="d-date" type="text" placeholder="12/21 21시"></div>
+        <div class="field"><label for="d-mood">어머님 반응</label>
+          <select id="d-mood"><option value="">고르세요</option><option>들어 보시고 내방 신청</option><option>대체로 수용 · 생각해 보고 연락</option><option>서운함 큼 · 내방 보류</option><option>그만두기 언급</option></select></div>
+        <div class="field"><label for="d-visit">내방 일시</label><input id="d-visit" type="text" placeholder="○일 ○시 또는 미정"></div>
+        <div class="field"><label for="d-who">참석</label>
+          <select id="d-who"><option value="">고르세요</option><option>어머님 · 도윤</option><option>어머님</option><option>자료 공유 뒤 통화(내방 어려움)</option><option>미정 · 재연락</option></select></div>
+        <div class="field"><label for="d-doyun">도윤이 이야기 전달</label>
+          <select id="d-doyun"><option value="">고르세요</option><option>도윤이 말 그대로 전함</option><option>일부만 전함</option><option>전하지 못함</option></select></div>
+        <div class="field"><label for="d-ack">사과 없이 마음 받기</label>
+          <select id="d-ack"><option value="">고르세요</option><option>사과 없이 마음만 받음</option><option>사과가 한 번 나옴</option><option>사과가 여러 번 나옴</option></select></div>
+        <div class="field"><label for="d-retest">재검사 안내</label>
+          <select id="d-retest"><option value="">고르세요</option><option>안내함</option><option>내방 때 안내</option></select></div>
+        <div class="field field--wide"><label for="d-worry">어머님이 가장 걸리시는 것 · 희망</label><textarea id="d-worry"></textarea></div>
+        <div class="field field--wide"><label for="d-quote">어머님이 하신 말 중 꼭 남길 것</label><textarea id="d-quote"></textarea></div>
+        <div class="field field--wide"><label for="d-ask">공유하거나 도움이 필요한 것</label><textarea id="d-ask"></textarea></div>
+      </div>
+      <pre class="report" id="report" aria-live="polite"></pre>
+      <div class="actions no-print">
+        <button class="btn btn--fill" id="copy" type="button">통화 보고 문안 복사</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>내방 상담 결정</h3>
+      <div class="form" style="margin-top:12px">
+        <div class="field"><label for="v-date">상담 일시</label><input id="v-date" type="text"></div>
+        <div class="field"><label for="v-prem">프리미엄 전환</label>
+          <select id="v-prem"><option value="">고르세요</option><option>전환 결정</option><option>검토 후 연락</option><option>보류</option></select></div>
+        <div class="field"><label for="v-subj">개별지도 과목</label>
+          <select id="v-subj"><option value="">고르세요</option><option value="me">수학 + 영어</option><option value="ms">수학 + 과학</option><option value="mes">수학 + 영어 + 과학</option><option value="hold">보류</option></select></div>
+        <div class="field"><label for="v-math">수학 주 횟수</label><input id="v-math" type="number" min="0" max="7" inputmode="numeric"><span class="hint">최소 3</span></div>
+        <div class="field"><label for="v-eng">영어 주 횟수</label><input id="v-eng" type="number" min="0" max="7" inputmode="numeric"><span class="hint">넣으면 최소 2</span></div>
+        <div class="field"><label for="v-sci">과학 주 횟수</label><input id="v-sci" type="number" min="0" max="7" inputmode="numeric"><span class="hint">넣으면 최소 2(조합)</span></div>
+        <div class="field"><label for="v-days">등원 요일</label><input id="v-days" type="text"></div>
+        <div class="field"><label for="v-time">체류 시간</label><input id="v-time" type="text" placeholder="13:00 ~ 18:00"></div>
+        <div class="field"><label for="v-start">시작일</label><input id="v-start" type="text"></div>
+        <div class="field"><label for="v-retest">재검사 일정</label><input id="v-retest" type="text"></div>
+        <div class="field"><label for="v-mgr">담당 매니저 · 인계</label><input id="v-mgr" type="text" placeholder="김범수 매니저 · ○일"></div>
+        <div class="field"><label for="v-next">자료·시간표 발송일</label><input id="v-next" type="text"></div>
+      </div>
+      <div class="rule-out" id="ruleOut" aria-live="polite"></div>
+      <pre class="report" id="report2" aria-live="polite"></pre>
+      <div class="actions no-print">
+        <button class="btn btn--gray" id="copy2" type="button">내방 결정 문안 복사</button>
+        <button class="btn btn--gray" type="button" onclick="window.print()">인쇄</button>
+        <button class="btn btn--plain" id="reset" type="button">기록 지우기</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="after">
+  <div class="sec-h"><span class="sec-n">10</span><h2>통화 뒤</h2></div>
+  <div class="card">
+    <ul class="check">
+      <li><input type="checkbox" id="a1"><label for="a1"><b>보고 · 녹음 공유</b><span class="why">통화 보고 문안을 복사해 30분 안에 원장에게. 녹음도 함께. 그만두기 언급이 있었으면 바로 전화</span></label></li>
+      <li><input type="checkbox" id="a2"><label for="a2"><b>내방 일정 공유</b><span class="why">김범수 매니저에게 일정과 어머님 반응 공유, 일정 등록</span></label></li>
+      <li><input type="checkbox" id="a3"><label for="a3"><b>칸반 카드 갱신</b><span class="why">내방일과 자료 준비를 기한으로</span></label></li>
+      <li><input type="checkbox" id="a4"><label for="a4"><b>내방 자료 만들기 · 재검사 일정</b><span class="why">8절 자료 1~4. 만든 자료는 내방 전에 원장에게 한 번 보여 피드백 받기</span></label></li>
+      <li><input type="checkbox" id="a5"><label for="a5"><b>내방 뒤 입력과 인계</b><span class="why">정한 과목·횟수·요일을 에듀코치메이커와 콤마에 당일 입력, 자료와 시간표 발송 뒤 받으셨는지 확인, 김범수 매니저 인계</span></label></li>
+    </ul>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="sec-h"><span class="sec-n">11</span><h2>근거</h2></div>
+  <ul class="refs">
+    <li>12/21 원장 · 손호연 교실장 피드백: 통화는 내방의 교두보, 교실장 사과 금지, 시간 버는 말, 이슈 트리, 원장 설명은 가장 마지막 (TIRO ErWsiQJr31ukX)</li>
+    <li>12/21 원장 · 손호연 교실장: 엑스콤마 시간에 상담하지 않기, 기록지로 도윤이 마음 보기, 재검사 뒤 안내 (TIRO 8mzxEWrP53eNi)</li>
+    <li>12/21 원장 · 이하나 부원장: 12/18 통화 검토 (TIRO vuSTRUyySnpd1)</li>
+    <li>12/21 주간회의 피드백 (TIRO BGkCBqjMCCxg9) · 12/18 통화 원문 (TIRO qRD5CfmhLwLjs) · 12/17 미팅 (TIRO xfnQKwtBUy8Le)</li>
+    <li>11/16 해석상담 원문과 교실장 브리핑 (<code>녹취/</code>), 해석상담 내부 기록</li>
+    <li>개별지도 편성 원칙: 수학 중등 최소 주 3, 국어·영어 최소 주 2, 과학·사회 최소 주 3(조합 시 주 2), 주 1회 금지</li>
+  </ul>
+</section>
+
+<footer>내부 운영용입니다. 인용은 TIRO 원문에서 옮겼고 … 은 중략입니다. 입력은 이 기기 브라우저에만 저장됩니다. v2는 원장 진행 내방과 교실장 사과 문장이 있어 12/21 원장 피드백에 따라 이 판으로 바꿨습니다.</footer>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var KEY='vlt5g-doyun12-call02-v3-20261221';
+  var state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')||{};}catch(e){state={};}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+  var $=function(s,r){return (r||document).querySelector(s)}, $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+
+  /* 체크 */
+  var boxes=$$('input[type="checkbox"]');
+  boxes.forEach(function(b){
+    if(state['c:'+b.id]) b.checked=true;
+    b.addEventListener('change',function(){state['c:'+b.id]=b.checked;save();paint();});
+  });
+  function paintGate(gate){
+    var group=$$('[data-group="'+gate.getAttribute('data-gate')+'"] input'), d=group.filter(function(b){return b.checked});
+    var open=d.length===group.length, txt=$('.gate__txt',gate), sub=$('small',txt);
+    gate.classList.toggle('is-open',open);
+    $('.gate__sym',gate).textContent=open?'✓':'!';
+    $('.meter i',gate).style.width=(d.length/group.length*100)+'%';
+    if(open){
+      txt.firstChild.nodeValue=gate.getAttribute('data-open');
+      sub.textContent=gate.getAttribute('data-opensub');
+    }else{
+      var left=group.filter(function(b){return !b.checked}).map(function(b){return b.nextElementSibling.querySelector('b').textContent});
+      txt.firstChild.nodeValue=gate.getAttribute('data-closed')+' · '+d.length+' / '+group.length;
+      sub.textContent='남은 항목: '+left.join(', ');
+    }
+  }
+  function paint(){
+    boxes.forEach(function(b){
+      var li=b.closest('.check li'); if(li) li.classList.toggle('done',b.checked);
+      var fl=b.closest('.flow>li'); if(fl) fl.classList.toggle('is-done',b.checked);
+    });
+    var done=boxes.filter(function(b){return b.checked}).length;
+    $('#prog').textContent='진행 '+done+' / '+boxes.length;
+    $$('.gate').forEach(paintGate);
+    report();
+  }
+
+  /* 입력 */
+  var fields=$$('#form input, #form select, #form textarea');
+  fields.forEach(function(f){
+    if(state['f:'+f.id]!=null) f.value=state['f:'+f.id];
+    f.addEventListener('input',function(){state['f:'+f.id]=f.value;save();report();});
+    f.addEventListener('change',function(){state['f:'+f.id]=f.value;save();report();});
+  });
+  function v(id){var el=$('#'+id);return el?el.value.trim():'';}
+  function num(id){var n=parseInt(v(id),10);return isNaN(n)?null:n;}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+  function rules(){
+    var out=[], subj=v('v-subj'), m=num('v-math'), e=num('v-eng'), s=num('v-sci');
+    ['v-math','v-eng','v-sci'].forEach(function(id){$('#'+id).removeAttribute('aria-invalid');});
+    if(m!==null && m<3){out.push('수학은 중등 최소 주 3회입니다. 지금 '+m+'회');$('#v-math').setAttribute('aria-invalid','true');}
+    if(e!==null && e>0 && e<2){out.push('영어는 최소 주 2회입니다. 주 1회는 편성하지 않습니다');$('#v-eng').setAttribute('aria-invalid','true');}
+    if(s!==null && s>0 && s<2){out.push('과학은 다른 과목과 조합해도 최소 주 2회입니다');$('#v-sci').setAttribute('aria-invalid','true');}
+    if(subj==='me' && (e===null||e===0)) out.push('과목을 수학 + 영어로 골랐는데 영어 횟수가 비어 있습니다');
+    if(subj==='ms' && (s===null||s===0)) out.push('과목을 수학 + 과학으로 골랐는데 과학 횟수가 비어 있습니다');
+    if(subj==='mes' && ((e===null||e===0)||(s===null||s===0))) out.push('세 과목을 골랐는데 영어나 과학 횟수가 비어 있습니다');
+    var box=$('#ruleOut');
+    if(out.length){
+      box.innerHTML='<div class="notice notice--risk"><b class="sym">!</b><div class="small"><b>편성 원칙을 확인해 주세요.</b><br>'+out.map(esc).join('<br>')+'</div></div>';
+    }else if(m!==null){
+      box.innerHTML='<div class="notice notice--ok"><b class="sym">✓</b><p class="small">편성 원칙에 맞습니다.</p></div>';
+    }else{box.innerHTML='';}
+    return out;
+  }
+  function selText(id){var el=$('#'+id);return el&&el.value?el.options[el.selectedIndex].text:'';}
+  function steps(prefix,n){var c=0;for(var i=1;i<=n;i++){var b=$('#'+prefix+i);if(b&&b.checked)c++;}return c;}
+  function report(){
+    var dash='-';
+    var call=[
+      '[김도윤12 어머님 통화 보고 · 교실장]',
+      '일시: '+(v('d-date')||dash),
+      '어머님 반응: '+(v('d-mood')||dash),
+      '내방: '+(v('d-visit')||dash)+' / 참석 '+(v('d-who')||dash),
+      '도윤이 이야기 전달: '+(v('d-doyun')||dash),
+      '사과 없이 마음 받기: '+(v('d-ack')||dash),
+      '재검사 안내: '+(v('d-retest')||dash),
+      '통화 단계: '+steps('c',6)+' / 6',
+      '어머님 걱정·희망: '+(v('d-worry')||dash),
+      '어머님 말: '+(v('d-quote')||dash),
+      '공유·도움 필요: '+(v('d-ask')||'없음')
+    ];
+    $('#report').textContent=call.join('\n');
+    var issues=rules(), parts=[];
+    if(num('v-math')) parts.push('수학 주 '+num('v-math')); if(num('v-eng')) parts.push('영어 주 '+num('v-eng')); if(num('v-sci')) parts.push('과학 주 '+num('v-sci'));
+    var visit=[
+      '[김도윤12 내방 상담 결정]',
+      '일시: '+(v('v-date')||dash),
+      '프리미엄 전환: '+(v('v-prem')||dash),
+      '개별지도: '+(selText('v-subj')||dash)+(parts.length?' / '+parts.join(' · '):''),
+      '요일·체류: '+(v('v-days')||dash)+' / '+(v('v-time')||dash),
+      '시작일: '+(v('v-start')||dash),
+      '재검사: '+(v('v-retest')||dash),
+      '담당 매니저·인계: '+(v('v-mgr')||dash),
+      '자료·시간표 발송: '+(v('v-next')||dash)
+    ];
+    if(issues.length) visit.push('편성 원칙 확인: '+issues.join(' / '));
+    $('#report2').textContent=visit.join('\n');
+  }
+
+  /* 분기 탭: 화살표·Home·End */
+  var tabs=$$('[role="tab"]');
+  function sel(t,focus){
+    tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;$('#'+x.getAttribute('aria-controls')).hidden=!on;});
+    if(focus) t.focus();
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){sel(t);});
+    t.addEventListener('keydown',function(e){
+      var n=null;
+      if(e.key==='ArrowRight') n=tabs[(i+1)%tabs.length];
+      else if(e.key==='ArrowLeft') n=tabs[(i-1+tabs.length)%tabs.length];
+      else if(e.key==='Home') n=tabs[0];
+      else if(e.key==='End') n=tabs[tabs.length-1];
+      if(n){e.preventDefault();sel(n,true);}
+    });
+  });
+
+  /* 토스트 · 복사 */
+  var tt;
+  function toast(msg){var el=$('#toast');el.textContent=msg;el.classList.add('is-on');clearTimeout(tt);tt=setTimeout(function(){el.classList.remove('is-on');},2200);}
+  function copy(id,label){
+    var text=$('#'+id).textContent;
+    var done=function(){toast(label+'을 복사했습니다');};
+    function fallback(){var ta=document.createElement('textarea');ta.value=text;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){toast('복사하지 못했습니다. 문안을 직접 선택해 복사해 주세요');}document.body.removeChild(ta);}
+    if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
+  }
+  $('#copy').addEventListener('click',function(){copy('report','통화 보고 문안');});
+  $('#copy2').addEventListener('click',function(){copy('report2','내방 결정 문안');});
+  $('#reset').addEventListener('click',function(){
+    if(!confirm('이 기기에 저장된 체크와 기록을 모두 지울까요?')) return;
+    state={};save();
+    boxes.forEach(function(b){b.checked=false;});
+    fields.forEach(function(f){f.value='';});
+    paint();toast('기록을 지웠습니다');
+  });
+
+  /* 이동 막대: 지금 보는 구획 */
+  var links=$$('.bar a[href^="#"]'), secs=links.map(function(a){return $(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(s){if(s) io.observe(s);});
+  }
+
+  paint();
+})();
+</script>
+</body>
+</html>

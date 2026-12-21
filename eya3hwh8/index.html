@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light" data-cl-palette="open">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>김도윤12 배경 기록 · 원래 전략과 사과의 기준</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+/* 상상플렉스 Clarity — generated from tokens.json */
+:root, [data-theme="light"] {
+  --cl-canvas: #f2f3f5;
+  --cl-surface: #ffffff;
+  --cl-surface-2: #f7f8fa;
+  --cl-fill: #e7e9ed;
+  --cl-thumb: #ffffff;
+  --cl-label: #0f1216;
+  --cl-label-2: #454c57;
+  --cl-label-3: #5f6672;
+  --cl-separator: #e1e3e8;
+  --cl-control: #7d8590;
+  --cl-glass: rgba(248, 249, 251, .78);
+  --cl-glass-tinted: rgba(248, 249, 251, .93);
+  --cl-glass-clear: rgba(255, 255, 255, .16);
+  --cl-glass-solid: #f7f8fa;
+  --cl-glass-specular: rgba(255, 255, 255, .95);
+  --cl-glass-rim: rgba(15, 18, 22, .14);
+  --cl-glass-glow: rgba(255, 255, 255, .7);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(15, 18, 22, .28);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: var(--edu-blue-deep);
+  --cl-on-accent: #ffffff;
+  --cl-accent-tint: #e3edf8;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: var(--edu-blue-deep);
+  --cl-mark-bg: var(--edu-yellow);
+  --cl-mark-text: var(--cl-label);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #2f7736;
+  --cl-on-success: #ffffff;
+  --cl-success-tint: #e6f3dd;
+  --cl-info: #066a9e;
+  --cl-on-info: #ffffff;
+  --cl-info-tint: #e6f1f9;
+  --cl-danger: #a71943;
+  --cl-on-danger: #ffffff;
+  --cl-danger-tint: #fbe9ee;
+  --cl-preview-frame: #a71943;
+  --cl-preview-frame-fill: rgba(167, 25, 67, 0.08);
+  --cl-preview-break: #6b727d;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #2f7736;
+  --on-accent-green: #ffffff;
+  --accent-green-tint: #e6f3dd;
+  --accent-ink: #0f1216;
+  --on-accent-ink: #ffffff;
+  --accent-ink-tint: #e7e9ed;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: var(--cl-surface);
+  --mix-chart-context: 45%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-3);
+  --chart-1: #0054a7;
+  --chart-2: #3f9a2c;
+  --chart-3: #0a8fd0;
+  --chart-4: #c8285a;
+  --chart-5: #7d8590;
+  --chart-seq-1: #7fb0e6;
+  --chart-seq-2: #3f86d0;
+  --chart-seq-3: #0060b8;
+  --chart-seq-4: #003f80;
+  --chart-grid: var(--cl-separator);
+  --chart-track: var(--cl-fill);
+  --cl-shadow-float: 0 6px 24px rgba(15, 18, 22, .10), 0 1px 2px rgba(15, 18, 22, .06);
+  --cl-shadow-modal: 0 24px 64px rgba(15, 18, 22, .18), 0 2px 6px rgba(15, 18, 22, .08);
+  --cl-shadow-knob: 0 2px 6px rgba(15, 18, 22, .2), 0 0 0 .5px rgba(15, 18, 22, .08);
+}
+[data-theme="dark"] {
+  --cl-canvas: #000000;
+  --cl-surface: #16181c;
+  --cl-surface-2: #1f2226;
+  --cl-fill: #24272d;
+  --cl-thumb: #3a3e46;
+  --cl-label: #f5f6f8;
+  --cl-label-2: #c1c6ce;
+  --cl-label-3: #9aa1ac;
+  --cl-separator: #2c2f35;
+  --cl-control: #6c737e;
+  --cl-glass: rgba(30, 32, 37, .74);
+  --cl-glass-tinted: rgba(30, 32, 37, .92);
+  --cl-glass-clear: rgba(255, 255, 255, .08);
+  --cl-glass-solid: #1e2025;
+  --cl-glass-specular: rgba(255, 255, 255, .34);
+  --cl-glass-rim: rgba(0, 0, 0, .62);
+  --cl-glass-glow: rgba(255, 255, 255, .2);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .5);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: var(--edu-yellow);
+  --cl-on-accent: #0b0d10;
+  --cl-accent-tint: #2b2a0a;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: var(--edu-blue-deep);
+  --cl-mark-bg: rgba(0, 0, 0, 0);
+  --cl-mark-text: var(--edu-yellow);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #7fcc45;
+  --cl-on-success: #0b0d10;
+  --cl-success-tint: #1c2a14;
+  --cl-info: #5cb8ea;
+  --cl-on-info: #0b0d10;
+  --cl-info-tint: #0f2230;
+  --cl-danger: #ff7591;
+  --cl-on-danger: #0b0d10;
+  --cl-danger-tint: #2e1219;
+  --cl-preview-frame: #a71943;
+  --cl-preview-frame-fill: rgba(167, 25, 67, 0.08);
+  --cl-preview-break: #6b727d;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #7fcc45;
+  --on-accent-green: #0b0d10;
+  --accent-green-tint: #1c2a14;
+  --accent-ink: #f5f6f8;
+  --on-accent-ink: #0b0d10;
+  --accent-ink-tint: #2a2d33;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: #4f545c;
+  --mix-chart-context: 15%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-3);
+  --chart-1: #0081cc;
+  --chart-2: #579b26;
+  --chart-3: #1fa0dc;
+  --chart-4: #e43d68;
+  --chart-5: #8a919c;
+  --chart-seq-1: #1d4f85;
+  --chart-seq-2: #2a6cb0;
+  --chart-seq-3: #4f9be0;
+  --chart-seq-4: #9cc8f0;
+  --cl-shadow-float: 0 6px 24px rgba(0, 0, 0, .45), 0 1px 2px rgba(0, 0, 0, .35);
+  --cl-shadow-modal: 0 24px 64px rgba(0, 0, 0, .6), 0 2px 6px rgba(0, 0, 0, .4);
+  --cl-shadow-knob: 0 2px 6px rgba(0, 0, 0, .5), 0 0 0 .5px rgba(0, 0, 0, .3);
+}
+[data-theme="light-hc"] {
+  --cl-canvas: #ffffff;
+  --cl-surface: #ffffff;
+  --cl-surface-2: #f2f3f5;
+  --cl-fill: #e7e9ed;
+  --cl-thumb: #ffffff;
+  --cl-label: #000000;
+  --cl-label-2: #262a31;
+  --cl-label-3: #353a42;
+  --cl-separator: #6b727d;
+  --cl-control: #4a515c;
+  --cl-glass: rgba(255, 255, 255, .97);
+  --cl-glass-tinted: #ffffff;
+  --cl-glass-clear: rgba(255, 255, 255, .92);
+  --cl-glass-solid: #ffffff;
+  --cl-glass-specular: rgba(255, 255, 255, 0);
+  --cl-glass-rim: #000000;
+  --cl-glass-glow: rgba(0, 0, 0, .08);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .5);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: #003f80;
+  --cl-on-accent: #ffffff;
+  --cl-accent-tint: #e3edf8;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: #003f80;
+  --cl-mark-bg: var(--edu-yellow);
+  --cl-mark-text: var(--cl-label);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #1f5426;
+  --cl-on-success: #ffffff;
+  --cl-success-tint: #e6f3dd;
+  --cl-info: #04406a;
+  --cl-on-info: #ffffff;
+  --cl-info-tint: #e6f1f9;
+  --cl-danger: #7d0f30;
+  --cl-on-danger: #ffffff;
+  --cl-danger-tint: #fbe9ee;
+  --cl-preview-frame: #7d0f30;
+  --cl-preview-frame-fill: rgba(125, 15, 48, 0.1);
+  --cl-preview-break: #3d434c;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #1f5426;
+  --on-accent-green: #ffffff;
+  --accent-green-tint: #e6f3dd;
+  --accent-ink: #000000;
+  --on-accent-ink: #ffffff;
+  --accent-ink-tint: #e7e9ed;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: var(--cl-surface);
+  --mix-chart-context: 55%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-2);
+  --chart-1: #0054a7;
+  --chart-2: #3f9a2c;
+  --chart-3: #0a8fd0;
+  --chart-4: #c8285a;
+  --chart-5: #7d8590;
+  --chart-seq-1: #7fb0e6;
+  --chart-seq-2: #3f86d0;
+  --chart-seq-3: #0060b8;
+  --chart-seq-4: #003f80;
+  --cl-shadow-float: 0 2px 8px rgba(0, 0, 0, .25);
+  --cl-shadow-modal: 0 8px 24px rgba(0, 0, 0, .35);
+  --cl-shadow-knob: 0 0 0 1.5px #000000;
+}
+[data-theme="dark-hc"] {
+  --cl-canvas: #000000;
+  --cl-surface: #0d0e10;
+  --cl-surface-2: #16181c;
+  --cl-fill: #24272d;
+  --cl-thumb: #4a4f58;
+  --cl-label: #ffffff;
+  --cl-label-2: #e3e6ea;
+  --cl-label-3: #ccd1d7;
+  --cl-separator: #8a919c;
+  --cl-control: #9aa1ac;
+  --cl-glass: rgba(13, 14, 16, .97);
+  --cl-glass-tinted: #0d0e10;
+  --cl-glass-clear: rgba(13, 14, 16, .92);
+  --cl-glass-solid: #0d0e10;
+  --cl-glass-specular: rgba(255, 255, 255, .35);
+  --cl-glass-rim: #ffffff;
+  --cl-glass-glow: rgba(255, 255, 255, .14);
+  --cl-dim: rgba(0, 0, 0, .35);
+  --cl-scrim: rgba(0, 0, 0, .72);
+  --edu-blue: #0081cc;
+  --edu-blue-deep: #0054a7;
+  --edu-yellow: #fff100;
+  --cl-accent: #fff100;
+  --cl-on-accent: #000000;
+  --cl-accent-tint: #2b2a0a;
+  --cl-highlight: var(--edu-yellow);
+  --cl-on-highlight: #003f80;
+  --cl-mark-bg: rgba(0, 0, 0, 0);
+  --cl-mark-text: var(--edu-yellow);
+  --brand-blue: #0788c7;
+  --brand-green: #6abd2e;
+  --brand-pink: #e43d68;
+  --cl-success: #a3e07a;
+  --cl-on-success: #000000;
+  --cl-success-tint: #1c2a14;
+  --cl-info: #8fd0f5;
+  --cl-on-info: #000000;
+  --cl-info-tint: #0f2230;
+  --cl-danger: #ff9db2;
+  --cl-on-danger: #000000;
+  --cl-danger-tint: #2e1219;
+  --cl-preview-frame: #7d0f30;
+  --cl-preview-frame-fill: rgba(125, 15, 48, 0.1);
+  --cl-preview-break: #3d434c;
+  --cl-warning: var(--cl-info);
+  --cl-on-warning: var(--cl-on-info);
+  --cl-warning-tint: var(--cl-info-tint);
+  --accent-green: #a3e07a;
+  --on-accent-green: #000000;
+  --accent-green-tint: #1c2a14;
+  --accent-ink: #ffffff;
+  --on-accent-ink: #000000;
+  --accent-ink-tint: #2a2d33;
+  --brand-plate: #ffffff;
+  --brand-ink: #0f1216;
+  --chart-focus: var(--cl-accent);
+  --chart-context-base: #5a606a;
+  --mix-chart-context: 25%;
+  --chart-context: color-mix(in oklab, var(--chart-focus) var(--mix-chart-context), var(--chart-context-base));
+  --chart-ink: var(--cl-label-2);
+  --chart-muted: var(--chart-5);
+  --chart-ref: var(--cl-label-2);
+  --chart-1: #0081cc;
+  --chart-2: #579b26;
+  --chart-3: #1fa0dc;
+  --chart-4: #e43d68;
+  --chart-5: #8a919c;
+  --chart-seq-1: #1d4f85;
+  --chart-seq-2: #2a6cb0;
+  --chart-seq-3: #4f9be0;
+  --chart-seq-4: #9cc8f0;
+  --cl-shadow-float: 0 2px 8px rgba(0, 0, 0, .8);
+  --cl-shadow-modal: 0 8px 24px rgba(0, 0, 0, .9);
+  --cl-shadow-knob: 0 0 0 1.5px #ffffff;
+}
+:root {
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --radius-xs: 8px;
+  --radius-sm: 12px;
+  --radius-lg: 24px;
+  --radius-xl: 32px;
+  --radius-sheet: 38px;
+  --radius-capsule: 999px;
+  --material-thin: 10px;
+  --material-regular: 24px;
+  --material-thick: 44px;
+  --material-saturate: 180%;
+  --dur-instant: 100ms;
+  --dur-press: 350ms;
+  --dur-snappy: 520ms;
+  --dur-smooth: 680ms;
+  --dur-bouncy: 740ms;
+  --dur-fade: 200ms;
+  --ease-press: linear(0, 0.062, 0.191, 0.337, 0.475, 0.594, 0.691, 0.769, 0.829, 0.874, 0.908, 0.934, 0.952, 0.966, 0.976, 0.983, 0.988, 0.991, 0.994, 0.996, 0.997, 0.998, 1);
+  --ease-snappy: linear(0, 0.056, 0.181, 0.33, 0.477, 0.608, 0.718, 0.804, 0.87, 0.918, 0.952, 0.975, 0.99, 0.999, 1.003, 1.006, 1.006, 1.006, 1.005, 1.004, 1.003, 1.003, 1);
+  --ease-smooth: linear(0, 0.058, 0.183, 0.325, 0.46, 0.578, 0.676, 0.755, 0.816, 0.864, 0.9, 0.926, 0.946, 0.961, 0.972, 0.98, 0.986, 0.99, 0.993, 0.995, 0.996, 0.997, 1);
+  --ease-bouncy: linear(0, 0.073, 0.237, 0.428, 0.611, 0.763, 0.879, 0.959, 1.009, 1.035, 1.045, 1.045, 1.038, 1.03, 1.021, 1.014, 1.008, 1.003, 1, 0.999, 0.998, 0.998, 1);
+  --ease-standard: cubic-bezier(.2, 0, 0, 1);
+  --spring-press: 0.25 0;
+  --spring-snappy: 0.4 0.15;
+  --spring-smooth: 0.5 0;
+  --spring-bouncy: 0.5 0.3;
+  --spring-fade: 0.2 0;
+  --motion-enter-distance: 12px;
+  --motion-pop-scale: 0.92;
+  --motion-menu-scale: 0.18;
+  --motion-stagger: 30ms;
+  --motion-stagger-max: 6;
+  --motion-flex: 3px;
+  --motion-deceleration: 0.998;
+  --tip-delay: 600ms;
+  --tip-skip: 300ms;
+  --layout-max: 1080px;
+  --layout-readable: 680px;
+  --margin: 20px;
+  --gutter: 16px;
+  --hit-min: 44px;
+  --bar-height: 56px;
+  --w-preview: 45%;
+  --z-content: 0;
+  --z-bar: 20;
+  --z-popover: 40;
+  --z-sheet: 50;
+  --z-toast: 60;
+  --picto-xs: 14px;
+  --picto-sm: 16px;
+  --picto-md: 18px;
+  --picto-lg: 20px;
+  --picto-xl: 22px;
+  --picto-tile: 32px;
+  --font-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-rounded: Pretendard, "Apple SD Gothic Neo", system-ui, sans-serif;
+  --font-code: ui-monospace, "D2Coding", Consolas, monospace;
+}
+@font-face { font-family: "Pretendard"; src: url("fonts/PretendardVariable.woff2") format("woff2"); font-weight: 45 920; font-style: normal; font-display: swap; }
+.large-title { font-family: var(--font-sans); font-size: 2.125rem; line-height: 1.24; font-weight: 800; letter-spacing: -0.022em; }
+.title-1 { font-family: var(--font-sans); font-size: 1.75rem; line-height: 1.3; font-weight: 700; letter-spacing: -0.02em; }
+.title-2 { font-family: var(--font-sans); font-size: 1.375rem; line-height: 1.36; font-weight: 700; letter-spacing: -0.016em; }
+.title-3 { font-family: var(--font-sans); font-size: 1.25rem; line-height: 1.4; font-weight: 600; letter-spacing: -0.012em; }
+.headline { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.5; font-weight: 600; letter-spacing: -0.008em; }
+.body { font-family: var(--font-sans); font-size: 1.0625rem; line-height: 1.62; font-weight: 400; letter-spacing: -0.008em; }
+.callout { font-family: var(--font-sans); font-size: 1rem; line-height: 1.55; font-weight: 400; }
+.subheadline { font-family: var(--font-sans); font-size: 0.9375rem; line-height: 1.5; font-weight: 400; }
+.footnote { font-family: var(--font-sans); font-size: 0.875rem; line-height: 1.45; font-weight: 400; }
+.caption { font-family: var(--font-sans); font-size: 0.8125rem; line-height: 1.4; font-weight: 500; letter-spacing: 0.01em; }
+.metric { font-family: var(--font-sans); font-size: 3rem; line-height: 1.05; font-weight: 700; letter-spacing: -0.03em; }
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--cl-canvas);color:var(--cl-label);font-family:var(--font-sans);font-size:1rem;line-height:1.65;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:var(--cl-accent)}
+.wrap{max-width:1040px;margin:0 auto;padding:0 var(--space-5) var(--space-16)}
+
+/* 기능 층: 이동 막대만 유리 */
+.bar{position:sticky;top:var(--space-3);z-index:var(--z-bar);margin:var(--space-3) auto 0;max-width:1040px;padding:0 var(--space-5)}
+.bar__in{display:flex;gap:var(--space-1);align-items:center;overflow-x:auto;padding:var(--space-2);border-radius:var(--radius-capsule);background:var(--cl-glass);backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));-webkit-backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));box-shadow:inset 0 0 0 1px var(--cl-glass-rim),var(--cl-shadow-float);scrollbar-width:none}
+.bar__in::-webkit-scrollbar{display:none}
+.bar a{flex:none;display:inline-flex;align-items:center;min-height:var(--hit-min);padding:0 var(--space-4);border-radius:var(--radius-capsule);color:var(--cl-label-2);text-decoration:none;font-size:.875rem;font-weight:600;transition:background var(--dur-fade) var(--ease-standard),color var(--dur-fade) var(--ease-standard)}
+.bar a:hover{background:var(--cl-fill)}
+.bar a.is-on{background:var(--cl-accent-tint);color:var(--cl-accent)}
+.bar__prog{flex:none;margin-left:auto;padding:0 var(--space-3);font-size:.8125rem;font-weight:700;color:var(--cl-label-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+
+/* 머리 */
+.head{padding:var(--space-12) 0 var(--space-6)}
+.eyebrow{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-bottom:var(--space-4)}
+.badge{display:inline-flex;align-items:center;gap:6px;min-height:26px;padding:0 10px;border-radius:var(--radius-capsule);background:var(--cl-fill);color:var(--cl-label-2);font-size:.8125rem;font-weight:700;white-space:nowrap}
+.badge--hl{background:var(--cl-highlight);color:var(--cl-on-highlight)}
+.badge--info{background:var(--cl-info-tint);color:var(--cl-info)}
+.badge--ok{background:var(--cl-success-tint);color:var(--cl-success)}
+.badge--risk{background:var(--cl-danger-tint);color:var(--cl-danger)}
+.badge--accent{background:var(--cl-accent-tint);color:var(--cl-accent)}
+h1{margin:0;font-size:clamp(1.75rem,4.2vw,2.5rem);line-height:1.25;letter-spacing:-.02em}
+.lead{margin:var(--space-4) 0 0;max-width:46em;color:var(--cl-label-2);font-size:1.0625rem}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:var(--space-3);margin:var(--space-6) 0 0}
+.meta div{background:var(--cl-surface);border-radius:var(--radius-lg);padding:var(--space-4)}
+.meta dt{font-size:.8125rem;color:var(--cl-label-3);font-weight:700}
+.meta dd{margin:4px 0 0;font-weight:700}
+
+/* 구획 */
+section{margin-top:var(--space-12)}
+.sec-h{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)}
+.sec-n{flex:none;display:inline-grid;place-items:center;width:32px;height:32px;border-radius:var(--radius-capsule);background:var(--cl-accent);color:var(--cl-on-accent);font-size:.875rem;font-weight:800}
+h2{margin:0;font-size:1.5rem;letter-spacing:-.01em}
+.sec-sub{margin:-8px 0 var(--space-5) 44px;color:var(--cl-label-2)}
+h3{margin:0 0 var(--space-2);font-size:1.125rem}
+.card{background:var(--cl-surface);border-radius:var(--radius-xl);padding:var(--space-6)}
+.card + .card{margin-top:var(--space-4)}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:var(--space-4)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:var(--space-3)}
+.muted{color:var(--cl-label-2)}
+.small{font-size:.875rem}
+ul.clean{margin:0;padding:0;list-style:none}
+ul.clean li{position:relative;padding-left:18px;margin:6px 0}
+ul.clean li::before{content:"";position:absolute;left:4px;top:.72em;width:6px;height:6px;border-radius:var(--radius-capsule);background:var(--cl-control)}
+.em{color:var(--cl-accent);font-weight:800}
+.mark{background:var(--cl-mark-bg);color:var(--cl-mark-text);padding:0 3px;border-radius:var(--radius-xs)}
+blockquote.q{margin:var(--space-2) 0 0;padding:var(--space-3) var(--space-4);border-radius:var(--radius-lg);background:var(--cl-surface-2);font-size:.9375rem}
+blockquote.q cite{display:block;margin-top:4px;font-style:normal;font-size:.8125rem;color:var(--cl-label-3)}
+
+/* 표 */
+.tbl-wrap{overflow-x:auto;border-radius:var(--radius-lg);background:var(--cl-surface)}
+.tbl{width:100%;border-collapse:separate;border-spacing:0;font-size:.9375rem}
+.tbl th,.tbl td{padding:12px 14px;text-align:center;vertical-align:middle;border-bottom:1px solid var(--cl-separator)}
+.tbl th{font-size:.8125rem;color:var(--cl-label-3);background:var(--cl-surface-2)}
+.tbl td.start,.tbl th.start{text-align:left}
+.tbl tr:last-child td{border-bottom:0}
+
+/* 알림 */
+.notice{display:flex;gap:var(--space-3);align-items:flex-start;border-radius:var(--radius-lg);padding:var(--space-4) var(--space-5);background:var(--cl-info-tint);color:var(--cl-label)}
+.notice b.sym{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:var(--radius-capsule);background:var(--cl-info);color:var(--cl-on-info);font-size:.8125rem}
+.notice--risk{background:var(--cl-danger-tint)}
+.notice--risk b.sym{background:var(--cl-danger);color:var(--cl-on-danger)}
+.notice--ok{background:var(--cl-success-tint)}
+.notice--ok b.sym{background:var(--cl-success);color:var(--cl-on-success)}
+.notice + .notice{margin-top:var(--space-3)}
+.notice p{margin:0}
+
+/* 일정 */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--space-3)}
+.days div{background:var(--cl-surface);border-radius:var(--radius-lg);padding:var(--space-4)}
+.days .when{font-size:.8125rem;font-weight:800;color:var(--cl-accent);font-variant-numeric:tabular-nums}
+.days h4{margin:4px 0 6px;font-size:1rem}
+.days p{margin:0;font-size:.875rem;color:var(--cl-label-2)}
+.days .is-call{box-shadow:inset 0 0 0 2px var(--cl-accent)}
+
+/* 체크 */
+.check{list-style:none;margin:0;padding:0}
+.check li{display:flex;gap:var(--space-3);align-items:flex-start;padding:12px 0;border-bottom:1px solid var(--cl-separator)}
+.check li:last-child{border-bottom:0}
+.check input{flex:none;appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:2px 0 0;border-radius:var(--radius-capsule);background:var(--cl-surface);box-shadow:inset 0 0 0 2px var(--cl-control);cursor:pointer;display:grid;place-items:center;transition:background var(--dur-snappy) var(--ease-snappy),box-shadow var(--dur-snappy) var(--ease-snappy)}
+.check input:checked{background:var(--cl-success);box-shadow:none}
+.check input:checked::after{content:"✓";color:var(--cl-on-success);font-size:.875rem;font-weight:900;line-height:1}
+.check input:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.check label{cursor:pointer}
+.check .why{display:block;color:var(--cl-label-2);font-size:.875rem;margin-top:2px}
+.check li.done label>b{color:var(--cl-label-3);text-decoration:line-through}
+.who{display:inline-flex;margin-left:6px;vertical-align:1px}
+
+/* 관문 */
+.gate{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-3);margin-top:var(--space-4);padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-danger-tint)}
+.gate.is-open{background:var(--cl-success-tint)}
+.gate__sym{flex:none;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:var(--radius-capsule);background:var(--cl-danger);color:var(--cl-on-danger);font-weight:900}
+.gate.is-open .gate__sym{background:var(--cl-success);color:var(--cl-on-success)}
+.gate__txt{flex:1;min-width:220px;margin:0;font-weight:700}
+.gate__txt small{display:block;font-weight:500;color:var(--cl-label-2)}
+.meter{flex:none;width:160px;height:8px;border-radius:var(--radius-capsule);background:var(--cl-fill);overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--cl-success);border-radius:var(--radius-capsule);transition:width var(--dur-smooth) var(--ease-smooth)}
+
+/* 흐름 */
+.flow{position:relative;margin:0;padding:0;list-style:none}
+.flow>li{position:relative;padding-left:56px;margin-bottom:var(--space-4)}
+.flow>li::before{content:"";position:absolute;left:19px;top:44px;bottom:calc(-1 * var(--space-4));width:2px;background:var(--cl-separator)}
+.flow>li:last-child::before{display:none}
+.step-n{position:absolute;left:0;top:18px;display:grid;place-items:center;width:40px;height:40px;border-radius:var(--radius-capsule);background:var(--cl-surface);box-shadow:inset 0 0 0 2px var(--cl-accent);color:var(--cl-accent);font-weight:800;transition:background var(--dur-snappy) var(--ease-snappy),color var(--dur-snappy) var(--ease-snappy)}
+.flow>li.is-done .step-n{background:var(--cl-success);box-shadow:none;color:var(--cl-on-success)}
+.step{background:var(--cl-surface);border-radius:var(--radius-xl);padding:var(--space-5) var(--space-6)}
+.step__top{display:flex;flex-wrap:wrap;align-items:center;gap:var(--space-2);margin-bottom:var(--space-2)}
+.step__top h3{margin:0;margin-right:auto}
+.step__goal{margin:0 0 var(--space-3);color:var(--cl-label-2)}
+.say{margin:var(--space-3) 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-accent-tint)}
+.say__who{display:block;font-size:.8125rem;font-weight:800;color:var(--cl-accent);margin-bottom:4px}
+.say p{margin:0}
+.say p + p{margin-top:8px}
+.listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:var(--space-3);margin-top:var(--space-3)}
+.listen div{background:var(--cl-surface-2);border-radius:var(--radius-lg);padding:var(--space-3) var(--space-4);font-size:.9375rem}
+.listen .k{display:block;font-size:.8125rem;font-weight:800;color:var(--cl-label-3);margin-bottom:2px}
+.listen .k.no{color:var(--cl-danger)}
+.step__done{display:flex;align-items:center;gap:var(--space-3);margin-top:var(--space-4);padding-top:var(--space-3);border-top:1px solid var(--cl-separator)}
+.step__done label{font-weight:700;cursor:pointer}
+
+/* 바꿔 말하기 */
+.swap td.no{color:var(--cl-danger)}
+.swap td.yes{color:var(--cl-label)}
+.swap td .sym{font-weight:900;margin-right:4px}
+
+/* 분기 탭 */
+.seg{display:flex;flex-wrap:wrap;gap:var(--space-1);padding:4px;border-radius:var(--radius-capsule);background:var(--cl-fill);width:fit-content;max-width:100%}
+.seg button{appearance:none;border:0;background:transparent;font:inherit;font-size:.875rem;font-weight:700;color:var(--cl-label-2);min-height:var(--hit-min);padding:0 var(--space-4);border-radius:var(--radius-capsule);cursor:pointer;transition:background var(--dur-snappy) var(--ease-snappy),color var(--dur-snappy) var(--ease-snappy)}
+.seg button[aria-selected="true"]{background:var(--cl-surface);color:var(--cl-label);box-shadow:inset 0 0 0 1px var(--cl-glass-rim)}
+.seg button:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.panel{margin-top:var(--space-4)}
+.panel[hidden]{display:none}
+.panel__q{font-size:1.25rem;font-weight:800;margin:0 0 var(--space-3)}
+.kv{display:grid;grid-template-columns:120px 1fr;gap:10px var(--space-4);margin:0}
+.kv dt{font-size:.8125rem;font-weight:800;color:var(--cl-label-3);padding-top:3px}
+.kv dd{margin:0}
+
+/* 입력 */
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:var(--space-4)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-size:.8125rem;font-weight:800;color:var(--cl-label-2)}
+.field input,.field select,.field textarea{font:inherit;font-size:1rem;color:var(--cl-label);background:var(--cl-surface-2);border:0;border-radius:var(--radius-sm);min-height:var(--hit-min);padding:10px 12px;box-shadow:inset 0 0 0 1px var(--cl-separator)}
+.field textarea{min-height:88px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;box-shadow:inset 0 0 0 2px var(--cl-info)}
+.field--wide{grid-column:1/-1}
+.field .hint{font-size:.8125rem;color:var(--cl-label-3)}
+.field [aria-invalid="true"]{box-shadow:inset 0 0 0 2px var(--cl-danger)}
+.rule-out{margin-top:var(--space-4)}
+.report{margin:var(--space-4) 0 0;padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-surface-2);font-family:var(--font-sans);font-size:.9375rem;line-height:1.7;white-space:pre-wrap}
+.actions{display:flex;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.btn{appearance:none;border:0;font:inherit;font-size:.9375rem;font-weight:700;min-height:var(--hit-min);padding:0 var(--space-5);border-radius:var(--radius-capsule);cursor:pointer;transition:transform var(--dur-press) var(--ease-press),background var(--dur-fade) var(--ease-standard)}
+.btn:active{transform:scale(.96)}
+.btn:focus-visible{outline:2px solid var(--cl-info);outline-offset:2px}
+.btn--fill{background:var(--cl-accent);color:var(--cl-on-accent)}
+.btn--gray{background:var(--cl-fill);color:var(--cl-label)}
+.btn--plain{background:transparent;color:var(--cl-danger)}
+
+/* 알림 토스트: 기능 층 유리 */
+.toast{position:fixed;left:50%;bottom:var(--space-6);z-index:var(--z-toast);transform:translate(-50%,12px);opacity:0;pointer-events:none;padding:var(--space-3) var(--space-5);border-radius:var(--radius-capsule);background:var(--cl-glass);backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));-webkit-backdrop-filter:blur(var(--material-regular)) saturate(var(--material-saturate));box-shadow:inset 0 0 0 1px var(--cl-glass-rim),var(--cl-shadow-float);font-weight:700;font-size:.9375rem;transition:opacity var(--dur-fade) var(--ease-standard),transform var(--dur-smooth) var(--ease-smooth)}
+.toast.is-on{opacity:1;transform:translate(-50%,0)}
+
+/* 근거 */
+.refs{font-size:.875rem;color:var(--cl-label-2)}
+.refs li{margin:4px 0}
+footer{margin-top:var(--space-12);font-size:.8125rem;color:var(--cl-label-3)}
+
+@media (max-width:640px){
+  .wrap,.bar{padding-left:var(--space-3);padding-right:var(--space-3)}
+  .card,.step{padding:var(--space-4)}
+  .flow>li{padding-left:0}
+  .flow>li::before{display:none}
+  .step-n{position:static;margin-bottom:var(--space-2);width:36px;height:36px}
+  .kv{grid-template-columns:1fr}
+  .sec-sub{margin-left:0}
+  .head{padding-top:var(--space-8)}
+  .meter{width:100%}
+}
+@media (prefers-reduced-motion:reduce){*{transition-duration:1ms!important}html{scroll-behavior:auto}}
+@media print{
+  body{background:var(--cl-surface);font-size:11.5pt}
+  .bar,.no-print,.toast{display:none!important}
+  .panel[hidden]{display:block!important}
+  .panel{break-inside:avoid;margin-top:var(--space-5)}
+  .step,.card,.days div,.notice,.gate{break-inside:avoid}
+  section{margin-top:var(--space-8)}
+  .card,.step{box-shadow:inset 0 0 0 1px var(--cl-separator)}
+  *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
+</style>
+<body class="cl-root">
+<nav class="bar no-print" aria-label="구획 이동">
+  <div class="bar__in">
+    <a href="../admin-4ck2v7p3/" aria-label="관리자 목록으로 돌아가기">← 목록</a>
+    <a href="#gist">한 줄 정리</a>
+    <a href="#strategy">원래 전략</a>
+    <a href="#tutoring">개별지도란</a>
+    <a href="#gap">원래 흐름과 실제</a>
+    <a href="#admit">놓친 것과 하는 말</a>
+    <a href="#noapology">사과하지 않을 것</a>
+    <a href="#stance">기본 스탠스</a>
+    <a href="#noexplain">하지 않을 설명</a>
+    <a href="#retest">재검사</a>
+    <a href="#lead">교실장에게</a>
+  </div>
+</nav>
+
+<main class="wrap">
+<header class="head">
+  <div class="eyebrow">
+    <span class="badge badge--risk">내부용 · 검색 제외</span>
+    <span class="badge badge--accent">배경 기록</span>
+    <span class="badge">메인 TYPE 16 · 온리T</span>
+  </div>
+  <h1>김도윤12 배경 기록<br>원래 전략, 놓친 것, 사과하지 않을 것</h1>
+  <p class="lead">12/18 통화가 틀어진 이유는 전략이 틀려서가 아닙니다. 전략의 다음 단계를 맞지 않는 자리에서, 맞지 않는 순서로 꺼냈기 때문입니다. 이 기록은 처음에 무엇을 하기로 했는지, 그중 무엇을 놓쳤는지를 정리합니다. 그래서 어머님께 무엇은 인정하고, 무엇은 사과하지 않고 설명할지를 정합니다. <a href="../a6h0ymoc/">상담 플로우</a>는 이 기준을 따릅니다.</p>
+  <dl class="meta">
+    <div><dt>읽을 사람</dt><dd>손호연 교실장 · 김범수 매니저(인계 예정)</dd></div>
+    <div><dt>작성 근거</dt><dd>11/16 해석상담·브리핑, 12/17·12/21 원장 미팅·피드백, 12/18 통화 원문</dd></div>
+    <div><dt>함께 볼 것</dt><dd><a href="../a6h0ymoc/">상담 플로우</a></dd></div>
+  </dl>
+</header>
+
+<section id="gist">
+  <div class="sec-h"><span class="sec-n">1</span><h2>한 줄 정리</h2></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge--ok">✓ 전략은 그대로</span>
+      <h3 style="margin-top:12px">개별지도로 공간에 적응 → 시험 분석 → 내방 상담에서 겨울방학 프리미엄 전환</h3>
+      <p class="muted small">기말 과학 결과는 이 전략 안에서 충분히 나올 수 있었던 결과입니다. 결과를 두고 사과할 일이 아니라, 방학으로 잇는 것이 할 일입니다.</p>
+      <blockquote class="q">전략의 연장선상이고 벌어질 수 있는 일이었던 거다.<cite>12/21 원장 · 손호연 교실장 미팅</cite></blockquote>
+    </div>
+    <div class="card">
+      <span class="badge badge--risk">! 놓친 것은 순서와 자리</span>
+      <ul class="clean" style="margin-top:12px">
+        <li>일정만 잡고 들으라고 한 통화에서 윈터 자료부터 설명했습니다.</li>
+        <li>시험이 끝난 날 결과와 도윤이 마음을 먼저 여쭙지 않았습니다.</li>
+        <li>학부모용 OT 자료가 어머님께 갔는지 확인하지 않았습니다.</li>
+        <li>온리T 기간에 무엇을 드리고, 종합적인 이야기는 언제 드리는지 처음에 말씀드리지 않았습니다.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="notice" style="margin-top:16px"><b class="sym">i</b><p><b>그래서 다음 접촉은</b> 교실장은 사과하지 않고 어머님 마음을 받은 뒤 시간을 법니다. 전략은 사과하지 않고 설명합니다. 통화는 듣고 내방 약속을 잡는 데까지만 합니다. 자료 설명은 시험 분석 콤마(엑스콤마)를 마친 뒤 내방 상담에서 마주 앉아 합니다.</p></div>
+</section>
+
+<section id="strategy">
+  <div class="sec-h"><span class="sec-n">2</span><h2>원래 전략 · 11/16에 정한 것</h2></div>
+  <p class="sec-sub">해석상담과 그날 밤 원장 브리핑에서 순서가 이미 정해져 있었습니다.</p>
+
+  <div class="card">
+    <h3>출발점: 도윤이는 학습력과 기본 에너지가 아직 낮습니다</h3>
+    <ul class="clean">
+      <li>VLT5G 메인 TYPE 16. 학업 활력과 욕구 전반이 낮고, 보상과 압박 어느 쪽에도 잘 움직이지 않습니다. 11/16 해석상담에서 "당근도 채찍도 잘 통하지 않을 수 있다"고 짚었습니다.</li>
+      <li>공부량이 느는 것을 두려워합니다. 어머님 말씀: "도윤이가 갑자기 공부 양이 느는 거에 대한 약간 두려움이 있고".</li>
+      <li>11/06 사전 상담 날에는 지쳐서 검사를 다음으로 미뤘습니다.</li>
+    </ul>
+    <p class="muted small" style="margin-top:12px">그래서 처음부터 매일 체류하는 프리미엄으로 들이지 않았습니다. 먼저 과학 한 과목 개별지도로 에듀플렉스에 와서 공부하는 공간과 리듬에 적응하게 하고, 그 위에 겨울방학 상담 관리를 얹기로 했습니다.</p>
+  </div>
+
+  <div class="days" style="margin-top:16px">
+    <div><span class="when">11/16 해석상담</span><h4>기말은 과학 하나</h4><p>과학 개별지도 주 3회, 18:20. "성적이 올라가는 느낌 한번 겪어보는 거죠."</p></div>
+    <div><span class="when">11/16 해석상담</span><h4>방학 전 재상담 예고</h4><p>"3주 뒤에 방학하기 전에 그때 이제 그 어머님 다시 모시고 이거를 좀 세팅을 할 거예요."</p></div>
+    <div><span class="when">11/16 브리핑</span><h4>온리T 임시 담당</h4><p>손호연 교실장이 기말까지 담당. 목표 과학 61점 이상.</p></div>
+    <div><span class="when">11/23~12/17</span><h4>과학 개별지도</h4><p>수업마다 진행 요약 발송(일간 트래킹)</p></div>
+    <div><span class="when">12/18 기말 종료</span><h4>시험 직후</h4><p>원장 지시: 이 통화는 일정 잡기와 듣기만</p></div>
+    <div class="is-call"><span class="when">다음 등원</span><h4>시험 분석 콤마</h4><p>엑스콤마. 시험지를 도윤이와 같이 분석</p></div>
+    <div class="is-call"><span class="when">윈터 시작 전</span><h4>어머님 내방</h4><p>윈터 PG 세팅 · 프리미엄 전환</p></div>
+    <div><span class="when">그 뒤</span><h4>김범수 매니저 인계</h4><p>상담 관리 담당 매니저</p></div>
+  </div>
+
+  <div class="grid2" style="margin-top:16px">
+    <div class="card">
+      <h3>브리핑 원문 · 11/16 원장 → 교실장</h3>
+      <blockquote class="q">시험까지 진행을 하고 시험 분석 콤마 진행한 다음에 그다음에 어머님 모셔가지고 윈터 피지 세팅한다는 거 갈 거예요.<cite>TIRO 6p2a2sQfKDssc · ASR '윈터 피지'=윈터 PG</cite></blockquote>
+      <blockquote class="q">그때 프리미엄 전환을 하는 거를 기억하고 있어야 돼요.<cite>같은 브리핑</cite></blockquote>
+    </div>
+    <div class="card">
+      <h3>방학 그림 · 11/16 해석상담에서 어머님께 드린 말</h3>
+      <blockquote class="q">방학이 되면 사실은 우리가 수학을 수업을 들어야 될 거예요.<cite>해석상담 원문</cite></blockquote>
+      <blockquote class="q">한 시부터 한 여섯 시까지 이렇게 학습을 하는 거를 제안드리는 겁니다.<cite>해석상담 원문</cite></blockquote>
+      <p class="muted small" style="margin-top:8px">방학에는 매일 수업이 들어가 체류 시간의 허리를 끊어 주는 형태를 권했습니다. 예를 들어 수학 3회와 과학 2회를 함께 넣는 식입니다. 담당 매니저 배정도 방학 전 주로 예고했습니다.</p>
+    </div>
+  </div>
+  <div class="notice" style="margin-top:16px"><b class="sym">i</b><p><b>12/17 원장</b> "처음에는 상담 관리 없는 상태에서 시작을 해 가지고 이거를 체류 학습을 만들어 낸 거잖아요. 이제 그렇게 연결을 하면은 좋을 것 같습니다." 프리미엄 전환은 실패를 수습하는 방안이 아니라 원래 계획한 다음 단계입니다.</p></div>
+</section>
+
+<section id="tutoring">
+  <div class="sec-h"><span class="sec-n">3</span><h2>개별지도란 · 정확한 말로</h2></div>
+  <div class="card">
+    <p style="margin:0;font-size:1.125rem;font-weight:800">개별지도는 과목을 가르치는 수업이 아닙니다. <span class="mark">한 과목의 자기주도학습을 옆에서 보조하는 시간</span>입니다.</p>
+    <p class="muted" style="margin:8px 0 0">90분 1:3으로 튜터가 순환합니다. 학생이 스스로 개념을 익히고 문제를 풀고, 튜터는 질문을 해결하고 역질문으로 이해를 확인합니다. 홀수 문제는 수업에서, 짝수 문제는 끝나고 숙제로 풉니다. 11/16 원장: "개별지도 수업이 이제 튜터님들이 도와주시는 거거든요."</p>
+  </div>
+  <div class="tbl-wrap" style="margin-top:16px">
+    <table class="tbl">
+      <thead><tr><th class="start">온리T 기간에 개별지도가 하는 것</th><th class="start">개별지도가 하지 않는 것</th><th class="start">그 역할은 어디서</th></tr></thead>
+      <tbody>
+        <tr><td class="start">한 과목 공부를 옆에서 보조(질문 해결 · 역질문 · 홀짝 문제)</td><td class="start">여러 과목 학습 계획, 체류 시간 관리</td><td class="start">상담 관리(담당 매니저)</td></tr>
+        <tr><td class="start">수업마다 진행 요약: 지난 수업 어려움·보완, 오늘 어려움·보완, 출석·숙제·태도·CT 지표 = <b>일간 트래킹</b></td><td class="start">아이 전체를 보는 종합 상담</td><td class="start">시험 분석 콤마 뒤 <b>내방 상담</b>, 이후 상담 관리</td></tr>
+        <tr><td class="start">수업 안에서 끝까지 해내는 경험</td><td class="start">공부 동기와 습관을 매일 챙기기</td><td class="start">상담 관리(상담 · DC · SC)</td></tr>
+        <tr><td class="start">튜터 순환. 진도와 약한 부분은 교실장이 총괄하고 기록으로 이어짐</td><td class="start">한 튜터 고정 배정</td><td class="start">한 사람이 매일 보는 역할은 담당 매니저</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="notice notice--ok" style="margin-top:16px"><b class="sym">✓</b><p><b>도윤이에게 왜 중요한가</b> 도윤이는 혼자 공부를 끌고 갈 에너지가 아직 약합니다. 개별지도 하나로는 습관과 동기까지 만들 수 없다는 것을 알고 시작했고, 그래서 겨울에 상담 관리로 잇는 것이 전제였습니다. 어머님이 12/18에 "상담이랑 그 자습을 안 해서 그런가" 하신 말씀은 이 설계와 같은 방향입니다. 이것을 설명하는 것은 핑계가 아니라 원래 설계를 알려 드리는 일입니다.</p></div>
+  <div class="notice notice--risk"><b class="sym">!</b><p><b>쓰지 않는 말</b> "개별지도는 과목을 가르치는 시간"은 정의가 틀렸습니다. "개별 지도 온리만 하는 학생들은 … 단과 … 같은 느낌"은 지금 받으시는 서비스를 스스로 깎는 말입니다. 둘 다 쓰지 않습니다.</p></div>
+</section>
+
+<section id="gap">
+  <div class="sec-h"><span class="sec-n">4</span><h2>원래 흐름과 실제</h2></div>
+  <p class="sec-sub">단계마다 원래 해야 했던 것과 실제로 한 것입니다.</p>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th>단계</th><th class="start">원래 해야 했던 것</th><th class="start">실제</th><th class="start">결과</th></tr></thead>
+      <tbody>
+        <tr><td>OT<br>11/18</td><td class="start">학부모용 OT 자료를 어머님께 직접 보내고 받으셨는지 확인. 온리T 기간에 드리는 것(수업마다 진행 요약)과 종합 상담 시점(시험 분석 뒤 내방)을 미리 안내. 튜터 순환 설명</td><td class="start">자료를 도윤이 편에 전달. 어머님은 받지 못하셨고, 한 분이 계속 봐 주는 것으로 이해하심</td><td class="start">기대 차이가 한 달 동안 쌓임</td></tr>
+        <tr><td>시험 기간</td><td class="start">일간 트래킹. 종합적인 이야기는 시험 뒤로 예고</td><td class="start">진행 요약은 발송됨. 시험 뒤 종합 상담이 있다는 예고는 없었음</td><td class="start">어머님은 요약이 "단순한 부분"이라 아이를 알 수 없다고 느끼심</td></tr>
+        <tr><td>시험 끝난 날<br>12/18</td><td class="start">수고 인사, 결과와 도윤이 컨디션을 묻고 듣기. 시험지 챙겨 오기 부탁. 시험 분석 콤마 일정과 내방 날짜만 잡기</td><td class="start">파일 세 개(시간표·프로그램·전략 보고서)를 보내고 파일 순서 설명부터 시작. 시험 이야기 없이 윈터 안내</td><td class="start">"시험이 끝났는데 그거에 대한 말씀은 없으시고 윈터스쿨에 대한 말씀만"</td></tr>
+        <tr><td>원인 분석</td><td class="start">시험 분석 콤마에서 시험지를 도윤이와 같이 보고, 면담한 뒤 자료로 정리</td><td class="start">통화 중 즉석 분석: 체감 난이도 질문, 1학기 기반 변수, 공부 시간 9시간 계산</td><td class="start">근거 없는 추측이 변명으로 들림</td></tr>
+        <tr><td>설명</td><td class="start">내방 상담에서 시험 분석·한 달 기록·11/16 전략·겨울 구성안을 놓고 교실장이 설명(담당 매니저 내정자 동석)</td><td class="start">전화로 파일을 설명</td><td class="start">이해를 돕는 과정 없이 결론만 전달됨</td></tr>
+        <tr><td>프리미엄</td><td class="start">내방에서 11/16 전략의 다음 단계로 설명</td><td class="start">"제가 교실장이고 … 시스템 방식이 달라서", "온리만 하는 학생들은 … 힘든 환경"</td><td class="start">전환이 실패를 수습하는 말처럼 들림</td></tr>
+        <tr><td>보고</td><td class="start">통화 직후 원장에게 사실·어머님 반응·다음 행동</td><td class="start">금요일 카톡. 원장이 상황을 알아보지 못함</td><td class="start">12/21 원장: "그렇게 저는 받아들이지를 못한 것 같아요"</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="admit">
+  <div class="sec-h"><span class="sec-n">5</span><h2>놓친 것과 어머님께 하는 말</h2></div>
+  <p class="sec-sub">놓친 것은 안에서 분명히 인정합니다. 어머님께는 사과하지 않습니다. 교실장은 지점을 대표해 통화하고, 사과가 필요하면 원장이 합니다.</p>
+  <div class="grid2">
+    <div class="card">
+      <span class="badge badge--risk">안에서 인정할 것 · 길음점이 놓친 것</span>
+      <ul class="clean" style="margin-top:10px">
+        <li>통화는 내방을 잡는 다리라는 이유를 교실장에게 설명하지 않았고, 통화에서 내방도 잡지 않았습니다.</li>
+        <li>시험 전에 도윤이가 어떻게 적응하는지 어머님과 한 번 연락했어야 했습니다.</li>
+        <li>OT 서명을 회수하지 않았습니다. 서명은 바로 이런 상황을 막으려고 받는 것입니다.</li>
+        <li>온리T 아이에게 교실장이 해야 할 관심과 전략적 케어를 놓쳤습니다. 교실장, 원장, 부원장 모두의 책임입니다.</li>
+      </ul>
+      <blockquote class="q">길음점에서 교실에 있는 올리티를 놓친 거예요. 근데 이거는 교실장의 책임도 있고 제 책임도 있고 부원장님 책임도 있는 거예요.<cite>12/21 원장 · 손호연 교실장 피드백 · ASR '올리티'=온리T</cite></blockquote>
+    </div>
+    <div class="card">
+      <span class="badge badge--ok">어머님께 하는 말 · 사과 대신</span>
+      <div class="say" style="margin-top:10px"><span class="say__who">마음 받기</span><p>그렇게 생각이 드셨을 것 같아서 저도 마음이 많이 쓰였습니다. 더 정확하게 설명드릴 수 있는 기회를 주시면 좋겠습니다.</p></div>
+      <div class="say"><span class="say__who">전달에 빈 곳이 보일 때</span><p>사람이 하는 일이라 전달 과정에 빈 곳이 있었을 수 있겠습니다. 다시 설명드리는 시간을 갖겠습니다.</p></div>
+      <div class="say"><span class="say__who">말이 꼬일 때</span><p>지금은 제가 준비한 내용과 어머님이 기대하신 내용의 초점을 맞추는 시간이 필요할 것 같습니다. 어머님 궁금하신 내용 위주로 정리해서 한번 모시겠습니다.</p></div>
+    </div>
+  </div>
+  <div class="notice notice--risk" style="margin-top:16px"><b class="sym">!</b><p><b>사과의 선</b> "죄송합니다", "놓쳤습니다", "불찰입니다", "미숙했습니다"는 교실장이 어머님께 쓰지 않습니다. 12/21 원장: "그런 사과는 제가 합니다. 교실장님 하시면 안 돼요. 지금 지점을 대표해서 통화를 하신 거기 때문에." 12/18에는 사과가 여러 번 나왔고, 어머님께는 "방치했다"는 인정으로 들렸습니다.</p></div>
+</section>
+
+<section id="noapology">
+  <div class="sec-h"><span class="sec-n">6</span><h2>사과하지 않을 것 · 대신 취할 스탠스</h2></div>
+  <p class="sec-sub">아래는 사과할 대상이 아닙니다. 피하거나 변명하지도 않고, 원래 설계로 설명합니다.</p>
+  <div class="tbl-wrap">
+    <table class="tbl">
+      <thead><tr><th class="start">사과하지 않을 것</th><th class="start">12/18에 한 말</th><th class="start">대신 취할 스탠스</th></tr></thead>
+      <tbody>
+        <tr><td class="start"><b>과학 57점이라는 결과 자체</b></td><td class="start">"그 부분을 제가 제대로 체크를 못한 것 같습니다." · "9시간이라고 하는 것이 … 객관적으로 부족하기 때문에"</td><td class="start">도윤이가 다른 과목보다 열심히 준비했다는 것을 먼저 인정하고 함께 아쉬워합니다. 결과는 책임을 따질 일이 아니라 다음 설계의 자료입니다. 원인은 시험 분석 콤마 뒤 자료로 말합니다. 12/21 원장: 도윤이가 "해도 안 된다"는 마음을 갖게 된 것은, 우리와 공부한 기간을 보면 "교실장님과 우리가 책임져야 될 게 아니고" 방학으로 연결하는 것이 중요했다.</td></tr>
+        <tr><td class="start"><b>튜터가 수업마다 바뀌는 방식</b></td><td class="start">"맞아요. 매 시간마다 바뀌어요."</td><td class="start">개별지도의 운영 방식으로 설명합니다. 순환하는 대신 지난 수업의 어려움과 보완이 기록으로 이어지고, 진도와 약한 부분은 교실장이 총괄합니다. 한 사람이 매일 보는 역할은 상담 관리의 담당 매니저입니다. 미리 안내하지 못한 점만 인정 3으로 인정합니다.</td></tr>
+        <tr><td class="start"><b>개별지도에서 동기부여가 느껴지지 않았던 것</b></td><td class="start">"제가 교실장이고 … 업무를 하는 시스템 방식이 달라서" · "개별 지도 온리만 하는 학생들은 … 체계적인 동기부여가 되기는 조금 힘든 환경"</td><td class="start">개별지도는 한 과목 자기주도학습을 보조하고, 동기와 습관은 상담 관리에서 매일 챙깁니다. 그래서 처음부터 개별지도로 공간에 적응한 뒤 겨울에 상담 관리로 잇도록 설계했습니다. 어머님이 짚으신 방향이 맞다고 받습니다.</td></tr>
+        <tr><td class="start"><b>수업 밖 자기공부를 챙기지 못한 것</b></td><td class="start">"혼자서도 공부하는 시간 … 지도를 했어야 됐, 됐는데 그 부분을 제가 제대로 체크를 못한 것 같습니다."</td><td class="start">수업 밖 체류와 자습 관리는 온리T 기간의 범위 밖입니다. 그 부분이 바로 겨울에 상담 관리가 들어가는 이유입니다. 자기 탓으로 말하지 않습니다.</td></tr>
+        <tr><td class="start"><b>한 달 동안 종합 상담이 없었던 것</b></td><td class="start">"수업 태도로 저희가 점수를 체크를 해가지고 매번 공유를 드리고 있었거든요."</td><td class="start">종합 상담은 시험 분석 뒤 내방에서 하기로 한 순서입니다. 순서 자체는 사과하지 않고, 미리 말씀드리지 못한 것만 인정합니다(인정 3). 지표로 대신 답하지 않고 그 자리를 잡습니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="stance">
+  <div class="sec-h"><span class="sec-n">7</span><h2>기본 업무 스탠스</h2></div>
+  <p class="sec-sub">이번 일에서 원래 취했어야 할 기본입니다. 도윤이 다음 접촉과 다른 온리T 가정에도 똑같이 적용합니다.</p>
+  <ol class="flow">
+    <li><span class="step-n">1</span><div class="step"><div class="step__top"><h3>통화의 목적은 하나</h3></div><p class="step__goal">시험 직후 통화는 수고 인사, 듣기, 일정 잡기까지만 합니다. 준비한 자료는 마주 앉아서 설명합니다.</p><blockquote class="q">그게 이런 이유 때문이었던 거예요. 들으라고. 듣기만 하라고.<cite>12/21 원장</cite></blockquote></div></li>
+    <li><span class="step-n">2</span><div class="step"><div class="step__top"><h3>시험 이야기는 사람 먼저</h3></div><p class="step__goal">결과 → 도윤이 마음 → 어머님 걱정 순서로 여쭙습니다. 들은 것을 한 문장으로 되돌려 드리고, 말하는 시간보다 듣는 시간을 길게 둡니다.</p></div></li>
+    <li><span class="step-n">3</span><div class="step"><div class="step__top"><h3>분석은 자료가 나온 뒤</h3></div><p class="step__goal">시험지를 보기 전에는 원인을 말하지 않습니다. "시험 분석 콤마에서 도윤이와 같이 보고 자료로 말씀드리겠습니다"로 넘깁니다.</p></div></li>
+    <li><span class="step-n">4</span><div class="step"><div class="step__top"><h3>분석과 설계를 나눈다</h3></div><p class="step__goal">시험 분석(엑스콤마, 교실장)과 내방 상담(교실장 진행, 자료로 설명)은 섞지 않습니다. 시험 분석 콤마 수업 시간을 상담에 쓰지도 않습니다. 고객에게 약속한 수업 시간은 수업으로 씁니다. 분석이 끝나야 설계를 꺼냅니다.</p></div></li>
+    <li><span class="step-n">5</span><div class="step"><div class="step__top"><h3>우리 서비스를 정확한 말로</h3></div><p class="step__goal">개별지도는 한 과목 자기주도학습 보조입니다. 깎지도 부풀리지도 않습니다. 내부 조직(교실장과 코칭 매니저의 업무 방식 차이)은 설명하지 않습니다.</p></div></li>
+    <li><span class="step-n">6</span><div class="step"><div class="step__top"><h3>결정은 내방에서 자료로</h3></div><p class="step__goal">과목·횟수·프리미엄 전환·원비·담당 매니저는 통화에서 정하지 않습니다. 어머님 희망(수학·영어)은 그대로 받아 적고 "구성안에 넣어 보여 드리겠습니다"라고 합니다.</p></div></li>
+    <li><span class="step-n">7</span><div class="step"><div class="step__top"><h3>자료는 이해를 돕는 순서로</h3></div><p class="step__goal">파일을 보내 놓고 전화로 설명하지 않습니다. 마주 앉아 한 장에 한 메시지씩, 결론 한 줄 → 근거 → 질문 순서로 설명하고, 끝에 어머님 말로 요약을 들어 이해를 확인합니다. 보낸 것은 받으셨는지 확인합니다.</p></div></li>
+    <li><span class="step-n">8</span><div class="step"><div class="step__top"><h3>어머님 성향에 맞춰</h3></div><p class="step__goal">어머님은 ISTJ입니다. 순서를 먼저 말씀드리고 그대로 지키며, 숫자·날짜·근거로 말하고, 지킬 수 있는 것만 약속합니다. 11/16 원장: "어머님 상냥하시고 경우 없지 않으세요."</p></div></li>
+    <li><span class="step-n">9</span><div class="step"><div class="step__top"><h3>보고는 바로, 세 줄로</h3></div><p class="step__goal">통화가 끝나면 30분 안에 사실 · 어머님 반응 · 다음 행동 세 줄로 원장에게 보고합니다. 읽는 사람이 해석해야 하는 보고는 보고가 아닙니다. 고객 마음이 상하면 봉합이 어렵습니다. 원장이 손쓸 수 있는 시간을 지킵니다.</p></div></li>
+    <li><span class="step-n">10</span><div class="step"><div class="step__top"><h3>지점을 대표하는 자리를 지킨다</h3></div><p class="step__goal">교실장은 다음 순서를 알고 어머님을 안내하는 사람입니다. 사과·해명·보고하듯 말하기는 그 자리를 내줍니다. 원장 상담으로 넘기지 않고, 원장 배석은 가장 마지막에, 배석해도 진행은 교실장이 합니다.</p><blockquote class="q">여기서 만약에 제가 엄마한테 전화해 가지고 제가 바로 잡으면 교실장님 스킵이 되는 거예요.<cite>12/21 원장 피드백</cite></blockquote></div></li>
+    <li><span class="step-n">11</span><div class="step"><div class="step__top"><h3>이슈 트리를 짜고 들어간다</h3></div><p class="step__goal">어머님이 하실 질문마다 받는 말과 근거를 미리 정해 둡니다. 시험 기간에 몇 주, 몇 콤마 했는지처럼 교실장이 알아야 할 것은 미리 확인하고, 어머님께 묻지 않습니다. 모르면 "내방 때 정리해서 말씀드리겠습니다".</p></div></li>
+  </ol>
+</section>
+
+<section id="noexplain">
+  <div class="sec-h"><span class="sec-n">8</span><h2>하지 않을 설명</h2></div>
+  <p class="sec-sub">변명은 하지 않지만, 쓸데없는 설명도 하지 않습니다. 12/18 원문에서 나온 것들입니다.</p>
+  <div class="tbl-wrap">
+    <table class="tbl swap">
+      <thead><tr><th class="start">12/18에 한 말</th><th class="start">왜 하지 않나</th></tr></thead>
+      <tbody>
+        <tr><td class="start no"><span class="sym">✕</span>"이전 시험하고 체감 난이도 차이는 혹시 어땠을까요?"</td><td class="start">시험지를 보기 전의 추측성 질문입니다. 어머님도 모르시는 내용이라 대화가 막힙니다. 시험지로 확인합니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>"1학기 때 나갔던 부분이랑 … 그 부분에서 조금 변수가 있어서 성적이 기대한 만큼 안 나온 것 같습니다."</td><td class="start">근거 없는 원인입니다. 자료 없이 말하는 원인은 변명으로 들립니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>"일주일에 한 4시간 … 총 9시간 공부를 했다고 보시면 됩니다"</td><td class="start">공부 시간 계산은 "그러니 안 될 만했다"로 들립니다. 어머님 반응: "그래도 본인은 어느 정도의 기대가 있었기 때문에".</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>"중등 수준에서는 학교 시험이라고 하는 것이 … 단원 평가이기 때문에"</td><td class="start">어머님 질문(도윤이 계획)과 상관없는 일반론입니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>"제가 교실장이고 다른 코칭 매니저님들하고 업무를 하는 시스템 방식이 달라서"</td><td class="start">내부 조직 설명입니다. 어머님께 필요한 것은 도윤이에게 무엇이 맞는지입니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>1회독·2회독 수업 설계 설명, 자습서만 쓴 이유</td><td class="start">물으실 때 한 문장으로만 답하고, 결과와 함께 자료로 보여 드립니다.</td></tr>
+        <tr><td class="start no"><span class="sym">✕</span>"수학을 본인이 좀 얘기를 하기도 했고, 도윤이가요."</td><td class="start">아이 말을 근거로 결정을 밀면 어머님 생각과 부딪힙니다. 두 생각을 같이 놓고 내방에서 정합니다.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section id="retest">
+  <div class="sec-h"><span class="sec-n">9</span><h2>재검사</h2></div>
+  <div class="card">
+    <h3>도윤이는 VLT5G를 다시 검사합니다 · 원장 지시 12/21</h3>
+    <p class="muted" style="margin:0 0 12px">12/21 원장: "재검사를 하고 그걸 통해서 안내를 드리겠다라는 이야기들이 들어가야 되거든요." 범위(CHAMP 포함 여부)는 원장과 확인하고, 시기는 내방 전이나 윈터 첫 주 중에서 교실장이 잡습니다.</p>
+    <ul class="clean">
+      <li>11/16 결과는 지친 상태에서 본 첫 검사였습니다. 사전 상담 날 지쳐 검사를 미뤘고, 해석상담에서도 검사 날 지쳐 돌아간 것을 짚었습니다.</li>
+      <li>CHAMP 무응답이 많아(수학 9, 국어 7) 과목 수치는 하한 추정이었습니다.</li>
+      <li>한 달 개별지도와 첫 시험을 겪은 지금 상태를 다시 재야 겨울방학 처방의 근거가 섭니다.</li>
+    </ul>
+    <div class="notice" style="margin-top:12px"><b class="sym">i</b><p>어머님께는 "처음 검사가 틀렸다"가 아니라 "방학을 시작하며 지금 상태를 다시 재서 처방 근거로 쓰고, 방학 뒤 변화와 비교한다"로 말씀드립니다.</p></div>
+  </div>
+</section>
+
+<section id="lead">
+  <div class="sec-h"><span class="sec-n">10</span><h2>교실장에게</h2></div>
+  <div class="card">
+    <p style="margin:0">교실장이 처음 맡은 온리T 가정이었고, 서툴러서 생길 수 있었던 일입니다. 다만 고객은 그 사정을 모르고 결과만 겪습니다. 그래서 다음 접촉은 준비한 만큼만 말하고, 들은 만큼 챙깁니다.</p>
+    <blockquote class="q">그냥 그 초임 교실장 손호연이 만난 거죠. 있는 그대로. 그래서 그런 일이 벌어질 수 있다.<cite>12/21 원장</cite></blockquote>
+    <blockquote class="q">그냥 넘어진 거예요. 너무 아프지만. 넘어진 겁니다.<cite>12/21 저녁 원장 피드백</cite></blockquote>
+    <blockquote class="q">이 과정을 통해서 교실장님이 그걸 배우셨다면 됩니다. … 대신에 다음에 그런 것이 무장이 될 거잖아요.<cite>12/21 원장</cite></blockquote>
+    <p class="muted small" style="margin:12px 0 0">12/21 저녁 피드백에서 이 통화를 원장이 대신 수습하지 않겠다고 했습니다. 교실장이 다시 존중받는 자리로 돌아오는 과정이기 때문입니다. 실수는 자책보다 빨리 수습하는 쪽이 낫습니다. 이 기록은 잘못을 따지려는 것이 아니라, 다음에 같은 순간이 왔을 때 꺼내 쓸 기준입니다.</p>
+  </div>
+</section>
+
+<section id="refs">
+  <div class="sec-h"><span class="sec-n">11</span><h2>근거</h2></div>
+  <ul class="refs">
+    <li>11/16 해석상담 원문 <code>녹취/김도윤12 티로 원문 녹취 해석상담 20261116.txt</code> (TIRO a8UkZXx22ADwT)</li>
+    <li>11/16 원장 → 교실장 브리핑 발췌 <code>녹취/김도윤12 교실장 브리핑 발췌 20261116.txt</code> (TIRO 6p2a2sQfKDssc)</li>
+    <li>해석상담 내부 기록 <code>내부용/20261116_김도윤12_해석상담_내부관리기록.md</code></li>
+    <li>12/17 원장 · 손호연 교실장 미팅: 상담 관리 없이 시작해 체류 학습으로 연결, 윈터 28일 시작 (TIRO xfnQKwtBUy8Le)</li>
+    <li>12/18 손호연 교실장 · 어머님 통화 (TIRO qRD5CfmhLwLjs, 1,262초)</li>
+    <li>12/21 원장 · 손호연 교실장 미팅의 통화 피드백 (TIRO BGkCBqjMCCxg9)</li>
+    <li>12/21 저녁 원장 · 손호연 교실장 피드백: 통화는 내방의 교두보, 교실장 사과 금지, 포지션, 이슈 트리, 원장 설명은 가장 마지막 (TIRO ErWsiQJr31ukX)</li>
+    <li>12/21 원장 · 손호연 교실장: 엑스콤마 시간에 상담하지 않기, 재검사 뒤 안내 (TIRO 8mzxEWrP53eNi) · 원장 · 이하나 부원장 (TIRO vuSTRUyySnpd1)</li>
+    <li>개별지도 편성 원칙: 수학 중등 최소 주 3, 국어·영어 최소 주 2, 과학·사회 최소 주 3(조합 시 주 2), 주 1회 금지</li>
+  </ul>
+</section>
+
+<footer>내부 운영용입니다. 인용은 TIRO 원문에서 옮겼고 … 은 중략입니다. 어머님 연락처·학교 점수 등 공개 금지 항목은 내부 기록 §4를 따릅니다.</footer>
+</main>
+
+<script>
+(function(){
+  var $$=function(s){return Array.prototype.slice.call(document.querySelectorAll(s))};
+  var links=$$('.bar a[href^="#"]'), secs=links.map(function(a){return document.querySelector(a.getAttribute('href'));});
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(en){
+        if(en.isIntersecting){links.forEach(function(a){var on=a.getAttribute('href')==='#'+en.target.id;a.classList.toggle('is-on',on);if(on)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current');});}
+      });
+    },{rootMargin:'-40% 0px -55% 0px'});
+    secs.forEach(function(s){if(s) io.observe(s);});
+  }
+})();
+</script>
+</body>
+</html>
