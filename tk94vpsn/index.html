@@ -680,7 +680,7 @@
       ['지금 구성 대비', diffWk === 0 ? '11/17 받아들이신 구성' : '주 ' + (diffWk > 0 ? '+' : '−') + Math.abs(diffWk) + '콤마', signed(r.total - base.total), true],
       ['11월 학기 중 대비(관리+개별지도)', '11월 관리 18일 · 14콤마 = ' + won(novPart), signed(r.m + r.t - novPart), true]
     ].map(function (x) { return '<tr' + (x[3] ? ' class="is-strong"' : '') + '><td>' + esc(x[0]) + '<br><small>' + esc(x[1]) + '</small></td><td class="num">' + x[2] + '</td></tr>'; }).join('');
-    document.getElementById('feeLink').href = '../sumfuvps/?w=4&g=' + encodeURIComponent('일반') + '&s=8&m=5&c=' + encodeURIComponent('고등') + '&k=' + r.wk + '&p=0&l=0&v=0#estimate';
+    document.getElementById('feeLink').href = '../sumfuvps/?wk=vac&sb=' + (st.math ? 'm' + st.math : '') + (st.eng ? 'e' + st.eng : '') + (st.phys ? 's' + st.phys : '') + '&w=4&g=' + encodeURIComponent('일반') + '&s=8&m=5&c=' + encodeURIComponent('고등') + '&k=' + r.wk + '&p=0&l=0&v=0#estimate';
     var cap = parseCap(), fit = document.getElementById('fit');
     if (!cap) { fit.innerHTML = '<li><span class="muted">상한을 입력하면 운영원칙을 지키는 구성이 수업이 많은 순서로 나옵니다.</span></li>'; }
     else {
