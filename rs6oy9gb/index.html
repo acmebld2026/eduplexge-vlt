@@ -3330,7 +3330,7 @@ const REPORT_DATA = {
           var r = el("div", "cx-champ__row" + (focus ? " is-focus" : ""));
           var name = el("span", "cx-champ__name", c.subject.replace(/력$/, ""));
           r.appendChild(name);
-          var lv = d.achievementLevel ? badge(d.achievementLevel, focus ? "danger" : /LV[34]/.test(d.achievementLevel) ? "success" : "") : badge("만점", "success", "✓");
+          var lv = d.achievementLevel ? badge(d.achievementLevel, focus ? "danger" : /LV[34]/.test(d.achievementLevel) ? "success" : "") : score === 100 ? badge("만점", "success", "✓") : el("span"); // 레벨이 없는 기초 문장이해: 100점일 때만 만점
           r.appendChild(lv);
           var bar = el("span", "cx-bar");
           var fill = el("i"); fill.style.width = Math.max(2, score) + "%"; bar.appendChild(fill);
