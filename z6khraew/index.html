@@ -722,6 +722,32 @@ var FeeWeekPlanner = (function () {
   var ATTEND = { 0: [], 2: [1, 3], 3: [0, 2, 4], 4: [0, 3, 1, 4], 5: [0, 2, 4, 1, 3] };
   var ALL = ATTEND[5];
 
+  /* 방학 패키지(반): input.stay = { key, from, to, seed }. 홈페이지 윈터스쿨 A~D콤마 가운데 그 반의 체류시간 안에 드는 것만 평일에 쓴다. 주말은 휴원이다.
+     seed는 홈페이지 반별 시간표의 자리(예: { m: '0A 2A 4A' }, 0=월)이고 주 5회일 때 처음 배치로 쓴다. stay가 없으면 아래 규칙은 적용하지 않는다. */
+  var STAY_SLOTS = slots([['13:30', '15:00'], ['15:05', '16:35'], ['18:25', '19:55'], ['20:00', '21:30']]);
+  var staySlots = function (stay) { return STAY_SLOTS.filter(function (s) { return s.from >= hm(stay.from) && s.to <= hm(stay.to); }); };
+  var hoursOf = function (input) { return input.stay ? { weekday: staySlots(input.stay), weekend: [] } : HOURS[input.mode]; };
+  var stayCapacity = function (stay) { return staySlots(stay).length * 5; };
+  function stayGroups(input) {
+    var main = input.mgmt ? ATTEND[input.mgmt] : ALL, rest = ALL.filter(function (d) { return main.indexOf(d) < 0; });
+    return [main, rest].map(function (days) {
+      return Array.prototype.concat.apply([], staySlots(input.stay).map(function (s) {
+        return days.map(function (d) { return { key: d + '.' + s.name, day: d, name: s.name, from: s.from, to: s.to, fromText: s.fromText, toText: s.toText, weekend: false }; });
+      }));
+    });
+  }
+  function seedBlocks(input, groups) {
+    if (!input.stay || !input.stay.seed || input.mgmt !== 5) return [];
+    var all = groups[0], out = [];
+    Object.keys(input.stay.seed).forEach(function (k) {
+      input.stay.seed[k].split(' ').forEach(function (id) {
+        var at = all.filter(function (s) { return s.key === id[0] + '.' + id[1]; })[0];
+        if (at) out.push(Object.assign({}, at, { subject: k }));
+      });
+    });
+    return out;
+  }
+
   /* 하루 안에서 차는 순서. 저녁 식사 시간을 남기려고 방학은 C콤마, 고등 학기는 A콤마, 초·중등 학기는 B콤마를 쓰지 않는다. */
   function slotOrder(mode, course) {
     if (mode === 'vac') return [0, 3, 1, 4];
@@ -749,14 +775,14 @@ var FeeWeekPlanner = (function () {
     ];
   }
 
-  var frameOf = function (input) { return [input.mode, input.course, input.mgmt].join(); };
+  var frameOf = function (input) { return [input.mode, input.course, input.mgmt].concat(input.stay ? [input.stay.key] : []).join(); };
 
   /* 과목별 콤마를 자리에 넣는다. 같은 과목은 되도록 다른 날로 나눈다.
      previous(바로 앞 배치)와 시기·과정·등원이 같으면 이미 놓인 블록은 그대로 두고 늘거나 줄어든 과목만 고친다. */
   function place(input, previous) {
-    var groups = slotGroups(input.mode, input.course, input.mgmt);
+    var groups = input.stay ? stayGroups(input) : slotGroups(input.mode, input.course, input.mgmt);
     var capacity = groups.reduce(function (n, g) { return n + g.length; }, 0);
-    var kept = previous && previous.frame === frameOf(input) ? previous.blocks.slice() : [];
+    var kept = previous && previous.frame === frameOf(input) ? previous.blocks.slice() : seedBlocks(input, groups);
     var over = {}, overflow = 0;
     SUBJECTS.forEach(function (s) {
       var extra = kept.filter(function (b) { return b.subject === s.key; }).slice(input.subjects[s.key] || 0);
@@ -827,6 +853,26 @@ var FeeWeekPlanner = (function () {
     return fillStudy(fixed, input.mode, day);
   }
 
+  /* 패키지(반)의 하루: 등원 시각에 SC, 하원 직전에 EC. 18시 뒤까지 있는 반은 저녁 식사를 넣는다. 오전 등원 반은 점심 전까지 자기주도로 시작한다. */
+  function stayDay(input, day, blocks, counsel) {
+    var start = hm(input.stay.from), end = hm(input.stay.to), late = end > hm('18:20');
+    var last = blocks.reduce(function (m, b) { return Math.max(m, b.to); }, 0), fixed = blocks.map(tutorItem);
+    var lunch = start < hm('12:00');
+    fixed.push(item(hm('12:00'), hm('13:00'), 'life', lunch ? '점심 식사' : '점심 식사 및 이동'), item(start, start + 10, 'care', 'SC(문진상담)'), item(start + 10, start + 30, 'self', '영어 단어', 'e'));
+    if (lunch) fixed.push(item(hm('13:00'), hm('13:30'), 'self', '국어 어휘', 'k'));
+    if (late) {
+      fixed.push(item(hm('17:20'), hm('17:30'), 'care', 'DC(데일리 체크)'), item(hm('17:30'), hm('18:20'), 'life', '저녁 식사'));
+      if (counsel) fixed.push(item(hm('16:55'), hm('17:20'), 'care', '정기상담'));
+    } else {
+      var check = Math.max(last, hm('16:20'));
+      fixed.push(item(check, check + 10, 'care', 'DC(데일리 체크)'));
+      if (counsel) fixed.push(item(hm('17:25'), hm('17:50'), 'care', '정기상담'));
+    }
+    fixed.push(item(Math.max(end - 10, last), end, 'care', 'EC(마무리문진)'));
+    if (end < hm('22:00')) fixed.push(item(end, hm('22:00'), 'rest', '귀가 후 저녁 시간'));
+    return fillStudy(fixed, 'vac', day);
+  }
+
   /* 남는 시간: 개별지도 한 콤마마다 그 과목 숙제 80분을 바로 뒤에 두고, 나머지는 과목별 자기주도 학습으로 채운다. */
   function fillStudy(fixed, mode, day) {
     fixed.sort(function (a, b) { return a.from - b.from; });
@@ -882,7 +928,7 @@ var FeeWeekPlanner = (function () {
     var days = DAYS.map(function (label, d) {
       var blocks = placed.blocks.filter(function (b) { return b.day === d; });
       if (d >= 5) return weekendDay(d, blocks, input.subjects);
-      if (attend.indexOf(d) >= 0) return attendDay(input, d, blocks, counsel.indexOf(d) >= 0);
+      if (attend.indexOf(d) >= 0) return (input.stay ? stayDay : attendDay)(input, d, blocks, counsel.indexOf(d) >= 0);
       return blocks.map(tutorItem).sort(function (a, b) { return a.from - b.from; });
     });
     return { input: input, days: days, blocks: placed.blocks, overflow: placed.overflow, overflowBy: placed.overflowBy, placed: placed, capacity: placed.capacity, attend: attend.slice().sort(), counsel: counsel };
@@ -890,6 +936,10 @@ var FeeWeekPlanner = (function () {
 
   /* AIO 주간시간표 설정(WeekSettings). 개별지도 시각이 5분 단위라 5분 칸을 쓴다. */
   function settings(input) {
+    if (input.stay) {
+      var open = hm(input.stay.from) < hm('11:30') ? input.stay.from : '11:30';
+      return { mode: 'vac', periods: 0, step: STEP, wdFrom: open, wdTo: '22:00', weFrom: open, weTo: '22:00' };
+    }
     return input.mode === 'vac'
       ? { mode: 'vac', periods: 0, step: STEP, wdFrom: '11:30', wdTo: '22:00', weFrom: '11:30', weTo: '22:00' }
       : { mode: 'term', periods: input.course === '초등' ? 6 : 7, step: STEP, wdFrom: '16:30', wdTo: '22:00', weFrom: '11:30', weTo: '18:30' };
@@ -941,7 +991,7 @@ var FeeWeekPlanner = (function () {
     }).filter(function (r) { return r.count; });
   }
 
-  return { SUBJECTS: SUBJECTS, NAME: NAME, parseSubjects: parseSubjects, formatSubjects: formatSubjects, countOf: countOf, toWeekVersion: toWeekVersion, DAYS: DAYS, HOURS: HOURS, ATTEND: ATTEND, place: place, plan: plan, settings: settings, toCells: toCells, summary: summary };
+  return { SUBJECTS: SUBJECTS, NAME: NAME, parseSubjects: parseSubjects, formatSubjects: formatSubjects, countOf: countOf, toWeekVersion: toWeekVersion, DAYS: DAYS, HOURS: HOURS, hoursOf: hoursOf, stayCapacity: stayCapacity, ATTEND: ATTEND, place: place, plan: plan, settings: settings, toCells: toCells, summary: summary };
 })();
 if (typeof module !== 'undefined') module.exports = FeeWeekPlanner;
 
@@ -957,7 +1007,7 @@ var FeeWeekView = (function () {
 
   function grid(p) {
     var A = AioWeek, set = FeeWeekPlanner.settings(p.input), geo = A.weekGeometry(set), vac = geo.mode === 'vac';
-    var cells = FeeWeekPlanner.toCells(p, geo), hours = FeeWeekPlanner.HOURS[p.input.mode];
+    var cells = FeeWeekPlanner.toCells(p, geo), hours = FeeWeekPlanner.hoursOf(p.input);
     var pick = function (list) { return list.map(function (s) { return { label: s.name, from: s.fromText, to: s.toText }; }); };
     var windows = A.termTutorWindows(geo, { weekday: pick(hours.weekday), weekend: pick(hours.weekend) }, true);
     var html = [div('headCell', '', 'grid-area:1 / 1', '시간')];

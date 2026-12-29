@@ -30,11 +30,25 @@ body{margin:0;font-family:var(--font-sans)}
 .fg-mode{max-width:400px}
 .fg-choices{display:grid;gap:var(--space-2);padding:var(--space-3)}
 .fg-choices select{width:100%;background:var(--cl-surface);color:var(--cl-label);border:1px solid var(--cl-separator);border-radius:var(--radius-lg);padding:var(--space-3);font:inherit}
+.fg-pack-lead{margin:0;color:var(--cl-label-2);font-size:14px;line-height:1.6}
+.fg-packs{display:grid;gap:var(--space-2)}
+.fg-pack{display:grid;grid-template-columns:auto 1fr auto;gap:2px var(--space-3);align-items:center;padding:var(--space-3) var(--space-4);background:var(--cl-surface);border:1px solid var(--cl-separator);border-radius:var(--radius-lg);cursor:pointer}
+.fg-pack input{grid-row:1/3;width:18px;height:18px;margin:0;accent-color:var(--cl-accent)}
+.fg-pack:has(input:checked){background:var(--cl-accent-tint);border-color:var(--cl-accent)}
+.fg-pack:has(input:focus-visible){outline:2px solid var(--cl-accent);outline-offset:2px}
+.fg-pack__name{font-weight:700;color:var(--cl-label)}
+.fg-pack__time{font-variant-numeric:tabular-nums;color:var(--cl-label);font-size:14px}
+.fg-pack__more{grid-column:2/4;color:var(--cl-label-2);font-size:13px}
+.fg-benefit{padding:var(--space-4) var(--space-5);border-radius:var(--radius-lg);background:var(--cl-accent-tint);display:grid;gap:var(--space-1);justify-items:start;color:var(--cl-label);line-height:1.6;font-size:14px}
+.fg-benefit[data-off]{background:var(--cl-surface);border:1px solid var(--cl-control)}
+.fg-benefit b{font-size:19px;line-height:1.4;font-variant-numeric:tabular-nums}
+.fg-benefit .cl-btn{margin-top:var(--space-2)}
+#fg-week .fg-week-board{min-width:640px}
+.fg-benefit--inline{display:none;margin-top:var(--space-3)}
+@media(max-width:960px){.fg-benefit--inline{display:grid}}
+@media print{.fg-benefit--inline{display:none}}
 .fg-winter-sample{padding:var(--space-4);background:var(--cl-surface);border-radius:var(--radius-lg);display:grid;gap:var(--space-2)}
 .fg-winter-sample p{margin:0;color:var(--cl-label-2)}
-.fg-winter-subjects{display:flex;flex-wrap:wrap;gap:var(--space-2);margin:0;padding:0;list-style:none}
-.fg-winter-subjects button{border:1px solid var(--cl-control);border-radius:var(--radius-capsule);background:var(--cl-surface);color:var(--cl-label);padding:var(--space-2) var(--space-3);font:inherit;cursor:pointer}
-.fg-winter-subjects button[aria-pressed="true"]{background:var(--cl-accent-tint);color:var(--cl-accent);border-color:var(--cl-accent)}
 .fg-estimate[data-mode="winter"]{grid-template-columns:minmax(0, .65fr) minmax(0, 1.35fr)}
 main:has(.fg-estimate[data-mode="winter"]){max-width:1360px}
 .fg-estimate[data-mode="winter"] .fg-result{position:static}
@@ -301,19 +315,28 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
   </section>
 
   <section class="fg-sec" id="estimate" aria-labelledby="estimate-title">
-    <div class="fg-sec__head"><span class="cl-section__eyebrow">ESTIMATE</span><h2 class="cl-title-2" id="estimate-title">단가 견적표 — 직접 조정해 보기</h2><p class="cl-subhead">일반 견적은 횟수와 과정을 직접 조정할 수 있습니다. 방학 견적은 길음점 홈페이지의 반별 주간 시간표 예시로 계산합니다.</p></div>
+    <div class="fg-sec__head"><span class="cl-section__eyebrow">ESTIMATE</span><h2 class="cl-title-2" id="estimate-title">단가 견적표 — 직접 조정해 보기</h2><p class="cl-subhead">일반 견적은 횟수와 과정을 직접 조정할 수 있습니다. 방학 견적은 패키지(반)를 고르는 것에서 시작합니다.</p></div>
     <div class="fg-mode"><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="견적 보기 방식" data-field="mode" style="--n:2;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="regular" aria-checked="true">일반 견적 보기</button><button type="button" class="cl-seg__item" role="radio" data-value="winter" aria-checked="false">방학 견적 보기</button></div></div>
     <div class="fg-estimate" id="fg-estimate-layout">
       <div class="fg-settings">
         <section class="cl-list-section" id="fg-winter-sample" aria-labelledby="fg-winter-heading" hidden>
-          <h3 class="cl-list-header" id="fg-winter-heading">2027 윈터스쿨 반별 샘플</h3>
+          <h3 class="cl-list-header" id="fg-winter-heading">패키지(반) 선택</h3>
           <div class="fg-choices">
-            <label for="fg-winter-class">시간표 샘플 선택</label>
-            <select id="fg-winter-class"><option value="mind">마음길음반</option><option value="growth1">성장길음1반</option><option value="growth2">성장길음2반</option><option value="challenge">도전길음반</option><option value="cham">참길음반</option></select>
+            <p class="fg-pack-lead">반을 고르면 체류시간, 상담관리 주 5회, 개별지도 최소 횟수가 한 번에 채워집니다.</p>
+            <div class="fg-packs" id="fg-packs" role="radiogroup" aria-labelledby="fg-winter-heading"><label class="fg-pack"><input type="radio" name="fg-pack" value="mind" checked><span class="fg-pack__name">마음길음반</span><span class="fg-pack__time">13:00~18:00</span><span class="fg-pack__more">상담관리 주 5회 · 개별지도 주 5콤마부터</span></label><label class="fg-pack"><input type="radio" name="fg-pack" value="growth1"><span class="fg-pack__name">성장길음1반</span><span class="fg-pack__time">08:00~18:00</span><span class="fg-pack__more">상담관리 주 5회 · 개별지도 주 7콤마부터</span></label><label class="fg-pack"><input type="radio" name="fg-pack" value="growth2"><span class="fg-pack__name">성장길음2반</span><span class="fg-pack__time">13:00~22:00</span><span class="fg-pack__more">상담관리 주 5회 · 개별지도 주 7콤마부터</span></label><label class="fg-pack"><input type="radio" name="fg-pack" value="challenge"><span class="fg-pack__name">도전길음반</span><span class="fg-pack__time">08:00~20:00</span><span class="fg-pack__more">상담관리 주 5회 · 개별지도 주 10콤마부터</span></label><label class="fg-pack"><input type="radio" name="fg-pack" value="cham"><span class="fg-pack__name">참길음반</span><span class="fg-pack__time">08:00~22:00</span><span class="fg-pack__more">상담관리 주 5회 · 개별지도 주 13콤마부터</span></label></div>
+          </div>
+          <ul class="cl-list fg-pack-fields">
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">체류시간</span><span class="cl-row__sub">평일 시작~끝 시각</span></span><b id="fg-pack-hours"></b></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">상담관리</span><span class="cl-row__sub">패키지는 주 5회입니다</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="방학 주 관리 등원 횟수" data-field="winterMgmt" style="--n:4;--i:3"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="2" aria-checked="false">주 2회</button><button type="button" class="cl-seg__item" role="radio" data-value="3" aria-checked="false">주 3회</button><button type="button" class="cl-seg__item" role="radio" data-value="4" aria-checked="false">주 4회</button><button type="button" class="cl-seg__item" role="radio" data-value="5" aria-checked="true">주 5회</button></div></div></li>
+            <li class="fg-subject-total"><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">개별지도 주 횟수</span><span class="cl-row__sub" id="fg-pack-min"></span></span><b id="fg-pack-count" aria-live="polite"></b></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title fg-subject"><span class="fg-swatch" style="background:#ffddbf" aria-hidden="true"></span>수학</span></span><div class="cl-stepper" role="group" aria-label="수학 주 개별지도 횟수" data-field="wsub_m" data-cl-bound-stepper="1" data-min="0" data-value="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="수학 주 개별지도 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">0콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="수학 주 개별지도 횟수 늘리기">+</button></div></div></li><li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title fg-subject"><span class="fg-swatch" style="background:#81dcff" aria-hidden="true"></span>영어</span></span><div class="cl-stepper" role="group" aria-label="영어 주 개별지도 횟수" data-field="wsub_e" data-cl-bound-stepper="1" data-min="0" data-value="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="영어 주 개별지도 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">0콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="영어 주 개별지도 횟수 늘리기">+</button></div></div></li><li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title fg-subject"><span class="fg-swatch" style="background:#ffb4b7" aria-hidden="true"></span>국어</span></span><div class="cl-stepper" role="group" aria-label="국어 주 개별지도 횟수" data-field="wsub_k" data-cl-bound-stepper="1" data-min="0" data-value="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="국어 주 개별지도 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">0콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="국어 주 개별지도 횟수 늘리기">+</button></div></div></li><li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title fg-subject"><span class="fg-swatch" style="background:#b1f6b5" aria-hidden="true"></span>과학</span></span><div class="cl-stepper" role="group" aria-label="과학 주 개별지도 횟수" data-field="wsub_s" data-cl-bound-stepper="1" data-min="0" data-value="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="과학 주 개별지도 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">0콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="과학 주 개별지도 횟수 늘리기">+</button></div></div></li><li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title fg-subject"><span class="fg-swatch" style="background:#d9d2ff" aria-hidden="true"></span>사회·역사</span></span><div class="cl-stepper" role="group" aria-label="사회·역사 주 개별지도 횟수" data-field="wsub_h" data-cl-bound-stepper="1" data-min="0" data-value="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="사회·역사 주 개별지도 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">0콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="사회·역사 주 개별지도 횟수 늘리기">+</button></div></div></li>
+          </ul>
+          <div class="cl-notice cl-notice--warning fg-context" id="fg-pack-full" role="status" hidden><span class="cl-notice__glyph" aria-hidden="true">!</span><div><span class="cl-notice__title">시간표가 다 찼습니다</span> <span id="fg-pack-full-text"></span></div></div>
+          <div class="fg-benefit fg-benefit--inline" data-benefit></div>
+          <div class="fg-choices">
             <div class="fg-winter-sample">
               <p id="fg-winter-summary"></p>
-              <ul class="fg-winter-subjects" id="fg-winter-subjects" aria-label="과목별 주 콤마"></ul>
-              <div class="fg-winter-links"><a class="cl-btn cl-btn--gray cl-btn--sm" id="fg-winter-link" target="_blank" rel="noopener">주간 시간표 보기</a><a class="cl-btn cl-btn--plain cl-btn--sm" href="https://eduplexge.sangsangplex.com/season/2027-winter-guide/" target="_blank" rel="noopener">윈터스쿨 안내 보기</a></div>
+              <div class="fg-winter-links"><a class="cl-btn cl-btn--gray cl-btn--sm" id="fg-winter-link" target="_blank" rel="noopener">홈페이지 시간표 보기</a><a class="cl-btn cl-btn--plain cl-btn--sm" href="https://eduplexge.sangsangplex.com/season/2027-winter-guide/" target="_blank" rel="noopener">윈터스쿨 안내 보기</a></div>
             </div>
           </div>
         </section>
@@ -340,8 +363,8 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
         <section class="cl-list-section" id="fg-winter-configuration" hidden>
           <h3 class="cl-list-header">방학 등록 기간 실제 횟수</h3>
           <ul class="cl-list">
-            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">관리 횟수</span><span class="cl-row__sub"><span id="fg-winter-mgmt-sub"></span> · 휴원·중간 시작은 실제 등원일에 맞춰 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 관리 횟수" data-field="winterMgmtAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 관리 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 관리 횟수 늘리기">+</button></div></div></li>
-            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">개별지도 콤마</span><span class="cl-row__sub"><span id="fg-winter-comma-sub"></span> · 실제 수업 횟수에 맞춰 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 개별지도 콤마" data-field="winterCommaAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 개별지도 콤마 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 개별지도 콤마 늘리기">+</button></div></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">관리 횟수</span><span class="cl-row__sub"><span id="fg-winter-mgmt-sub"></span> · 휴원·중간 시작으로 빠지는 날만 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 관리 횟수" data-field="winterMgmtAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 관리 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 관리 횟수 늘리기">+</button></div></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">개별지도 콤마</span><span class="cl-row__sub"><span id="fg-winter-comma-sub"></span> · 휴원일에 빠지는 수업만 조정</span></span><div class="cl-stepper" role="group" aria-label="방학 개별지도 콤마" data-field="winterCommaAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="콤마"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학 개별지도 콤마 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20콤마</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학 개별지도 콤마 늘리기">+</button></div></div></li>
           </ul>
         </section>
         <section class="cl-list-section"><h3 class="cl-list-header">기타</h3><ul class="cl-list">
@@ -350,18 +373,10 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
           <li id="fg-regular-pg"><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 횟수</span><span class="cl-row__sub">방학 중 관리 1회당 10,000원</span></span><div class="cl-stepper" role="group" aria-label="방학PG 횟수" data-field="seasonal" data-min="0" data-max="25" data-value="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 횟수 줄이기">−</button><span class="cl-stepper__value">0회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 횟수 늘리기">+</button></div></div></li>
         </ul></section>
         <section class="cl-list-section" id="fg-winter-pg" aria-labelledby="fg-winter-pg-heading" hidden>
-          <h3 class="cl-list-header" id="fg-winter-pg-heading">방학PG 적용 기준</h3>
+          <h3 class="cl-list-header" id="fg-winter-pg-heading">방학 추가 관리비</h3>
           <ul class="cl-list">
-            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">면제 여부</span><span class="cl-row__sub">면제 확정 전에는 유료로 가정하여 계산합니다.</span></span><div class="cl-seg cl-seg--block" role="radiogroup" aria-label="방학PG 면제 여부" data-field="winterPg" style="--n:2;--i:0"><span class="cl-seg__thumb" aria-hidden="true"></span><button type="button" class="cl-seg__item" role="radio" data-value="charge" aria-checked="true">유료 기준</button><button type="button" class="cl-seg__item" role="radio" data-value="waive" aria-checked="false">면제 확정</button></div></div></li>
-            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 부과 횟수</span><span class="cl-row__sub"><span id="fg-winter-pg-sub"></span> · 방학PG가 적용되는 실제 이용일만 포함</span></span><div class="cl-stepper" role="group" aria-label="방학PG 부과 횟수" data-field="winterPgAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 부과 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 부과 횟수 늘리기">+</button></div></div></li>
+            <li><div class="cl-row"><span class="cl-row__body"><span class="cl-row__title">방학PG 횟수</span><span class="cl-row__sub"><span id="fg-winter-pg-sub"></span> · 1회 10,000원 · 이용하지 않는 날은 빼 주세요</span></span><div class="cl-stepper" role="group" aria-label="방학PG 횟수" data-field="winterPgAdj" data-cl-bound-stepper="1" data-adj="0" data-unit="회"><button type="button" class="cl-stepper__btn" data-dir="-1" aria-label="방학PG 횟수 줄이기">−</button><span class="cl-stepper__value" aria-live="polite">20회</span><button type="button" class="cl-stepper__btn" data-dir="1" aria-label="방학PG 횟수 늘리기">+</button></div></div></li>
           </ul>
-          <div class="cl-notice cl-notice--info fg-context"><span class="cl-notice__glyph" aria-hidden="true">i</span><div><span class="cl-notice__title">면제 적용 전 확인</span>
-            <ul>
-              <li>유료 기준은 방학PG 이용일당 10,000원입니다. 휴원일이나 방학PG를 이용하지 않는 날은 부과 횟수에서 빼 주세요.</li>
-              <li>매일 개별지도가 포함된 1월 방학 패키지처럼 상담에서 면제가 확정된 경우에는 ‘면제 확정’을 선택합니다. 면제 여부와 별도 패키지 금액은 개별 상담에서 확인합니다.</li>
-              <li>일부 날짜만 감액하기로 확정했다면 ‘유료 기준’에서 실제 부과 횟수를 맞춰 주세요.</li>
-            </ul>
-          </div></div>
         </section>
         <div class="cl-notice cl-notice--info fg-context"><span class="cl-notice__glyph" aria-hidden="true">i</span><div><span class="cl-notice__title">회비 안내서의 횟수는 그달의 실제 횟수입니다</span>
           <ul>
@@ -373,12 +388,24 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
       </div>
       <aside class="fg-result">
         <div class="cl-stat cl-stat--hero"><span class="cl-stat__label" id="fg-total-label">한 달 예상 회비</span><span class="cl-stat__value" id="fg-total" aria-live="polite">1,195,500원</span><span class="cl-stat__delta" id="fg-time">개별지도 주 360분</span></div>
-        <figure id="fg-week" class="fg-week" aria-labelledby="fg-week-title" hidden>
-          <figcaption><strong id="fg-week-title" class="cl-title-3"></strong><p>과목별 콤마를 누르면 시간표에서 해당 수업 칸이 강조됩니다.</p></figcaption>
-          <div class="fg-week-viewport" role="region" aria-labelledby="fg-week-title" tabindex="0">
-            <div class="fg-week-board jg-root" id="fg-week-board" data-gireum-theme="clarity" data-cl-content></div>
-          </div>
-        </figure>
+        <div class="fg-benefit" data-benefit role="status" hidden></div>
+        <div class="fg-plan" id="fg-week" hidden>
+          <figure class="fg-week" aria-labelledby="fg-week-title">
+            <figcaption><strong id="fg-week-title" class="cl-title-3"></strong><p>반과 과목별 횟수를 바꾸면 개별지도 블록이 그 반의 체류시간 안에서 함께 바뀝니다.</p></figcaption>
+            <ul class="fg-plan__summary" data-plan-summary aria-live="polite"></ul>
+            <div class="cl-notice cl-notice--warning" data-plan-note hidden><span class="cl-notice__glyph" aria-hidden="true">!</span><div><span class="cl-notice__title">시간표에 넣지 못한 콤마</span> <span data-plan-note-text></span></div></div>
+            <div class="fg-plan__body">
+              <div class="fg-week-viewport" role="region" aria-labelledby="fg-week-title" tabindex="0">
+                <div class="fg-week-board jg-root" data-plan-board data-gireum-theme="clarity" data-cl-content></div>
+              </div>
+              <details class="fg-gauge" data-plan-gauge open aria-label="과목별 주간 학습시간">
+                <summary><span class="fg-gauge__top">과목별 주간 학습시간<span class="fg-gauge__toggle" data-plan-gauge-toggle aria-hidden="true">접기</span></span><strong class="fg-gauge__title" data-plan-gauge-title></strong></summary>
+                <div class="fg-gauge__body" data-plan-gauge-body></div>
+              </details>
+            </div>
+            <p class="cl-footnote"><span data-plan-key hidden>회색 띠는 비어 있는 개별지도 시간대입니다. </span>이해를 돕기 위한 예시입니다. 자기주도 시간의 과목은 고르게 나눈 예시이고, 실제 요일과 시간은 학교 일정, 상담, 매주 수업 시간 신청에 따라 정합니다.</p>
+          </figure>
+        </div>
         <div class="fg-plan" id="fg-plan">
           <button type="button" class="cl-btn cl-btn--gray fg-plan__toggle" id="fg-plan-toggle" aria-expanded="false" aria-controls="fg-plan-figure">주간일정표 샘플 보기</button>
           <figure id="fg-plan-figure" class="fg-week" aria-labelledby="fg-plan-title" hidden>
@@ -418,330 +445,6 @@ main{max-width:1040px;margin:0 auto;padding:var(--space-4) var(--space-4) var(--
 
   <footer class="fg-foot"><a class="cl-btn cl-btn--gray" href="https://eduplexge.sangsangplex.com" target="_blank" rel="noopener"><svg class="cl-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5L12 5l8 6.5"/><path d="M6.5 10v9h11v-9"/></svg>에듀플렉스 길음 홈페이지</a></footer>
 </main>
-<template id="fg-week-mind"><div class="WeekPrintSheet_grid" style="grid-template-columns:7% 0 repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(55, var(--fg-week-row))"><div class="WeekPrintSheet_headCell" style="grid-area:1 / 1">시간</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 3">월</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 4">화</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 5">수</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 6">목</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 7">금</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 8">토</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 9">일</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:2 / 1 / span 3">12:00-12:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:5 / 1 / span 3">12:30-13:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:8 / 1 / span 3">13:00-13:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:11 / 1 / span 3">13:30-14:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:14 / 1 / span 3">14:00-14:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:17 / 1 / span 3">14:30-15:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:20 / 1 / span 3">15:00-15:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:23 / 1 / span 3">15:30-16:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:26 / 1 / span 3">16:00-16:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:29 / 1 / span 3">16:30-17:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:32 / 1 / span 3">17:00-17:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:35 / 1 / span 3">17:30-18:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:38 / 1 / span 3">18:00-18:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:41 / 1 / span 3">18:30-19:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:44 / 1 / span 3">19:00-19:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:47 / 1 / span 3">19:30-20:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:50 / 1 / span 3">20:00-20:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:53 / 1 / span 3">20:30-21:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:56 / 1 / span 1">21:00-21:10</div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:9 / span 2;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:3;grid-row:11 / span 9;background:#ffddbf"><span>공통수학1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:28 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:29 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:33 / span 4;background:#81dcff"><span>영단어
-WM 고등 BASIC</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:37 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:38 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사 / 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:44 / span 12;background:#d9d2ff"><span>통합사회
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:9 / span 2;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:4;grid-row:11 / span 9;background:#81dcff"><span>영어 구문독해
-천일문 핵심 Essential 500 Sentences
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:26 / span 3;background:#81dcff"><span>영단어
-WM 고등 BASIC</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:29 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:30 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:34 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:37 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:38 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사 / 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:44 / span 12;background:#ffb4b7"><span>국어기반
-윤혜정의 나비효과 입문편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:9 / span 2;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:5;grid-row:11 / span 9;background:#ffddbf"><span>공통수학1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:28 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:29 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:33 / span 4;background:#81dcff"><span>영단어
-WM 고등 BASIC</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:37 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:38 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사 / 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:44 / span 5;background:#b1f6b5"><span>통합과학
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:49 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:50 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:51 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:52 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:53 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:54 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:55 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:9 / span 2;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:6;grid-row:11 / span 9;background:#81dcff"><span>영어 구문독해
-천일문 핵심 Essential 500 Sentences
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:26 / span 3;background:#81dcff"><span>영단어
-WM 고등 BASIC</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:29 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:30 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:34 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:37 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:38 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사 / 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:44 / span 12;background:#ffb4b7"><span>국어기반
-윤혜정의 나비효과 입문편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:9 / span 2;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:7;grid-row:11 / span 9;background:#ffddbf"><span>공통수학1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:28 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:29 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:33 / span 4;background:#81dcff"><span>영단어
-WM 고등 BASIC</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:37 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:38 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사 / 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:44 / span 12;background:#d9d2ff"><span>한국사
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:8 / span 6;background:#ffb4b7"><span>국어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:14 / span 6;background:#81dcff"><span>영어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:20 / span 9;background:#d9d2ff"><span>통합사회
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:29 / span 8;background:#b1f6b5"><span>통합과학
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:37 / span 8;background:#d9d2ff"><span>한국사
-개념풀
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:45 / span 12;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>식사 및 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:8 / span 12;background:var(--cl-print-fill)"><span>수학 숙제 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:20 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼
-및 독서</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:32 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:33 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:35 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:36 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:37 / span 8;background:#81dcff"><span>영어 듣기
-LISTENING MASTER
-1회차 및 DICTATION</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:45 / span 12;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div></div></template><template id="fg-week-growth1"><div class="WeekPrintSheet_grid" style="grid-template-columns:7% 0 repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(83, var(--fg-week-row))"><div class="WeekPrintSheet_headCell" style="grid-area:1 / 1">시간</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 3">월</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 4">화</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 5">수</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 6">목</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 7">금</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 8">토</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 9">일</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:2 / 1 / span 3">08:00-08:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:5 / 1 / span 3">08:30-09:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:8 / 1 / span 3">09:00-09:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:11 / 1 / span 3">09:30-10:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:14 / 1 / span 3">10:00-10:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:17 / 1 / span 3">10:30-11:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:20 / 1 / span 3">11:00-11:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:23 / 1 / span 3">11:30-12:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:26 / 1 / span 3">12:00-12:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:29 / 1 / span 3">12:30-13:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:32 / 1 / span 3">13:00-13:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:35 / 1 / span 3">13:30-14:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:38 / 1 / span 3">14:00-14:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:41 / 1 / span 3">14:30-15:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:44 / 1 / span 3">15:00-15:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:47 / 1 / span 3">15:30-16:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:50 / 1 / span 3">16:00-16:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:53 / 1 / span 3">16:30-17:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:56 / 1 / span 3">17:00-17:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:59 / 1 / span 3">17:30-18:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:62 / 1 / span 3">18:00-18:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:65 / 1 / span 3">18:30-19:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:68 / 1 / span 3">19:00-19:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:71 / 1 / span 3">19:30-20:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:74 / 1 / span 3">20:00-20:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:77 / 1 / span 3">20:30-21:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:80 / 1 / span 3">21:00-21:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:83 / 1 / span 2">21:30-21:50</div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:2 / span 3;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:5 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:9 / span 4;background:#81dcff"><span>영단어
-WM COMPLETE</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:13 / span 7;background:#b1f6b5"><span>EBS 개념완성
-지구과학</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:26 / span 5"><span>점심</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:31 / span 1;background:var(--cl-print-fill)"><span>이동 및 일정 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:32 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:34 / span 2;background:#ffb4b7"><span>고등국어어휘력(복)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:3;grid-row:36 / span 9;background:#ffddbf"><span>대수▶미적분1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:45 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:53 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:56 / span 5;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:62 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:68 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:80 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:84 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:2 / span 3;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:5 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:9 / span 4;background:#81dcff"><span>영단어
-WM COMPLETE</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:13 / span 7;background:#b1f6b5"><span>EBS 개념완성
-물리학</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:26 / span 5"><span>점심</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:31 / span 1;background:var(--cl-print-fill)"><span>이동 및 일정 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:32 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:34 / span 2;background:#ffb4b7"><span>고등국어어휘력(복)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:4;grid-row:36 / span 9;background:#ffddbf"><span>대수▶미적분1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:4;grid-row:45 / span 8;background:#81dcff"><span>영어
-해커스어법불패
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:53 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:62 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:68 / span 5;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:73 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:2 / span 3;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:5 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:9 / span 4;background:#81dcff"><span>영단어
-WM COMPLETE</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:13 / span 7;background:#b1f6b5"><span>EBS 개념완성
-지구과학</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:26 / span 5"><span>점심</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:31 / span 1;background:var(--cl-print-fill)"><span>이동 및 일정 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:32 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:34 / span 2;background:#ffb4b7"><span>고등국어어휘력(복)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:5;grid-row:36 / span 9;background:#ffddbf"><span>대수▶미적분1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:45 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:53 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:56 / span 5;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:62 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:68 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:80 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:84 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:2 / span 3;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:5 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:9 / span 4;background:#81dcff"><span>영단어
-WM COMPLETE</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:13 / span 7;background:#b1f6b5"><span>EBS 개념완성
-물리학</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:26 / span 5"><span>점심</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:31 / span 1;background:var(--cl-print-fill)"><span>이동 및 일정 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:32 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:34 / span 2;background:#ffb4b7"><span>고등국어어휘력(복)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:6;grid-row:36 / span 9;background:#ffddbf"><span>대수▶미적분1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:6;grid-row:45 / span 8;background:#81dcff"><span>영어
-해커스어법불패
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:53 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:62 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:68 / span 5;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:73 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:2 / span 3;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:5 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:9 / span 4;background:#81dcff"><span>영단어
-WM COMPLETE</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:13 / span 7;background:#b1f6b5"><span>EBS 개념완성
-지구과학</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:20 / span 6;background:#81dcff"><span>개별지도 영어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:26 / span 5"><span>점심</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:31 / span 1;background:var(--cl-print-fill)"><span>이동 및 일정 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:32 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:34 / span 2;background:#ffb4b7"><span>고등국어어휘력(복)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:7;grid-row:36 / span 9;background:#ffddbf"><span>대수▶미적분1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:45 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:53 / span 8;background:#b1f6b5"><span>EBS 개념완성
-물리학</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:62 / span 6;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:68 / span 5;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:73 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:10 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:11 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:12 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:13 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:14 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:15 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:16 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:17 / span 9;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:26 / span 6;background:var(--cl-print-fill)"><span>식사 및
-학습 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:32 / span 6;background:#ffb4b7"><span>국어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:38 / span 6;background:#81dcff"><span>영어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:44 / span 9;background:#b1f6b5"><span>EBS 개념완성
-지구과학
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:53 / span 8;background:#b1f6b5"><span>EBS 개념완성
-물리학
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:61 / span 8;background:#81dcff"><span>해커스 영어 어법 불패
-복습 (패턴 누적)</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:69 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:70 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:71 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:72 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:73 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:74 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:75 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:76 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:77 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:78 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:79 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:80 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:84 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:10 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:11 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:12 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:13 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:14 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:15 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:16 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:17 / span 9;background:var(--cl-print-fill)"><span>스케줄 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:26 / span 6;background:var(--cl-print-fill)"><span>식사 및
-학습 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:32 / span 12;background:var(--cl-print-fill)"><span>수학 숙제 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:44 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼
-및 독서</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:57 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:58 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:59 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:60 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:61 / span 12;background:#81dcff"><span>영어 듣기
-LISTENING MASTER
-1회차 및 DICTATION</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:73 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:74 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:75 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:76 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:77 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:78 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:79 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:80 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:84 / span 1"></div></div></template><template id="fg-week-growth2"><div class="WeekPrintSheet_grid" style="grid-template-columns:7% 0 repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(72, var(--fg-week-row))"><div class="WeekPrintSheet_headCell" style="grid-area:1 / 1">시간</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 3">월</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 4">화</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 5">수</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 6">목</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 7">금</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 8">토</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 9">일</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:2 / 1 / span 3">12:00-12:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:5 / 1 / span 3">12:30-13:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:8 / 1 / span 3">13:00-13:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:11 / 1 / span 3">13:30-14:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:14 / 1 / span 3">14:00-14:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:17 / 1 / span 3">14:30-15:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:20 / 1 / span 3">15:00-15:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:23 / 1 / span 3">15:30-16:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:26 / 1 / span 3">16:00-16:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:29 / 1 / span 3">16:30-17:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:32 / 1 / span 3">17:00-17:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:35 / 1 / span 3">17:30-18:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:38 / 1 / span 3">18:00-18:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:41 / 1 / span 3">18:30-19:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:44 / 1 / span 3">19:00-19:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:47 / 1 / span 3">19:30-20:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:50 / 1 / span 3">20:00-20:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:53 / 1 / span 3">20:30-21:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:56 / 1 / span 3">21:00-21:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:59 / 1 / span 3">21:30-22:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:62 / 1 / span 3">22:00-22:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:65 / 1 / span 3">22:30-23:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:68 / 1 / span 3">23:00-23:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:71 / 1 / span 3">23:30-00:00</div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>점심 식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:9 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:3;grid-row:11 / span 9;background:#ffddbf"><span>중등수학 3-1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:28 / span 3;background:#81dcff"><span>영단어
-WM 중등실력</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:31 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:35 / span 5;background:var(--cl-print-fill)"><span>저녁 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:40 / span 7;background:#81dcff"><span>강성태 영어독해
-속독편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:47 / span 9;background:#b1f6b5"><span>백신 중등과학3</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:56 / span 5;background:#ffb4b7"><span>우공비 비문학3</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:62 / span 12;background:var(--cl-print-fill)"><span>이동 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>점심 식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:9 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:4;grid-row:11 / span 9;background:#ffb4b7"><span>해법 중학국어
-문학DNA 깨우기
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:20 / span 6;background:#ffb4b7"><span>개별지도
-국어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:26 / span 3;background:#81dcff"><span>영단어
-WM 중등실력</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:29 / span 4;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:35 / span 5;background:var(--cl-print-fill)"><span>저녁 식사</span></div><div class="WeekPrintSheet_cell" data-comma-subject="2" style="grid-column:4;grid-row:40 / span 10;background:#d9d2ff"><span>완자 중등역사2
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:50 / span 6;background:#d9d2ff"><span>개별지도 역사 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:56 / span 5;background:#ffddbf"><span>개별지도 수학
-숙제 및 유형서 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:62 / span 12;background:var(--cl-print-fill)"><span>이동 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>점심 식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:9 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:5;grid-row:11 / span 9;background:#ffddbf"><span>중등수학 3-1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:28 / span 3;background:#81dcff"><span>영단어
-WM 중등실력</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:31 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:35 / span 5;background:var(--cl-print-fill)"><span>저녁 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:40 / span 7;background:#81dcff"><span>강성태 영어독해
-속독편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:47 / span 9;background:#b1f6b5"><span>백신 중등과학3</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:56 / span 5;background:#ffb4b7"><span>우공비 비문학3</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:62 / span 12;background:var(--cl-print-fill)"><span>이동 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>점심 식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:9 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:6;grid-row:11 / span 9;background:#ffb4b7"><span>해법 중학국어
-문학DNA 깨우기
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:20 / span 6;background:#ffb4b7"><span>개별지도
-국어 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:26 / span 3;background:#81dcff"><span>영단어
-WM 중등실력</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:29 / span 4;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:35 / span 5;background:var(--cl-print-fill)"><span>저녁 식사</span></div><div class="WeekPrintSheet_cell" data-comma-subject="2" style="grid-column:6;grid-row:40 / span 10;background:#d9d2ff"><span>완자 중등역사2
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:50 / span 6;background:#d9d2ff"><span>개별지도 역사 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:56 / span 5;background:#ffddbf"><span>개별지도 수학
-숙제 및 유형서 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:62 / span 12;background:var(--cl-print-fill)"><span>이동 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:2 / span 6;background:var(--cl-print-fill)"><span>점심 식사 및 이동</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:8 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:9 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:7;grid-row:11 / span 9;background:#ffddbf"><span>중등수학 3-1
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:20 / span 8;background:#ffddbf"><span>개별지도
-수학 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:28 / span 3;background:#81dcff"><span>영단어
-WM 중등실력</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:31 / span 2;background:#ffb4b7"><span>숨마중학국어어휘3</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:33 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:34 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:35 / span 5;background:var(--cl-print-fill)"><span>저녁 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:40 / span 7;background:#81dcff"><span>강성태 영어독해
-속독편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:47 / span 9;background:#b1f6b5"><span>백신 중등과학3</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:56 / span 5;background:#ffb4b7"><span>우공비 비문학3</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:61 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:62 / span 12;background:var(--cl-print-fill)"><span>이동 및 휴식</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:10 / span 4;background:var(--cl-print-fill)"><span>식사 및
-학습 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:14 / span 6;background:#ffb4b7"><span>국어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:20 / span 6;background:#81dcff"><span>영어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:26 / span 9;background:#b1f6b5"><span>백신 중등과학3
-1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:35 / span 8;background:#d9d2ff"><span>완자 중등역사2
-1주일 복습</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:43 / span 8;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:51 / span 8;background:var(--cl-print-fill)"><span>강성태 영어독해
-속독편 누적 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:59 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:60 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:61 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:62 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:63 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:64 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:65 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:66 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:67 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:68 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:69 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:70 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:71 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:72 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:73 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:10 / span 4;background:var(--cl-print-fill)"><span>식사 및
-학습 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:14 / span 12;background:var(--cl-print-fill)"><span>수학 숙제 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:26 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼
-및 독서</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:38 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:39 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:40 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:41 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:42 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:43 / span 8;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:51 / span 12;background:#81dcff"><span>영어 듣기
-LISTENING MASTER
-1회차 및 DICTATION</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:63 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:64 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:65 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:66 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:67 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:68 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:69 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:70 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:71 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:72 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:73 / span 1"></div></div></template><template id="fg-week-challenge"><div class="WeekPrintSheet_grid" style="grid-template-columns:7% 0 repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(84, var(--fg-week-row))"><div class="WeekPrintSheet_headCell" style="grid-area:1 / 1">시간</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 3">월</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 4">화</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 5">수</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 6">목</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 7">금</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 8">토</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 9">일</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:2 / 1 / span 3">08:00-08:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:5 / 1 / span 3">08:30-09:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:8 / 1 / span 3">09:00-09:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:11 / 1 / span 3">09:30-10:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:14 / 1 / span 3">10:00-10:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:17 / 1 / span 3">10:30-11:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:20 / 1 / span 3">11:00-11:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:23 / 1 / span 3">11:30-12:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:26 / 1 / span 3">12:00-12:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:29 / 1 / span 3">12:30-13:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:32 / 1 / span 3">13:00-13:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:35 / 1 / span 3">13:30-14:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:38 / 1 / span 3">14:00-14:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:41 / 1 / span 3">14:30-15:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:44 / 1 / span 3">15:00-15:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:47 / 1 / span 3">15:30-16:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:50 / 1 / span 3">16:00-16:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:53 / 1 / span 3">16:30-17:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:56 / 1 / span 3">17:00-17:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:59 / 1 / span 3">17:30-18:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:62 / 1 / span 3">18:00-18:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:65 / 1 / span 3">18:30-19:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:68 / 1 / span 3">19:00-19:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:71 / 1 / span 3">19:30-20:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:74 / 1 / span 3">20:00-20:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:77 / 1 / span 3">20:30-21:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:80 / 1 / span 3">21:00-21:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:83 / 1 / span 3">21:30-22:00</div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:8 / span 3;background:#81dcff"><span>영단어
-EBS VOCA1800</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:11 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:15 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:19 / span 6;background:#ffb4b7"><span>밥 먹듯이 매일매일 언어와 매체</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:25 / span 4;background:#81dcff"><span>해커스 수능 영어 독해 불변의 패턴 유형편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:29 / span 5;background:var(--cl-print-fill)"><span>점심 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:35 / span 1;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:3;grid-row:36 / span 9;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:3;grid-row:45 / span 8;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 대수 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:59 / span 5;background:#81dcff"><span>해커스 수능 영어 어법 불변의 패턴</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:64 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:65 / span 2;background:#ffddbf"><span>개별지도 대수 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:67 / span 6;background:#d9d2ff"><span>EBS 개념완성
-사회문화</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:73 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:74 / span 12;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:8 / span 3;background:#81dcff"><span>영단어
-EBS VOCA1800</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:11 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:15 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:19 / span 6;background:#ffb4b7"><span>밥 먹듯이 매일매일 언어와 매체</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:25 / span 4;background:#81dcff"><span>해커스 수능 영어 독해 불변의 패턴 유형편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:29 / span 5;background:var(--cl-print-fill)"><span>점심 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:35 / span 1;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:4;grid-row:36 / span 9;background:#ffddbf"><span>확률과통계
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:4;grid-row:45 / span 8;background:#ffddbf"><span>확률과통계
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:53 / span 5;background:#ffddbf"><span>개별지도 확률과통계
-숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:58 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:59 / span 5;background:#81dcff"><span>해커스 수능 영어 어법 불변의 패턴</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:64 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:67 / span 6;background:#d9d2ff"><span>EBS 개념완성
-생활과윤리</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:73 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:74 / span 12;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:8 / span 3;background:#81dcff"><span>영단어
-EBS VOCA1800</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:11 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:15 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:19 / span 6;background:#ffb4b7"><span>밥 먹듯이 매일매일 언어와 매체</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:25 / span 4;background:#81dcff"><span>해커스 수능 영어 독해 불변의 패턴 유형편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:29 / span 5;background:var(--cl-print-fill)"><span>점심 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:35 / span 1;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:5;grid-row:36 / span 9;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:5;grid-row:45 / span 8;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 대수 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:59 / span 5;background:#81dcff"><span>해커스 수능 영어 어법 불변의 패턴</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:64 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:65 / span 4;background:#ffddbf"><span>대수 오답 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:69 / span 4;background:#ffddbf"><span>확통 오답 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:73 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:74 / span 12;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:8 / span 3;background:#81dcff"><span>영단어
-EBS VOCA1800</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:11 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:15 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:19 / span 6;background:#ffb4b7"><span>밥 먹듯이 매일매일 언어와 매체</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:25 / span 4;background:#81dcff"><span>해커스 수능 영어 독해 불변의 패턴 유형편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:29 / span 5;background:var(--cl-print-fill)"><span>점심 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:35 / span 1;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:6;grid-row:36 / span 9;background:#ffddbf"><span>확률과통계
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" style="grid-column:6;grid-row:45 / span 8;background:#ffddbf"><span>확률과통계
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:53 / span 5;background:#ffddbf"><span>개별지도 확률과통계
-숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:58 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:59 / span 5;background:#81dcff"><span>해커스 수능 영어 어법 불변의 패턴</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:64 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:67 / span 6;background:#d9d2ff"><span>EBS 개념완성
-생활과윤리</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:73 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:74 / span 12;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:8 / span 3;background:#81dcff"><span>영단어
-EBS VOCA1800</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:11 / span 4;background:#81dcff"><span>영어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:15 / span 4;background:#ffb4b7"><span>국어모고
-마더텅 20분 미니모의고사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:19 / span 6;background:#ffb4b7"><span>밥 먹듯이 매일매일 언어와 매체</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:25 / span 4;background:#81dcff"><span>해커스 수능 영어 독해 불변의 패턴 유형편</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:29 / span 5;background:var(--cl-print-fill)"><span>점심 식사</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:35 / span 1;background:#ffb4b7"><span>고등국어어휘력(5P)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:7;grid-row:36 / span 9;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" style="grid-column:7;grid-row:45 / span 8;background:#ffddbf"><span>대수
-개념+유형
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 대수 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:59 / span 5;background:#81dcff"><span>해커스 수능 영어 어법 불변의 패턴</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:64 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:65 / span 2;background:#ffddbf"><span>개별지도 대수 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:67 / span 6;background:#d9d2ff"><span>EBS 개념완성
-사회문화</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:73 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:74 / span 12;background:var(--cl-print-fill)"><span>이동 및 식사</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:10 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:11 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:12 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:13 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:14 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:15 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:16 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:17 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:18 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:19 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:20 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:21 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:22 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:23 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:24 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:25 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:26 / span 6;background:var(--cl-print-fill)"><span>식사 및 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:32 / span 6;background:#ffb4b7"><span>국어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:38 / span 6;background:#81dcff"><span>영어 어휘 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:44 / span 9;background:#d9d2ff"><span>EBS 개념완성
-사회문화
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:53 / span 8;background:#d9d2ff"><span>EBS 개념완성
-생활과윤리
-개념+노트정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:61 / span 8;background:var(--cl-print-fill)"><span>수학 숙제 버퍼</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:69 / span 12;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:84 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:85 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:2 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:3 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:4 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:5 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:6 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:7 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:8 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:9 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:10 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:11 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:12 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:13 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:14 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:15 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:16 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:17 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:18 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:19 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:20 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:21 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:22 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:23 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:24 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:25 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:26 / span 6;background:var(--cl-print-fill)"><span>식사 및 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:32 / span 12;background:var(--cl-print-fill)"><span>수학 숙제 버퍼</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:44 / span 12;background:var(--cl-print-fill)"><span>스케줄 버퍼
-및 독서</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:56 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:57 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:58 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:59 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:60 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:61 / span 8;background:#81dcff"><span>마더텅 영어 듣기
-1회차 및 DICTATION</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:69 / span 12;background:var(--cl-print-fill)"><span>식사 및 휴식</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:81 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:82 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:83 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:84 / span 1"></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:85 / span 1"></div></div></template><template id="fg-week-cham"><div class="WeekPrintSheet_grid" style="grid-template-columns:7% 0 repeat(7,minmax(0,1fr));grid-template-rows:auto repeat(96, var(--fg-week-row))"><div class="WeekPrintSheet_headCell" style="grid-area:1 / 1">시간</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 3">월</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 4">화</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 5">수</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 6">목</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 7">금</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 8">토</div><div class="WeekPrintSheet_headCell" style="grid-area:1 / 9">일</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:2 / 1 / span 3">08:00-08:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:5 / 1 / span 3">08:30-09:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:8 / 1 / span 3">09:00-09:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:11 / 1 / span 3">09:30-10:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:14 / 1 / span 3">10:00-10:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:17 / 1 / span 3">10:30-11:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:20 / 1 / span 3">11:00-11:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:23 / 1 / span 3">11:30-12:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:26 / 1 / span 3">12:00-12:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:29 / 1 / span 3">12:30-13:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:32 / 1 / span 3">13:00-13:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:35 / 1 / span 3">13:30-14:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:38 / 1 / span 3">14:00-14:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:41 / 1 / span 3">14:30-15:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:44 / 1 / span 3">15:00-15:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:47 / 1 / span 3">15:30-16:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:50 / 1 / span 3">16:00-16:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:53 / 1 / span 3">16:30-17:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:56 / 1 / span 3">17:00-17:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:59 / 1 / span 3">17:30-18:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:62 / 1 / span 3">18:00-18:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:65 / 1 / span 3">18:30-19:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:68 / 1 / span 3">19:00-19:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:71 / 1 / span 3">19:30-20:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:74 / 1 / span 3">20:00-20:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:77 / 1 / span 3">20:30-21:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:80 / 1 / span 3">21:00-21:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:83 / 1 / span 3">21:30-22:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:86 / 1 / span 3">22:00-22:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:89 / 1 / span 3">22:30-23:00</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:92 / 1 / span 3">23:00-23:30</div><div class="WeekPrintSheet_label" data-kind="time" style="grid-area:95 / 1 / span 3">23:30-00:00</div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:3 / span 4;background:#ffb4b7"><span>20분 미니 모의고사
-고2▶고3 국어</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:7 / span 2;background:#ffb4b7"><span>국어 구조도 백지테스트</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:9 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:13 / span 3;background:#81dcff"><span>영단어 VOCA1800</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:16 / span 4;background:#81dcff"><span>20분 미니모의고사
-고2▶고3 영어</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:20 / span 2;background:#81dcff"><span>영어 어휘 암기 / 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:22 / span 7;background:#d9d2ff"><span>개념풀 생활과윤리
-개념 - 문제풀이 - 정리노트
-▶ 수능특강</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:29 / span 5"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:3;grid-row:35 / span 9;background:#ffddbf"><span>대수 ▶미적분1
-짱중요한 유형 수학
--
-[개별지도]
-(1월 수학1)
-(2월 수학2)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:3;grid-row:44 / span 9;background:#ffddbf"><span>확률과 통계
-개념+유형 확통
--
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:59 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:60 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-comma-subject="3" style="grid-column:3;grid-row:64 / span 9;background:#ffb4b7"><span>국어
-개념어 몽땅 (문학)
-▶ 수능특강 문학/독서
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:73 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:77 / span 8;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:85 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:3;grid-row:86 / span 2;background:var(--cl-print-fill)"><span>이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:88 / span 5;background:#81dcff"><span>EBS VOCA 1800
-영단어</span></div><div class="WeekPrintSheet_cell" style="grid-column:3;grid-row:93 / span 5;background:#ffddbf"><span>대수~미적분1
-5+5 문항
-매쓰플랫</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:3 / span 4;background:#ffb4b7"><span>20분 미니 모의고사
-고2▶고3 국어</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:7 / span 2;background:#ffb4b7"><span>국어 구조도 백지테스트</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:9 / span 4;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:13 / span 3;background:#81dcff"><span>영단어 VOCA1800</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:16 / span 4;background:#81dcff"><span>20분 미니모의고사
-고2▶고3 영어</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:20 / span 2;background:#81dcff"><span>영어 어휘 암기 / 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:22 / span 7;background:#d9d2ff"><span>개념풀 세계지리
-개념 - 문제풀이 - 정리노트
-▶ 수능특강</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:29 / span 5"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:4;grid-row:35 / span 9;background:#ffddbf"><span>대수 ▶미적분1
-짱중요한 유형 수학
--
-[개별지도]
-(1월 수학1)
-(2월 수학2)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:44 / span 9;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:53 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:56 / span 3;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:59 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:60 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-comma-subject="2" style="grid-column:4;grid-row:64 / span 9;background:#81dcff"><span>영어
-해커스 어법 불패
-해커스 독해 불패
--
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:73 / span 4;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:77 / span 8;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:85 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:4;grid-row:86 / span 2;background:var(--cl-print-fill)"><span>이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:88 / span 5;background:#81dcff"><span>EBS VOCA 1800
-영단어</span></div><div class="WeekPrintSheet_cell" style="grid-column:4;grid-row:93 / span 5;background:#ffddbf"><span>대수~미적분1
-5+5 문항
-매쓰플랫</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:3 / span 4;background:#ffb4b7"><span>20분 미니 모의고사
-고2▶고3 국어</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:7 / span 2;background:#ffb4b7"><span>국어 구조도 백지테스트</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:9 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:13 / span 3;background:#81dcff"><span>영단어 VOCA1800</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:16 / span 4;background:#81dcff"><span>20분 미니모의고사
-고2▶고3 영어</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:20 / span 2;background:#81dcff"><span>영어 어휘 암기 / 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:22 / span 7;background:#d9d2ff"><span>개념풀 생활과윤리
-개념 - 문제풀이 - 정리노트
-▶ 수능특강</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:29 / span 5"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:5;grid-row:35 / span 9;background:#ffddbf"><span>대수 ▶미적분1
-짱중요한 유형 수학
--
-[개별지도]
-(1월 수학1)
-(2월 수학2)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:5;grid-row:44 / span 9;background:#ffddbf"><span>확률과 통계
-개념+유형 확통
--
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:59 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:60 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-comma-subject="3" style="grid-column:5;grid-row:64 / span 9;background:#ffb4b7"><span>국어
-개념어 몽땅 (문학)
-▶ 수능특강 문학/독서
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:73 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:77 / span 8;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:85 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:5;grid-row:86 / span 2;background:var(--cl-print-fill)"><span>이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:88 / span 5;background:#81dcff"><span>EBS VOCA 1800
-영단어</span></div><div class="WeekPrintSheet_cell" style="grid-column:5;grid-row:93 / span 5;background:#ffddbf"><span>대수~미적분1
-5+5 문항
-매쓰플랫</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:3 / span 4;background:#ffb4b7"><span>20분 미니 모의고사
-고2▶고3 국어</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:7 / span 2;background:#ffb4b7"><span>국어 구조도 백지테스트</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:9 / span 4;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:13 / span 3;background:#81dcff"><span>영단어 VOCA1800</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:16 / span 4;background:#81dcff"><span>20분 미니모의고사
-고2▶고3 영어</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:20 / span 2;background:#81dcff"><span>영어 어휘 암기 / 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:22 / span 7;background:#d9d2ff"><span>개념풀 세계지리
-개념 - 문제풀이 - 정리노트
-▶ 수능특강</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:29 / span 5"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:6;grid-row:35 / span 9;background:#ffddbf"><span>대수 ▶미적분1
-짱중요한 유형 수학
--
-[개별지도]
-(1월 수학1)
-(2월 수학2)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:44 / span 9;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:53 / span 3;background:var(--cl-info-bg)"><span>정기상담</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:56 / span 3;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:59 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:60 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-comma-subject="2" style="grid-column:6;grid-row:64 / span 9;background:#81dcff"><span>영어
-해커스 어법 불패
-해커스 독해 불패
--
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:73 / span 4;background:#81dcff"><span>영어 숙제 및 어휘 암기
-문법 정리</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:77 / span 8;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:85 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:6;grid-row:86 / span 2;background:var(--cl-print-fill)"><span>이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:88 / span 5;background:#81dcff"><span>EBS VOCA 1800
-영단어</span></div><div class="WeekPrintSheet_cell" style="grid-column:6;grid-row:93 / span 5;background:#ffddbf"><span>대수~미적분1
-5+5 문항
-매쓰플랫</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:3 / span 4;background:#ffb4b7"><span>20분 미니 모의고사
-고2▶고3 국어</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:7 / span 2;background:#ffb4b7"><span>국어 구조도 백지테스트</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:9 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:13 / span 3;background:#81dcff"><span>영단어 VOCA1800</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:16 / span 4;background:#81dcff"><span>20분 미니모의고사
-고2▶고3 영어</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:20 / span 2;background:#81dcff"><span>영어 어휘 암기 / 정리</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:22 / span 7;background:#d9d2ff"><span>개념풀 생활과윤리
-개념 - 문제풀이 - 정리노트
-▶ 수능특강</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:29 / span 5"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:34 / span 1;background:var(--cl-info-bg)"><span>SC(문진상담)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="0" data-hour="true" style="grid-column:7;grid-row:35 / span 9;background:#ffddbf"><span>대수 ▶미적분1
-짱중요한 유형 수학
--
-[개별지도]
-(1월 수학1)
-(2월 수학2)</span></div><div class="WeekPrintSheet_cell" data-comma-subject="1" data-hour="true" style="grid-column:7;grid-row:44 / span 9;background:#ffddbf"><span>확률과 통계
-개념+유형 확통
--
-[개별지도]</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:53 / span 6;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:59 / span 1;background:var(--cl-info-bg)"><span>DC(중간점검)</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:60 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-comma-subject="3" style="grid-column:7;grid-row:64 / span 9;background:#ffb4b7"><span>국어
-개념어 몽땅 (문학)
-▶ 수능특강 문학/독서
-[개별지도]</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:73 / span 4;background:#ffb4b7"><span>국어 개념어/개별 숙제</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:77 / span 8;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:85 / span 1;background:var(--cl-info-bg)"><span>EC(마무리문진)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:7;grid-row:86 / span 2;background:var(--cl-print-fill)"><span>이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:88 / span 5;background:#81dcff"><span>EBS VOCA 1800
-영단어</span></div><div class="WeekPrintSheet_cell" style="grid-column:7;grid-row:93 / span 5;background:#ffddbf"><span>대수~미적분1
-5+5 문항
-매쓰플랫</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>기상 및 이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:3 / span 3;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:6 / span 8;background:#ffb4b7"><span>20분 미니모고 국어
-1주일치 오답 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:14 / span 1;background:var(--cl-print-fill)"><span>버퍼</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:15 / span 11;background:#ffddbf"><span>수학 1주일치 오답 풀이
-(1)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:26 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:30 / span 6;background:#81dcff"><span>영어 듣기
-검은색 마더텅
-1회 진행 - DICTATION</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:36 / span 5;background:#d9d2ff"><span>생활과 윤리 정리노트 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:41 / span 9;background:#d9d2ff"><span>개념풀 생활과윤리
-개념 단권화</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:50 / span 12;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:62 / span 6"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:68 / span 5;background:#81dcff"><span>영단어 VOCA1800
-1주일 복습</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:73 / span 12;background:#ffddbf"><span>매쓰플랫 수학
-+ 수학 오답
-
-누적 스크랩 정리
-
-오답노트+PDF작성
-후 매니저 카톡 제출
--
-+ 수학 인강 보충</span></div><div class="WeekPrintSheet_cell" style="grid-column:8;grid-row:85 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:86 / span 6;background:var(--cl-print-fill)"><span>스케줄 버퍼
-(국어영어)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:8;grid-row:92 / span 6;background:var(--cl-print-fill)"><span>스케줄 버퍼
-(사회탐구)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:2 / span 1;background:var(--cl-print-fill)"><span>기상 및 이동</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:3 / span 3;background:var(--cl-print-fill)"><span>SL + 학습 준비</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:6 / span 8;background:var(--cl-print-fill)"><span>국어 모의고사
-오답버퍼
--
-국어 개념어 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:14 / span 1;background:var(--cl-print-fill)"><span>버퍼</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:15 / span 11;background:var(--cl-print-fill)"><span>수학 모의고사
-오답 및 버퍼
--
-다음 주 질문할것 표시 및 준비</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:26 / span 4"><span>🍽️</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:30 / span 6;background:#81dcff"><span>영어 듣기
-DICTATION 복습</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:36 / span 5;background:#d9d2ff"><span>세계지리 정리노트 1주일 복습</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:41 / span 9;background:#d9d2ff"><span>개념풀 세계지리
-개념 단권화</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:50 / span 12;background:#ffddbf"><span>개별지도 수학 숙제
-+ 개념 인강
-+ 오답</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:62 / span 6"><span>🍽️</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:68 / span 5;background:#81dcff"><span>영단어 VOCA1800
-1주일 복습</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:73 / span 12;background:#ffddbf"><span>매쓰플랫 수학
-+ 수학 오답
-
-누적 스크랩 정리
-
-오답노트+PDF작성
-후 매니저 카톡 제출
--
-+ 수학 인강 보충</span></div><div class="WeekPrintSheet_cell" style="grid-column:9;grid-row:85 / span 1"></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:86 / span 6;background:var(--cl-print-fill)"><span>스케줄 버퍼
-(국어영어)</span></div><div class="WeekPrintSheet_cell" data-hour="true" style="grid-column:9;grid-row:92 / span 6;background:var(--cl-print-fill)"><span>스케줄 버퍼
-(사회탐구)</span></div></div></template>
 <script>
 /* 자동 생성 — 직접 고치지 않는다(sync_aio_week.cjs). AIO 2.0 3219f051 · lib/portfolio-presentation.ts sha256 a6f1c69ba35d0d9e · lib/junggye-dates.ts sha256 abd3136da98023ed · lib/junggye-week.ts sha256 b85e0516d12712eb · lib/week-tutor-windows.ts sha256 d3f5b69c6a025830 · lib/week-cell-template.ts sha256 4d85461733ebc2b4 · lib/week-cell-kind.ts sha256 18a1f33d7cfe6e83 · lib/week-study-time.ts sha256 16bbb0fe10a2fe68 */
 var AioWeek = (() => {
@@ -1202,6 +905,32 @@ var FeeWeekPlanner = (function () {
   var ATTEND = { 0: [], 2: [1, 3], 3: [0, 2, 4], 4: [0, 3, 1, 4], 5: [0, 2, 4, 1, 3] };
   var ALL = ATTEND[5];
 
+  /* 방학 패키지(반): input.stay = { key, from, to, seed }. 홈페이지 윈터스쿨 A~D콤마 가운데 그 반의 체류시간 안에 드는 것만 평일에 쓴다. 주말은 휴원이다.
+     seed는 홈페이지 반별 시간표의 자리(예: { m: '0A 2A 4A' }, 0=월)이고 주 5회일 때 처음 배치로 쓴다. stay가 없으면 아래 규칙은 적용하지 않는다. */
+  var STAY_SLOTS = slots([['13:30', '15:00'], ['15:05', '16:35'], ['18:25', '19:55'], ['20:00', '21:30']]);
+  var staySlots = function (stay) { return STAY_SLOTS.filter(function (s) { return s.from >= hm(stay.from) && s.to <= hm(stay.to); }); };
+  var hoursOf = function (input) { return input.stay ? { weekday: staySlots(input.stay), weekend: [] } : HOURS[input.mode]; };
+  var stayCapacity = function (stay) { return staySlots(stay).length * 5; };
+  function stayGroups(input) {
+    var main = input.mgmt ? ATTEND[input.mgmt] : ALL, rest = ALL.filter(function (d) { return main.indexOf(d) < 0; });
+    return [main, rest].map(function (days) {
+      return Array.prototype.concat.apply([], staySlots(input.stay).map(function (s) {
+        return days.map(function (d) { return { key: d + '.' + s.name, day: d, name: s.name, from: s.from, to: s.to, fromText: s.fromText, toText: s.toText, weekend: false }; });
+      }));
+    });
+  }
+  function seedBlocks(input, groups) {
+    if (!input.stay || !input.stay.seed || input.mgmt !== 5) return [];
+    var all = groups[0], out = [];
+    Object.keys(input.stay.seed).forEach(function (k) {
+      input.stay.seed[k].split(' ').forEach(function (id) {
+        var at = all.filter(function (s) { return s.key === id[0] + '.' + id[1]; })[0];
+        if (at) out.push(Object.assign({}, at, { subject: k }));
+      });
+    });
+    return out;
+  }
+
   /* 하루 안에서 차는 순서. 저녁 식사 시간을 남기려고 방학은 C콤마, 고등 학기는 A콤마, 초·중등 학기는 B콤마를 쓰지 않는다. */
   function slotOrder(mode, course) {
     if (mode === 'vac') return [0, 3, 1, 4];
@@ -1229,14 +958,14 @@ var FeeWeekPlanner = (function () {
     ];
   }
 
-  var frameOf = function (input) { return [input.mode, input.course, input.mgmt].join(); };
+  var frameOf = function (input) { return [input.mode, input.course, input.mgmt].concat(input.stay ? [input.stay.key] : []).join(); };
 
   /* 과목별 콤마를 자리에 넣는다. 같은 과목은 되도록 다른 날로 나눈다.
      previous(바로 앞 배치)와 시기·과정·등원이 같으면 이미 놓인 블록은 그대로 두고 늘거나 줄어든 과목만 고친다. */
   function place(input, previous) {
-    var groups = slotGroups(input.mode, input.course, input.mgmt);
+    var groups = input.stay ? stayGroups(input) : slotGroups(input.mode, input.course, input.mgmt);
     var capacity = groups.reduce(function (n, g) { return n + g.length; }, 0);
-    var kept = previous && previous.frame === frameOf(input) ? previous.blocks.slice() : [];
+    var kept = previous && previous.frame === frameOf(input) ? previous.blocks.slice() : seedBlocks(input, groups);
     var over = {}, overflow = 0;
     SUBJECTS.forEach(function (s) {
       var extra = kept.filter(function (b) { return b.subject === s.key; }).slice(input.subjects[s.key] || 0);
@@ -1307,6 +1036,26 @@ var FeeWeekPlanner = (function () {
     return fillStudy(fixed, input.mode, day);
   }
 
+  /* 패키지(반)의 하루: 등원 시각에 SC, 하원 직전에 EC. 18시 뒤까지 있는 반은 저녁 식사를 넣는다. 오전 등원 반은 점심 전까지 자기주도로 시작한다. */
+  function stayDay(input, day, blocks, counsel) {
+    var start = hm(input.stay.from), end = hm(input.stay.to), late = end > hm('18:20');
+    var last = blocks.reduce(function (m, b) { return Math.max(m, b.to); }, 0), fixed = blocks.map(tutorItem);
+    var lunch = start < hm('12:00');
+    fixed.push(item(hm('12:00'), hm('13:00'), 'life', lunch ? '점심 식사' : '점심 식사 및 이동'), item(start, start + 10, 'care', 'SC(문진상담)'), item(start + 10, start + 30, 'self', '영어 단어', 'e'));
+    if (lunch) fixed.push(item(hm('13:00'), hm('13:30'), 'self', '국어 어휘', 'k'));
+    if (late) {
+      fixed.push(item(hm('17:20'), hm('17:30'), 'care', 'DC(데일리 체크)'), item(hm('17:30'), hm('18:20'), 'life', '저녁 식사'));
+      if (counsel) fixed.push(item(hm('16:55'), hm('17:20'), 'care', '정기상담'));
+    } else {
+      var check = Math.max(last, hm('16:20'));
+      fixed.push(item(check, check + 10, 'care', 'DC(데일리 체크)'));
+      if (counsel) fixed.push(item(hm('17:25'), hm('17:50'), 'care', '정기상담'));
+    }
+    fixed.push(item(Math.max(end - 10, last), end, 'care', 'EC(마무리문진)'));
+    if (end < hm('22:00')) fixed.push(item(end, hm('22:00'), 'rest', '귀가 후 저녁 시간'));
+    return fillStudy(fixed, 'vac', day);
+  }
+
   /* 남는 시간: 개별지도 한 콤마마다 그 과목 숙제 80분을 바로 뒤에 두고, 나머지는 과목별 자기주도 학습으로 채운다. */
   function fillStudy(fixed, mode, day) {
     fixed.sort(function (a, b) { return a.from - b.from; });
@@ -1362,7 +1111,7 @@ var FeeWeekPlanner = (function () {
     var days = DAYS.map(function (label, d) {
       var blocks = placed.blocks.filter(function (b) { return b.day === d; });
       if (d >= 5) return weekendDay(d, blocks, input.subjects);
-      if (attend.indexOf(d) >= 0) return attendDay(input, d, blocks, counsel.indexOf(d) >= 0);
+      if (attend.indexOf(d) >= 0) return (input.stay ? stayDay : attendDay)(input, d, blocks, counsel.indexOf(d) >= 0);
       return blocks.map(tutorItem).sort(function (a, b) { return a.from - b.from; });
     });
     return { input: input, days: days, blocks: placed.blocks, overflow: placed.overflow, overflowBy: placed.overflowBy, placed: placed, capacity: placed.capacity, attend: attend.slice().sort(), counsel: counsel };
@@ -1370,6 +1119,10 @@ var FeeWeekPlanner = (function () {
 
   /* AIO 주간시간표 설정(WeekSettings). 개별지도 시각이 5분 단위라 5분 칸을 쓴다. */
   function settings(input) {
+    if (input.stay) {
+      var open = hm(input.stay.from) < hm('11:30') ? input.stay.from : '11:30';
+      return { mode: 'vac', periods: 0, step: STEP, wdFrom: open, wdTo: '22:00', weFrom: open, weTo: '22:00' };
+    }
     return input.mode === 'vac'
       ? { mode: 'vac', periods: 0, step: STEP, wdFrom: '11:30', wdTo: '22:00', weFrom: '11:30', weTo: '22:00' }
       : { mode: 'term', periods: input.course === '초등' ? 6 : 7, step: STEP, wdFrom: '16:30', wdTo: '22:00', weFrom: '11:30', weTo: '18:30' };
@@ -1421,7 +1174,7 @@ var FeeWeekPlanner = (function () {
     }).filter(function (r) { return r.count; });
   }
 
-  return { SUBJECTS: SUBJECTS, NAME: NAME, parseSubjects: parseSubjects, formatSubjects: formatSubjects, countOf: countOf, toWeekVersion: toWeekVersion, DAYS: DAYS, HOURS: HOURS, ATTEND: ATTEND, place: place, plan: plan, settings: settings, toCells: toCells, summary: summary };
+  return { SUBJECTS: SUBJECTS, NAME: NAME, parseSubjects: parseSubjects, formatSubjects: formatSubjects, countOf: countOf, toWeekVersion: toWeekVersion, DAYS: DAYS, HOURS: HOURS, hoursOf: hoursOf, stayCapacity: stayCapacity, ATTEND: ATTEND, place: place, plan: plan, settings: settings, toCells: toCells, summary: summary };
 })();
 if (typeof module !== 'undefined') module.exports = FeeWeekPlanner;
 
@@ -1437,7 +1190,7 @@ var FeeWeekView = (function () {
 
   function grid(p) {
     var A = AioWeek, set = FeeWeekPlanner.settings(p.input), geo = A.weekGeometry(set), vac = geo.mode === 'vac';
-    var cells = FeeWeekPlanner.toCells(p, geo), hours = FeeWeekPlanner.HOURS[p.input.mode];
+    var cells = FeeWeekPlanner.toCells(p, geo), hours = FeeWeekPlanner.hoursOf(p.input);
     var pick = function (list) { return list.map(function (s) { return { label: s.name, from: s.fromText, to: s.toText }; }); };
     var windows = A.termTutorWindows(geo, { weekday: pick(hours.weekday), weekend: pick(hours.weekend) }, true);
     var html = [div('headCell', '', 'grid-area:1 / 1', '시간')];
@@ -1572,16 +1325,17 @@ var FeeWeekControls = (function () {
 <script>
 (function(){
   var FEE={"cName":"에듀플렉스 심리 상담소","aName":"에듀코치 학원","counselingPerSession":{"일반":43750,"프라임1":48750,"프라임2":53750,"프라임3":58750},"counselingDefaultSessions":8,"managementPerDay":15000,"managementSplit":{"counseling":7500,"academy":7500},"commaPrice":{"초등":27000,"중등":30000,"고등":33000},"commaMinutes":90,"partnerMonthly":10000,"selfLeaderPerBook":7500,"seasonalPerDay":10000,"example":{"weeks":4,"grade":"일반","sessions":8,"mgmtPerWeek":5,"course":"고등","commaPerWeek":4,"subjects":{"m":4},"partner":true,"selfLeader":1,"seasonalDays":0,"total":1195500}};
-  var WINTER={"mind":{"name":"마음길음반","hours":"13:00~18:00","course":"고등","subjects":[["공통수학1",3],["영어독해",2]]},"growth1":{"name":"성장길음1반","hours":"08:00~18:00","course":"고등","subjects":[["대수",5],["영어문법",2]]},"growth2":{"name":"성장길음2반","hours":"13:00~22:00","course":"중등","subjects":[["중등수학",3],["국어문학",2],["역사",2]]},"challenge":{"name":"도전길음반","hours":"08:00~20:00","course":"고등","subjects":[["대수",6],["확률과통계",4]]},"cham":{"name":"참길음반","hours":"08:00~22:00","course":"고등","subjects":[["대수 → 미적분1",5],["확률과통계",3],["영어",2],["국어",3]]}};
-  var sampleSelect=document.getElementById('fg-winter-class');
+  var WINTER={"mind":{"name":"마음길음반","hours":"13:00~18:00","course":"고등","subjects":[["공통수학1",3],["영어독해",2]],"min":5,"stay":{"key":"mind","from":"13:00","to":"18:00","seed":{"m":"0A 2A 4A","e":"1A 3A"}},"start":{"m":3,"e":2},"cap":10},"growth1":{"name":"성장길음1반","hours":"08:00~18:00","course":"고등","subjects":[["대수",5],["영어문법",2]],"min":7,"stay":{"key":"growth1","from":"08:00","to":"18:00","seed":{"m":"0A 1A 2A 3A 4A","e":"1B 3B"}},"start":{"m":5,"e":2},"cap":10},"growth2":{"name":"성장길음2반","hours":"13:00~22:00","course":"중등","subjects":[["중등수학",3],["국어문학",2],["역사",2]],"min":7,"stay":{"key":"growth2","from":"13:00","to":"22:00","seed":{"m":"0A 2A 4A","k":"1A 3A","h":"1C 3C"}},"start":{"m":3,"k":2,"h":2},"cap":20},"challenge":{"name":"도전길음반","hours":"08:00~20:00","course":"고등","subjects":[["대수",6],["확률과통계",4]],"min":10,"stay":{"key":"challenge","from":"08:00","to":"20:00","seed":{"m":"0A 1A 2A 3A 4A 0B 1B 2B 3B 4B"}},"start":{"m":10},"cap":15},"cham":{"name":"참길음반","hours":"08:00~22:00","course":"고등","subjects":[["대수 → 미적분1",5],["확률과통계",3],["영어",2],["국어",3]],"min":13,"stay":{"key":"cham","from":"08:00","to":"22:00","seed":{"m":"0A 1A 2A 3A 4A 0B 2B 4B","e":"1C 3C","k":"0C 2C 4C"}},"start":{"m":8,"e":2,"k":3},"cap":20}};
+  var packBox=document.getElementById('fg-packs');
+  function packKey(){return packBox.querySelector('input:checked').value;}
   var selectedSample;
-  var subjectList=document.getElementById('fg-winter-subjects');
-  var weekBoard=document.getElementById('fg-week-board');
+  var PACK_SUBJECTS=['m','e','k','s','h'];
   var weekFigure=document.getElementById('fg-week');
   var planBox=document.getElementById('fg-plan');
   var planFigure=document.getElementById('fg-plan-figure');
   var planToggle=document.getElementById('fg-plan-toggle');
   var updatePlan=FeeWeekView.mount(planBox);
+  var updatePack=FeeWeekView.mount(weekFigure);
   function openPlan(open){
     planFigure.hidden=!open;
     planBox.toggleAttribute('data-open',open);
@@ -1592,63 +1346,27 @@ var FeeWeekControls = (function () {
   var compact=window.matchMedia('(max-width: 960px)');
   function positionWeekly(){
     if(compact.matches)document.querySelector('.fg-settings-fields').before(weekFigure);
-    else document.querySelector('.fg-result .cl-stat').after(weekFigure);
+    else document.querySelector('.fg-result > [data-benefit]').after(weekFigure);
     if(compact.matches)document.getElementById('fg-regular-configuration').after(planBox);
     else weekFigure.after(planBox);
   }
   compact.addEventListener('change',positionWeekly);
   positionWeekly();
-  function selectComma(subject, pulse){
-    subjectList.querySelectorAll('button').forEach(function(button){
-      button.setAttribute('aria-pressed',String(button.dataset.commaFilter===subject));
-    });
-    var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var firstMatch;
-    weekBoard.querySelectorAll('[data-comma-subject]').forEach(function(cell){
-      var selected=subject==='all'||cell.dataset.commaSubject===subject;
-      cell.toggleAttribute('data-comma-match',selected);
-      cell.getAnimations().forEach(function(animation){animation.cancel();});
-      if(!selected)return;
-      if(!firstMatch)firstMatch=cell;
-      if(pulse&&!reduced)cell.animate([
-        {outlineWidth:'3px'},
-        {outlineWidth:'7px',offset:.38},
-        {outlineWidth:'3px'}
-      ],{duration:550,iterations:2,easing:'ease-in-out'});
-    });
-    if(pulse&&firstMatch){
-      var viewport=weekBoard.parentElement;
-      var cellRect=firstMatch.getBoundingClientRect();
-      var viewportRect=viewport.getBoundingClientRect();
-      var relativeLeft=cellRect.left-viewportRect.left;
-      var relativeTop=cellRect.top-viewportRect.top;
-      if(relativeLeft<0||relativeLeft+cellRect.width>viewport.clientWidth){
-        viewport.scrollLeft+=relativeLeft;
-      }
-      viewport.scrollTop+=relativeTop-64;
-      var selectedRect=firstMatch.getBoundingClientRect();
-      if(selectedRect.bottom>window.innerHeight){
-        window.scrollBy({top:selectedRect.bottom-window.innerHeight+24,behavior:'instant'});
-      }
-    }
-  }
-  subjectList.addEventListener('click',function(event){
-    var button=event.target.closest('button[data-comma-filter]');
-    if(button)selectComma(button.dataset.commaFilter,true);
-  });
+  /* 공용 묶음(bundle.js)은 고른 값을 안에 기억한다. 속성만 바꾸면 다음 조작이 어긋나므로 단추를 눌러 채운다. */
+  function fillMgmt(){if(segVal('winterMgmt')!=='5')document.querySelector('[data-field="winterMgmt"] [data-value="5"]').click();}
+  function packSubjects(){var out={};PACK_SUBJECTS.forEach(function(k){var n=stepVal('wsub_'+k);if(n)out[k]=n;});return out;}
+  function fillSubjects(start){PACK_SUBJECTS.forEach(function(k){FeeWeekControls.setStep('wsub_'+k,String(start[k]||0));});}
   function renderSample(){
-    if(selectedSample===sampleSelect.value)return;
-    selectedSample=sampleSelect.value;
+    if(selectedSample===packKey())return;
+    selectedSample=packKey();
     var sample=WINTER[selectedSample];
-    document.getElementById('fg-winter-summary').textContent='평일 '+sample.hours+' · '+sample.course+' 과정 · 2027 윈터스쿨 주간 샘플';
-    subjectList.innerHTML='<li><button type="button" data-comma-filter="all" aria-pressed="true">전체 콤마</button></li>'+sample.subjects.map(function(item,index){
-      return '<li><button type="button" data-comma-filter="'+index+'" aria-pressed="false">'+esc(item[0])+' <strong>'+item[1]+'콤마</strong></button></li>';
-    }).join('');
-    document.getElementById('fg-week-title').textContent=sample.name+' 주간일정표';
-    weekBoard.replaceChildren(document.getElementById('fg-week-'+selectedSample).content.cloneNode(true));
-    weekBoard.parentElement.scrollTo(0,0);
-    selectComma('all',false);
+    document.getElementById('fg-winter-summary').textContent='홈페이지 편성: '+sample.subjects.map(function(item){return item[0]+' '+item[1]+'콤마';}).join(' · ')+' ('+sample.course+' 과정)';
+    document.getElementById('fg-week-title').textContent=sample.name+' 주간일정표 · '+sample.hours;
     document.getElementById('fg-winter-link').href="https://eduplexge.sangsangplex.com/samples/counseling/2027-winter-"+selectedSample+'/#h-한-주는-이렇게-연결됩니다';
+    fillMgmt();
+    fillSubjects(sample.start);
+    document.getElementById('fg-pack-hours').textContent=sample.hours;
+    document.getElementById('fg-pack-min').textContent=sample.name+' 최소 주 '+sample.min+'콤마, 과목별로 더 늘릴 수 있습니다. 1콤마 = 90분 수업 1회';
     ['winterMgmtAdj','winterCommaAdj','winterPgAdj'].forEach(function(name){
       document.querySelector('[data-field="'+name+'"]').setAttribute('data-adj',0);
     });
@@ -1677,32 +1395,49 @@ var FeeWeekControls = (function () {
   function render(){
     var weeks=+segVal('weeks'),grade=segVal('grade'),sessions=stepVal('sessions'),mgmt=+segVal('mgmt'),course=segVal('course'),subjects=FeeWeekControls.subjects(),comma=FeeWeekPlanner.countOf(subjects),partner=toggleVal('partner'),self=stepVal('selfLeader'),seasonal=stepVal('seasonal');
     var winter=segVal('mode')==='winter';
-    var waived=winter&&segVal('winterPg')==='waive';
+    var waived=false;
     document.getElementById('fg-estimate-layout').dataset.mode=winter?'winter':'regular';
-    ['fg-week','fg-winter-sample','fg-winter-configuration','fg-winter-pg'].forEach(function(id){document.getElementById(id).hidden=!winter;});
+    ['fg-week','fg-winter-sample','fg-winter-configuration'].forEach(function(id){document.getElementById(id).hidden=!winter;});
     ['fg-regular-configuration','fg-regular-pg'].forEach(function(id){document.getElementById(id).hidden=winter;});
     planBox.hidden=winter;
     document.getElementById('fg-estimate-layout').dataset.plan=!winter&&!planFigure.hidden?'open':'closed';
     if(!winter&&!planFigure.hidden)updatePlan({mode:segVal('planSeason'),course:course,mgmt:mgmt,subjects:subjects,sessions:sessions});
     document.getElementById('fg-comma-total').textContent=comma+'콤마';
     document.getElementById('fg-plan-open').href='../z6khraew/?wk='+segVal('planSeason')+'&sb='+FeeWeekPlanner.formatSubjects(subjects)+'&m='+mgmt+'&c='+encodeURIComponent(course)+'&s='+sessions;
-    document.getElementById('fg-total-label').textContent=winter?'방학 등록 기간 샘플 견적':'한 달 예상 회비';
+    var weeksBody=document.querySelector('[data-field="weeks"]').closest('.cl-row');
+    weeksBody.querySelector('.cl-row__title').textContent=winter?'등록기간':'이번 달 주 수';
+    weeksBody.closest('section').querySelector('.cl-list-header').textContent=winter?'등록기간':'이번 달';
+    document.getElementById('fg-total-label').textContent=winter?'방학 등록 기간 예상 회비':'한 달 예상 회비';
     if(winter){
       renderSample();
       var sample=WINTER[selectedSample];
       course=sample.course;
-      mgmt=5;
-      comma=sample.subjects.reduce(function(total,item){return total+item[1];},0);
+      mgmt=+segVal('winterMgmt');
+      subjects=packSubjects();
+      comma=FeeWeekPlanner.countOf(subjects);
+      var full=comma>=sample.cap;
+      PACK_SUBJECTS.forEach(function(k){var b=document.querySelectorAll('[data-field="wsub_'+k+'"] .cl-stepper__btn');b[0].disabled=!subjects[k];b[1].disabled=full;});
+      document.getElementById('fg-pack-count').textContent=comma+'콤마';
+      document.getElementById('fg-pack-full').hidden=!full;
+      document.getElementById('fg-pack-full-text').textContent=sample.name+' 체류시간('+sample.hours+') 안에는 개별지도가 주 '+sample.cap+'콤마까지 들어갑니다. 더 필요한 구성은 상담에서 함께 정합니다.';
+      updatePack({mode:'vac',course:course,mgmt:mgmt,subjects:subjects,sessions:sessions,stay:sample.stay});
     }
     var cPer=FEE.counselingPerSession[grade],cPrice=FEE.commaPrice[course];
     var mBase=mgmt*weeks,kBase=comma*weeks;
     var mDays=syncAdj(winter?'winterMgmtAdj':'mgmtAdj',mBase,weeks*(winter?5:7),'회',winter?'fg-winter-mgmt-sub':'fg-mgmt-sub','기본 '+mBase+'회(주 '+mgmt+'회 × '+weeks+'주)');
     var commas=syncAdj(winter?'winterCommaAdj':'commaAdj',kBase,null,'콤마',winter?'fg-winter-comma-sub':'fg-comma-sub','기본 '+kBase+'콤마(주 '+comma+'콤마 × '+weeks+'주)');
+    var pg=document.getElementById('fg-winter-pg'),pack=winter?WINTER[selectedSample]:null,miss=[];
     if(winter){
-      var pgSub=document.getElementById('fg-winter-pg-sub');
-      pgSub.closest('li').hidden=waived;
-      seasonal=waived?0:syncAdj('winterPgAdj',mDays,mDays,'회',pgSub.id,'기본 '+mDays+'회(이번 기간 관리 횟수)');
+      /* 휴원·중간 시작으로 등원일이 빠지면 그날의 수업만큼은 줄어도 패키지를 유지한다. 하루 수업은 최소 콤마를 5일에 고르게 나눈 값(올림). */
+      var off=mBase-mDays,need=Math.max(0,pack.min*weeks-Math.floor(off/5)*pack.min-Math.min(pack.min,(off%5)*Math.ceil(pack.min/5)));
+      if(sessions===0)miss.push('상담 0회(패키지는 상담관리 포함)');
+      if(mgmt<5)miss.push('상담관리 주 '+mgmt+'회(패키지는 주 5회)');
+      if(comma<pack.min)miss.push('개별지도 주 '+comma+'콤마('+pack.name+'은 최소 주 '+pack.min+'콤마)');
+      else if(commas<need)miss.push('등록 기간 개별지도 '+commas+'콤마(최소 '+need+'콤마)');
+      waived=!miss.length;
+      seasonal=waived?0:syncAdj('winterPgAdj',mDays,mDays,'회','fg-winter-pg-sub','기본 '+mDays+'회(이번 기간 관리 횟수)');
     }
+    pg.hidden=!winter||waived;
     var mAdj=mDays-mBase,kAdj=commas-kBase;
     var rows=[],total=0;
     function add(label,calc,amt,cls){rows.push('<tr'+(cls?' class="'+cls+'"':'')+'><td>'+esc(label)+(calc?'<br><span style="color:var(--cl-label-3);font-size:12px">'+esc(calc)+'</span>':'')+'</td><td class="num">'+won(amt)+'</td></tr>');}
@@ -1719,11 +1454,18 @@ var FeeWeekControls = (function () {
     head(FEE.aName+' 원비',aTot);
     add('관리(종합) · 관리 '+mDays+'회',mCalc+' × '+won(FEE.managementSplit.academy),mg,'is-sub');
     add('개별지도(단과) · '+commas+'콤마 ('+course+'과금 적용)',(kAdj?'주 '+comma+'콤마 × '+weeks+'주 = '+kBase+'콤마, '+signed(kAdj)+'콤마 조정 → ':'주 '+comma+'콤마 × '+weeks+'주 = ')+commas+'콤마 × '+won(cPrice),t,'is-sub');
-    var pgDesc=waived?'방학PG 면제':p?'방학PG '+seasonal+'회 × '+won(FEE.seasonalPerDay):winter?'방학PG 부과 0회':'';
+    var pgDesc=waived?'패키지 선택 · 방학PG '+mDays+'회 '+won(mDays*FEE.seasonalPerDay)+' 면제':p?'방학PG '+seasonal+'회 × '+won(FEE.seasonalPerDay):winter?'방학PG 부과 0회':'';
     if(pt||pgDesc)add('방학PG+제휴(종합+단과)',[pgDesc,pt?'제휴프로그램 '+won(pt):''].filter(Boolean).join(' + '),pt+p,'is-sub');
     add('합계','',total,'is-total');
     document.getElementById('fg-rows').innerHTML=rows.join('');
     document.getElementById('fg-total').textContent=won(total);
+    var benefit='';
+    if(winter&&waived)benefit='<span>패키지 선택 · '+esc(pack.name)+'</span><b>방학 추가 관리비 '+won(mDays*FEE.seasonalPerDay)+' 면제</b><span>합계 '+won(total)+'에 이미 반영했습니다. 패키지를 선택하면 최대 25만 원(등록기간 5주 기준)까지 면제됩니다.</span>';
+    else if(winter){
+      var back=cPer*(sessions||8)+5*weeks*FEE.managementPerDay+Math.max(pack.min,comma)*weeks*cPrice+s+pt;
+      benefit='<span>패키지가 풀렸습니다 · '+esc(miss.join(', '))+'</span><b>방학 추가 관리비 '+won(p)+'이 더해져 합계 '+won(total)+'</b><span>패키지로 되돌리면 '+won(5*weeks*FEE.seasonalPerDay)+'이 면제되고 합계는 '+won(back)+'입니다.</span><button type="button" class="cl-btn cl-btn--gray cl-btn--sm" data-pack-restore>패키지로 되돌리기</button>';
+    }
+    document.querySelectorAll('[data-benefit]').forEach(function(box){box.hidden=!winter;box.toggleAttribute('data-off',winter&&!waived);if(box.innerHTML!==benefit)box.innerHTML=benefit;});
     document.getElementById('fg-time').textContent='개별지도 한 달 '+commas+'콤마 · 관리 한 달 '+mDays+'일';
     var warn=mDays>0&&sessions===0?'관리는 상담과 함께만 운영합니다. 상담 횟수를 넣어 주세요.':(weeks===4&&sessions>8?'상담 10회는 5주인 달에 상담에서 따로 정할 때만 적용합니다.':'');
     document.getElementById('fg-warn-text').textContent=warn;
@@ -1773,7 +1515,24 @@ var FeeWeekControls = (function () {
     }
   }
   applyPreset();
-  sampleSelect.addEventListener('change',render);
+  packBox.addEventListener('change',render);
+  /* 패키지로 되돌리기: 주 5회와 최소 횟수를 다시 채운다. 더 늘려 둔 개별지도는 그대로 둔다. */
+  document.addEventListener('click',function(ev){
+    var b=ev.target.closest&&ev.target.closest('[data-field^="wsub_"] .cl-stepper__btn');
+    if(!b||b.disabled)return;
+    var name=b.closest('[data-field]').dataset.field;
+    if(FeeWeekControls.setStep(name,String(stepVal(name)+(+b.dataset.dir))))render();
+  });
+  document.addEventListener('click',function(ev){
+    if(!ev.target.closest||!ev.target.closest('[data-pack-restore]'))return;
+    var pack=WINTER[selectedSample],miss0=stepVal('sessions')===0;
+    fillMgmt();
+    if(FeeWeekPlanner.countOf(packSubjects())<pack.min)fillSubjects(pack.start);
+    while(stepVal('sessions')<8&&miss0)document.querySelector('[data-field="sessions"] [data-dir="1"]').click();
+    ['winterMgmtAdj','winterCommaAdj','winterPgAdj'].forEach(function(name){document.querySelector('[data-field="'+name+'"]').setAttribute('data-adj',0);});
+    render();
+    packBox.querySelector('input:checked').focus();
+  });
   document.addEventListener('cl-change',function(){setTimeout(render,0);});
   if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',render);else render();
 })();
